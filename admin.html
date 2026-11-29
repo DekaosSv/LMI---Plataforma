@@ -135,10 +135,10 @@
         <div class="data-provider-control" title="Selector de origen para pruebas locales">
           <label for="data-provider-select">Datos</label>
           <select id="data-provider-select">
-            <option value="legacy">Legacy (data.js?v=1795665462>
+            <option value="legacy">Legacy (data.js?v=1795917729>
             <option value="supabase">Supabase LOCAL</option>
           </select>
-          <span id="data-provider-mode-badge">LEGACY · data.js?v=1795665462>
+          <span id="data-provider-mode-badge">LEGACY · data.js?v=1795917729>
         </div>
         <button class="btn btn-secondary" id="btn-sync-cloud" onclick="AdminApp.syncWithCloud()" title="Descargar de GitHub los partidos que hayan registrado tus delegados" style="border-color: rgba(56, 189, 248, 0.4); color: #38bdf8;">
           <i class="fa-solid fa-arrows-rotate"></i>
@@ -148,7 +148,7 @@
           <i class="fa-solid fa-arrow-up-right-from-square"></i>
           <span>Ver Web</span>
         </a>
-        <button class="btn btn-primary" id="btn-save-data" title="Guardar cambios en data.js?v=1795665462">
+        <button class="btn btn-primary" id="btn-save-data" title="Guardar cambios en data.js?v=1795917729">
           <i class="fa-solid fa-floppy-disk"></i>
           <span>Guardar Cambios</span>
         </button>
@@ -882,7 +882,7 @@
                 <i class="fa-solid fa-arrows-rotate"></i> Registro Oficial de Partidos (Ida y Vuelta)
               </h2>
               <p class="card-desc" style="color: #94a3b8; font-size: 0.88rem; margin: 0.25rem 0 0 0;">
-                Módulo para registrar y gestionar los encuentros oficiales de Ida y Vuelta de <strong>Carabobo Fútbol Club</strong> y <strong>Rangers Football Club</strong> en sustitución de Brighton y Vasco da Gama.
+                Módulo para registrar y gestionar los encuentros oficiales de Ida y Vuelta de <strong>Carabobo Fútbol Club</strong> y <strong>Rangers Football Club</strong>.
               </p>
             </div>
 
@@ -1430,7 +1430,7 @@
               <button class="btn btn-secondary" onclick="AdminApp.detectCurrentDuplicates(true)" title="Auditar duplicados en la base de datos actual">
                 <i class="fa-solid fa-shield-virus" style="color: #f59e0b;"></i> Auditar Duplicados BD
               </button>
-              <button class="btn btn-secondary" onclick="AdminApp.resetMidseasonDraft()" title="Reiniciar borrador del mercado">
+              <button class="btn btn-secondary" onclick="AdminApp.resetMidseasonDraft()" title="Reiniciar el borrador del club seleccionado">
                 <i class="fa-solid fa-arrows-rotate"></i> Reiniciar Proceso
               </button>
             </div>
@@ -1550,26 +1550,35 @@
 
               <div style="margin-top:.75rem;padding:.75rem;border:1px solid rgba(16,185,129,.28);border-radius:8px;background:rgba(16,185,129,.05);">
                 <strong style="color:#a7f3d0;font-size:.84rem;"><i class="fa-solid fa-wallet"></i> Desglose financiero del corte (millones)</strong>
+                <div id="midseason-budget-source-notice" style="font-size:.75rem;color:var(--text-muted);margin-top:.4rem;"></div>
+                <button id="midseason-rebase-budget-btn" class="btn btn-secondary" style="display:none;margin-top:.4rem;" onclick="AdminApp.rebaseCurrentClubBudget()">Sincronizar saldo inicial con la web</button>
                 <div class="grid-4" style="gap:.5rem;margin-top:.55rem;">
                   <div class="form-group" style="margin:0;"><label style="font-size:.72rem;">Saldo inicial</label><input id="midseason-finance-initial" type="number" class="form-control" oninput="AdminApp.updateMidseasonFinance('initial',this.value)"></div>
-                  <div class="form-group" style="margin:0;"><label style="font-size:.72rem;">Ingresos fuera de mercado</label><input id="midseason-finance-income" type="number" class="form-control" oninput="AdminApp.updateMidseasonFinance('income',this.value)"></div>
-                  <div class="form-group" style="margin:0;"><label style="font-size:.72rem;">Gastos fuera de mercado</label><input id="midseason-finance-expenses" type="number" class="form-control" oninput="AdminApp.updateMidseasonFinance('expenses',this.value)"></div>
+                  <div class="form-group" style="margin:0;"><label style="font-size:.72rem;">Ingresos totales</label><input id="midseason-finance-income" type="number" class="form-control" oninput="AdminApp.updateMidseasonFinance('income',this.value)"></div>
+                  <div class="form-group" style="margin:0;"><label style="font-size:.72rem;">Gastos totales</label><input id="midseason-finance-expenses" type="number" class="form-control" oninput="AdminApp.updateMidseasonFinance('expenses',this.value)"></div>
                   <div class="form-group" style="margin:0;"><label style="font-size:.72rem;">Saldo final declarado</label><input id="midseason-finance-reportedFinal" type="number" class="form-control" oninput="AdminApp.updateMidseasonFinance('reportedFinal',this.value)"></div>
                 </div>
                 <div id="midseason-finance-summary" style="margin-top:.55rem;font-size:.78rem;font-weight:700;"></div>
+                <label for="midseason-finance-report" style="display:block;margin-top:.65rem;font-size:.75rem;">Reporte financiero y préstamos (texto original)</label>
+                <textarea id="midseason-finance-report" class="midseason-textarea" style="min-height:120px;" placeholder="Saldo antes de mercado: 1050&#10;Ingresos totales: 46&#10;Gastos totales: 100&#10;Saldo declarado: 996&#10;Prestamos:&#10;&lt;--- Jugador (Club de origen)"></textarea>
+                <button class="btn btn-secondary" style="margin-top:.4rem;" onclick="AdminApp.parseMidseasonFinanceReport()">Interpretar reporte</button>
+                <div id="midseason-finance-report-result" style="font-size:.78rem;margin-top:.4rem;"></div>
               </div>
 
               <!-- Botones de Acción para este Club -->
               <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: space-between; padding-top: 0.5rem; border-top: 1px solid var(--border-color);">
-                <button class="btn btn-secondary" style="border-color: #10b981; color: #10b981; font-size: 0.85rem;" onclick="AdminApp.markCurrentClubUnchanged()" title="Confirmar que este club no tuvo movimientos y mantener su plantilla intacta">
-                  <i class="fa-solid fa-check"></i> Sin Cambios (Mantener)
+                <button class="btn btn-secondary" style="border-color: #10b981; color: #10b981; font-size: 0.85rem;" onclick="AdminApp.markCurrentClubUnchanged()" title="Guardar No modificar: conservar plantilla y presupuesto originales del club">
+                  <i class="fa-solid fa-check"></i> No modificar
                 </button>
                 <div style="display: flex; gap: 0.5rem;">
+                  <button id="midseason-save-progress-btn" class="btn btn-secondary" style="font-size: 0.85rem;" onclick="AdminApp.saveMidseasonProgress()">
+                    <i class="fa-solid fa-floppy-disk"></i> Iniciar actualización
+                  </button>
                   <button class="btn btn-secondary" style="font-size: 0.85rem;" onclick="AdminApp.analyzeCurrentClubChanges()">
                     <i class="fa-solid fa-magnifying-glass"></i> Comparar Cambios
                   </button>
                   <button class="btn btn-gold" style="font-size: 0.85rem;" onclick="AdminApp.saveCurrentClubDraft()">
-                    <i class="fa-solid fa-floppy-disk"></i> Guardar Plantilla de este Club
+                    <i class="fa-solid fa-floppy-disk"></i> Guardar y continuar este club
                   </button>
                 </div>
               </div>
@@ -1656,6 +1665,7 @@
           <div class="card" style="margin-bottom:1.5rem;border-color:rgba(245,158,11,.5);">
             <div class="card-header"><div><h3 class="card-title"><i class="fa-solid fa-folder-open" style="color:#f59e0b;"></i> Expedientes por jugador (<span id="midseason-review-count">0</span> pendientes)</h3><p class="card-desc">Cada jugador aparece una sola vez: identidad, movimiento, propietario, cesionario y cláusula se resuelven en la misma tarjeta.</p></div></div>
             <div id="midseason-review-inbox"></div>
+            <button class="btn btn-secondary" style="margin:.75rem;" onclick="AdminApp.saveMarketReview()">Guardar decisiones del club</button>
           </div>
 
           <!-- 1. Traspasos / Movimientos Detectados entre Clubes -->
@@ -1703,14 +1713,15 @@
           <div class="card" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(15, 23, 42, 0.9)); border: 1px solid rgba(16, 185, 129, 0.4);">
             <div>
               <h4 style="color: #fff; font-size: 1.05rem; font-weight: 800; margin-bottom: 0.2rem;">
-                ¿Listo para aplicar todo el mercado a la base de datos?
+                ¿Listo para confirmar este club?
               </h4>
               <p style="color: var(--text-secondary); font-size: 0.85rem; margin: 0;">
-                Se actualizarán las plantillas, se resolverán los duplicados, se registrarán los movimientos de mercado y se generará el reporte de préstamos activos.
+                Se validarán los expedientes y el presupuesto del club seleccionado antes de actualizar sus datos públicos.
               </p>
+              <div id="midseason-club-confirm-summary" style="color:#cbd5e1;font-size:.82rem;margin-top:.6rem;"></div>
             </div>
             <button class="btn btn-gold" style="padding: 0.85rem 1.8rem; font-size: 1rem; font-weight: 800;" onclick="AdminApp.applyAllMidseasonMarket()">
-              <i class="fa-solid fa-check-double"></i> Aplicar Mercado y Guardar en data.js?v=1795665462
+              <i class="fa-solid fa-check-double"></i> Confirmar este club
             </button>
           </div>
 
@@ -1718,6 +1729,10 @@
 
         <!-- ==================== PASO 3: RESUMEN Y PRÉSTAMOS ACTIVOS ==================== -->
         <div id="midseason-step-3-container" style="display: none;">
+          <div class="card" style="margin-bottom:1rem;">
+            <div class="card-header"><h3 class="card-title">Reserva global de mercado</h3></div>
+            <div id="midseason-market-reserve" style="padding:1rem;"></div>
+          </div>
           
           <!-- Success Banner -->
           <div class="card" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(15, 23, 42, 0.9)); border: 1px solid #10b981; margin-bottom: 1.5rem; text-align: center; padding: 2rem;">
@@ -1728,7 +1743,7 @@
               ¡Mercado de Mitad de Temporada Aplicado Exitosamente!
             </h2>
             <p style="color: var(--text-secondary); font-size: 0.92rem; max-width: 650px; margin: 0 auto;">
-              Las plantillas confirmadas fueron actualizadas, los casos pendientes quedaron bloqueados, las estadísticas históricas se conservaron y el corte quedó auditado localmente en <code>data.js?v=1795665462>.
+              Las plantillas confirmadas fueron actualizadas, los casos pendientes quedaron bloqueados, las estadísticas históricas se conservaron y el corte quedó auditado localmente en <code>data.js?v=1795917729>.
             </p>
           </div>
 
@@ -1940,7 +1955,7 @@
 
             <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
               <button class="btn-primary" onclick="AdminApp.saveData()" style="padding: 0.7rem 1.2rem; font-size: 0.88rem; background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
-                <i class="fa-solid fa-floppy-disk"></i> Guardar data.js?v=1795665462
+                <i class="fa-solid fa-floppy-disk"></i> Guardar data.js?v=1795917729
               </button>
               <button class="btn-secondary" onclick="AdminApp.openDeployModal()" style="padding: 0.7rem 1.2rem; font-size: 0.88rem;">
                 <i class="fa-solid fa-cloud-arrow-up" style="color: #38bdf8;"></i> Publicar (Git)
@@ -2222,7 +2237,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title"><i class="fa-solid fa-award" style="color: var(--lmi-gold);"></i> Ganadores del Balón de Oro</h2>
-              <p class="card-desc">Sincronizado automáticamente con <code>data.js?v=1795665462> y <code>Registro Balon de Oro.txt</code>.</p>
+              <p class="card-desc">Sincronizado automáticamente con <code>data.js?v=1795917729> y <code>Registro Balon de Oro.txt</code>.</p>
             </div>
             <button class="btn btn-gold" id="btn-add-bdo-modal">
               <i class="fa-solid fa-plus"></i> Añadir Ganador de Balón de Oro
@@ -3878,9 +3893,9 @@
   <div class="toast-box" id="toast-box"></div>
 
   <!-- Application Logic with cache-busting -->
-  <script src="data.js?v=1795665462"></script>
+  <script src="data.js?v=1795917729"></script>
   <script src="config.local.js"></script>
   <script src="src/data-provider.js"></script>
-  <script src="admin.js?v=1795665462"></script>
+  <script src="admin.js?v=1795917729"></script>
 </body>
 </html>

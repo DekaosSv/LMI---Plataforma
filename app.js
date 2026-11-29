@@ -316,7 +316,7 @@ function renderDashboard() {
   const scorersContainer = document.getElementById('dashboard-top-scorers');
   if (scorersContainer) {
     const topPlayers = [...lmiData.players]
-      .filter(p => (p.goals || 0) > 0 && p.teamId !== 'brightonhovealbion' && p.teamId !== 'vascodagama')
+      .filter(p => (p.goals || 0) > 0 && p.teamId !== 'vascodagama')
       .sort((a, b) => (b.goals || 0) - (a.goals || 0))
       .slice(0, 5);
 
@@ -376,7 +376,7 @@ function renderDashboard() {
   const assistsContainer = document.getElementById('dashboard-top-assists');
   if (assistsContainer) {
     const topAssists = [...lmiData.players]
-      .filter(p => (p.assists || 0) > 0 && p.teamId !== 'brightonhovealbion' && p.teamId !== 'vascodagama')
+      .filter(p => (p.assists || 0) > 0 && p.teamId !== 'vascodagama')
       .sort((a, b) => (b.assists || 0) - (a.assists || 0))
       .slice(0, 5);
 
@@ -574,7 +574,7 @@ function renderStats() {
         : (p.teamId ? [[p.teamId, { [goalsKey]: p[goalsKey] || 0, goals: p.goals || 0 }]] : []);
 
       teamEntries.forEach(([tId, s]) => {
-        if (tId === 'brightonhovealbion' || tId === 'vascodagama') return;
+        if (tId === 'vascodagama') return;
         const t = allTeams.find(tm => tm.id === tId);
         if (!t || t.hidden || t.division === 'inactivo') return;
         const tDiv = t.division || 'oro';
@@ -608,7 +608,7 @@ function renderStats() {
         : (p.teamId ? [[p.teamId, { [assistsKey]: p[assistsKey] || 0, assists: p.assists || 0 }]] : []);
 
       teamEntries.forEach(([tId, s]) => {
-        if (tId === 'brightonhovealbion' || tId === 'vascodagama') return;
+        if (tId === 'vascodagama') return;
         const t = allTeams.find(tm => tm.id === tId);
         if (!t || t.hidden || t.division === 'inactivo') return;
         const tDiv = t.division || 'oro';
@@ -1179,7 +1179,7 @@ function calculateChampionsGroupStandings() {
     "Grupo C": { name: "Grupo C", size: 4, teams: ["galatasaray", "ajaxdeamsterdam", "liverpool", "arsenal"] },
     "Grupo D": { name: "Grupo D", size: 4, teams: ["vascodagama", "manchestercity", "bocajuniors", "manchesterunited"] },
     "Grupo E": { name: "Grupo E", size: 4, teams: ["rangersfootballclub", "staderennais", "acffiorentina", "bayernleverkusen"] },
-    "Grupo F": { name: "Grupo F", size: 4, teams: ["psg", "interdemilan", "fcbarcelona", "brightonhovealbion"] }
+    "Grupo F": { name: "Grupo F", size: 3, teams: ["psg", "interdemilan", "fcbarcelona"] }
   };
 
   const groupStandings = {};
@@ -1949,7 +1949,7 @@ window.showWebToast = showWebToast;
 function initTeamSelect() {
   const sel = document.getElementById('team-select');
   if (!sel) return;
-  const activeTeams = lmiData.teams.filter(t => !t.hidden && t.id !== 'brightonhovealbion');
+  const activeTeams = lmiData.teams.filter(t => !t.hidden);
   sel.innerHTML = activeTeams.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
   if (activeTeams.length > 0) {
     loadTeamHub(activeTeams[0].id);
@@ -2377,7 +2377,7 @@ function formatRenewalValue(val) {
 function initRenovationSelect() {
   const sel = document.getElementById('renovation-team-select');
   if (!sel) return;
-  const activeTeams = lmiData.teams.filter(t => !t.hidden && t.id !== 'brightonhovealbion');
+  const activeTeams = lmiData.teams.filter(t => !t.hidden);
   sel.innerHTML = activeTeams.map(t => `<option value="${t.id}" style="background-color: #0b1528; color: #ffffff;">${t.name} (Presupuesto: $${formatRenewalValue((t.budget || 100000000) / 1000000)}M)</option>`).join('');
   const teamSel = document.getElementById('team-select');
   const targetId = (teamSel && teamSel.value) ? teamSel.value : (activeTeams.length > 0 ? activeTeams[0].id : null);
@@ -2788,7 +2788,7 @@ function initPlayerSearchUI() {
   const teamSel = document.getElementById('player-search-team-filter');
   if (!teamSel) return;
 
-  const hiddenSearchTeams = ['brightonhovealbion', 'fctwente'];
+  const hiddenSearchTeams = ['fctwente'];
   const activeTeams = lmiData.teams.filter(t => !t.hidden && !hiddenSearchTeams.includes(t.id));
   teamSel.innerHTML = `
     <option value="">Todos los Equipos</option>
@@ -2827,9 +2827,9 @@ function filterPlayersDatabase(resetLimit = true) {
   const selectedCardType = cardTypeFilter ? cardTypeFilter.value : '';
   const selectedSort = sortFilter ? sortFilter.value : 'name_asc';
 
-  const hiddenSearchTeams = ['brightonhovealbion', 'fctwente'];
+  const hiddenSearchTeams = ['fctwente'];
   let filtered = lmiData.players.filter(p => {
-    // Excluir jugadores de clubes ocultos en el buscador (Brighton y FC Twente)
+    // Excluir jugadores de clubes ocultos en el buscador (FC Twente)
     if (hiddenSearchTeams.includes(p.teamId) || p.hidden) return false;
 
     // 1. Filtro de Posición
@@ -2998,7 +2998,7 @@ function initMarketUI() {
   const sel = document.getElementById('market-team-select');
   if (!sel) return;
   if (lmiData && lmiData.teams) {
-    const activeTeams = lmiData.teams.filter(t => !t.hidden && t.id !== 'brightonhovealbion');
+    const activeTeams = lmiData.teams.filter(t => !t.hidden);
     sel.innerHTML = activeTeams.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
   }
 }
@@ -3515,8 +3515,8 @@ var currentWebDivision = 'oro';
 function updateDynamicClubsCounts() {
   if (!lmiData || !lmiData.teams) return;
   const oroCount = lmiData.teams.filter(t => (t.division || 'oro') === 'oro' && !t.hidden).length;
-  const plataCount = lmiData.teams.filter(t => t.division === 'plata' && !t.hidden && t.id !== 'brightonhovealbion' && t.id !== 'vascodagama').length;
-  const championsCount = lmiData.teams.filter(t => !t.hidden && t.division !== 'inactivo' && t.id !== 'brightonhovealbion' && t.id !== 'vascodagama').length;
+  const plataCount = lmiData.teams.filter(t => t.division === 'plata' && !t.hidden && t.id !== 'vascodagama').length;
+  const championsCount = lmiData.teams.filter(t => !t.hidden && t.division !== 'inactivo' && t.id !== 'vascodagama').length;
   const estelarCount = championsCount;
   const totalCount = championsCount;
 
@@ -3588,7 +3588,7 @@ function switchWebDivision(div) {
   const estelarContainer = document.getElementById('web-copa-estelar-container');
 
   const oroCount = (lmiData && lmiData.teams) ? lmiData.teams.filter(t => (t.division || 'oro') === 'oro' && !t.hidden).length : 11;
-  const plataCount = (lmiData && lmiData.teams) ? lmiData.teams.filter(t => t.division === 'plata' && !t.hidden && t.id !== 'brightonhovealbion' && t.id !== 'vascodagama').length : 13;
+  const plataCount = (lmiData && lmiData.teams) ? lmiData.teams.filter(t => t.division === 'plata' && !t.hidden && t.id !== 'vascodagama').length : 13;
   const championsCount = 26;
 
   const tabsConfig = [
@@ -3683,9 +3683,9 @@ function calculateStandings(division) {
 
   let divTeams = [];
   if (division === 'champions') {
-    divTeams = lmiData.teams.filter(t => !t.hidden && t.division !== 'inactivo' && t.id !== 'brightonhovealbion' && t.id !== 'vascodagama');
+    divTeams = lmiData.teams.filter(t => !t.hidden && t.division !== 'inactivo' && t.id !== 'vascodagama');
   } else if (division === 'plata') {
-    divTeams = lmiData.teams.filter(t => (t.division || 'oro') === 'plata' && !t.hidden && t.id !== 'brightonhovealbion' && t.id !== 'vascodagama');
+    divTeams = lmiData.teams.filter(t => (t.division || 'oro') === 'plata' && !t.hidden && t.id !== 'vascodagama');
   } else {
     divTeams = lmiData.teams.filter(t => (t.division || 'oro') === division && !t.hidden);
   }

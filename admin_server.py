@@ -16,6 +16,8 @@ import urllib.parse
 import subprocess
 import webbrowser
 import shutil
+import tempfile
+from market_workflow import confirm_club_market
 
 try:
     if hasattr(sys.stdout, 'reconfigure'):
@@ -34,7 +36,6 @@ def read_data_js():
         return {}
     with open(data_path, "r", encoding="utf-8") as f:
         content = f.read()
-    
     prefix = "var INITIAL_LMI_DATA = "
     idx = content.find(prefix)
     if idx == -1:
@@ -50,7 +51,83 @@ def read_data_js():
         print(f"Error al decodificar JSON de data.js: {e}")
         return {}
 
-def write_data_js(data_obj):
+
+def update_market_draft(current, payload):
+    """Validate and store one club draft without changing public market data."""
+    if not isinstance(current, dict) or not isinstance(payload, dict):
+        raise ValueError("Solicitud de borrador no válida")
+    team_id = payload.get("teamId")
+    team = next((t for t in current.get("teams", []) if isinstance(t, dict) and t.get("id") == team_id), None)
+    if not isinstance(team_id, str) or team is None:
+        raise ValueError("Club no válido")
+    state = current.setdefault("midseasonMarketState", {"version": 1, "clubs": {}})
+    if state.get("version") != 1 or not isinstance(state.get("clubs"), dict):
+        raise ValueError("Versión de borrador incompatible")
+    if payload.get("reset") is True:
+        if (state["clubs"].get(team_id) or {}).get("status") == "finished":
+            raise ValueError("Un corte confirmado no puede reiniciarse")
+        state["clubs"].pop(team_id, None)
+        return current
+    draft = payload.get("draft")
+    if not isinstance(draft, dict) or draft.get("teamId") != team_id:
+        raise ValueError("Borrador no válido")
+    if draft.get("season") != current.get("season"):
+        raise ValueError("El borrador corresponde a otra temporada")
+    if draft.get("status") not in ("pending", "modified", "unchanged", "finished"):
+        raise ValueError("Estado de borrador no válido")
+    if type(draft.get("stage")) is not int or draft["stage"] not in (1, 2, 3, 4):
+        raise ValueError("Etapa de borrador no válida")
+    for field in ("originalPlayers", "newPlayers", "altas", "bajas", "kept"):
+        if not isinstance(draft.get(field), list):
+            raise ValueError(f"Campo {field} no válido")
+    if not isinstance(draft.get("rawText"), str) or not isinstance(draft.get("finance"), dict):
+        raise ValueError("Contenido de borrador no válido")
+    previous = state["clubs"].get(team_id)
+    if previous and previous.get("status") == "finished":
+        raise ValueError("El corte de este club ya está confirmado")
+    if previous is None:
+        players = [p for p in current.get("players", []) if p.get("teamId") == team_id]
+        budget = current.get("teamBudgets", {}).get(team_id) or team.get("budgetDetails") or {}
+        original_budget = float(team["budget"] / 1000000 if isinstance(team.get("budget"), (int, float)) else budget.get("presupuestoFinal", 0))
+        if draft["originalPlayers"] != players:
+            raise ValueError("La copia original no coincide con los datos actuales: cambió la plantilla; vuelve a comparar el club")
+        if draft.get("originalBudget") != original_budget or draft.get("originalBudgetDetails") != budget:
+            raise ValueError("La copia original no coincide con los datos actuales: cambió el presupuesto; vuelve a interpretar el reporte")
+    else:
+        for field in ("originalPlayers", "originalBudget", "originalBudgetDetails"):
+            if draft.get(field) != previous.get(field):
+                raise ValueError("La copia original del club no puede modificarse")
+    if draft["status"] == "unchanged":
+        if draft["newPlayers"] != draft["originalPlayers"] or draft["altas"] or draft["bajas"]:
+            raise ValueError("No modificar exige conservar la plantilla original")
+        finance = draft["finance"]
+        if any(finance.get(key) != value for key, value in {"initial": draft["originalBudget"], "income": 0, "expenses": 0, "reportedFinal": draft["originalBudget"]}.items()):
+            raise ValueError("No modificar exige conservar el presupuesto original")
+    state["clubs"][team_id] = draft
+    return current
+
+
+def rebase_market_budget(current, team_id):
+    team = next((t for t in current.get("teams", []) if t.get("id") == team_id), None)
+    draft = (current.get("midseasonMarketState") or {}).get("clubs", {}).get(team_id)
+    if not team or not draft or draft.get("status") == "finished":
+        raise ValueError("No hay un borrador editable para este club")
+    budget = (current.get("teamBudgets") or {}).get(team_id) or team.get("budgetDetails") or {}
+    public = team.get("budget")
+    if not isinstance(public, (int, float)) or not isinstance(budget.get("presupuestoFinal"), (int, float)) or abs(public / 1000000 - budget["presupuestoFinal"]) > 0.001:
+        raise ValueError("Los presupuestos públicos no coinciden; revisa primero la ficha del club")
+    initial = public / 1000000
+    if draft.get("originalBudget") == initial:
+        return current
+    old = draft.get("originalBudget")
+    draft["originalBudget"] = initial
+    draft["originalBudgetDetails"] = json.loads(json.dumps(budget))
+    draft["finance"] = {"initial": initial, "income": 0, "expenses": 0, "reportedFinal": initial, "touched": False}
+    audit = current.setdefault("midseasonMarketAudit", {"version": 1, "cuts": [], "events": [], "applications": []})
+    audit.setdefault("events", []).append({"type": "draft_budget_rebased", "teamId": team_id, "oldBudget": old, "newBudget": initial})
+    return current
+
+def write_data_js(data_obj, refresh_assets=True):
     data_path = os.path.join(BASE_DIR, "data.js")
     backup_path = os.path.join(BASE_DIR, "data.backup.js")
     
@@ -70,15 +147,24 @@ def write_data_js(data_obj):
     json_str = json.dumps(data_obj, ensure_ascii=False, indent=2)
     footer = ";\n\nif (typeof window !== 'undefined') {\n  window.lmiData = INITIAL_LMI_DATA;\n}\n"
     
-    with open(data_path, "w", encoding="utf-8") as f:
-        f.write(header + json_str + footer)
+    temp_path = None
+    try:
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=BASE_DIR, prefix="data.", suffix=".tmp", delete=False) as f:
+            temp_path = f.name
+            f.write(header + json_str + footer)
+        os.replace(temp_path, data_path)
+    finally:
+        if temp_path and os.path.exists(temp_path):
+            os.remove(temp_path)
     print("✅ 'data.js' actualizado correctamente.")
     
     # Actualizar cache-buster en index.html
-    update_index_cache_buster()
+    if refresh_assets:
+        update_index_cache_buster()
     
     # Sincronizar Registro Balon de Oro.txt si hay entradas
-    sync_balon_oro_txt(data_obj.get("balonOro", []))
+    if refresh_assets:
+        sync_balon_oro_txt(data_obj.get("balonOro", []))
 
 def update_index_cache_buster():
     import time
@@ -194,9 +280,97 @@ class AdminRequestHandler(http.server.SimpleHTTPRequestHandler):
         content_length = int(self.headers.get('Content-Length', 0))
         body = self.rfile.read(content_length).decode('utf-8') if content_length > 0 else ""
 
+        if path == "/api/market/draft":
+            try:
+                payload = json.loads(body)
+                current = read_data_js()
+                update_market_draft(current, payload)
+                write_data_js(current, refresh_assets=False)
+                response = {"success": True, "teamId": payload.get("teamId"), "updatedAt": (payload.get("draft") or {}).get("updatedAt")}
+                self.send_response(200)
+            except (ValueError, TypeError, json.JSONDecodeError) as exc:
+                response = {"success": False, "error": str(exc)}
+                self.send_response(400)
+            except Exception as exc:
+                response = {"success": False, "error": str(exc)}
+                self.send_response(500)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps(response, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if path == "/api/market/confirm":
+            try:
+                payload = json.loads(body)
+                current = read_data_js()
+                result = confirm_club_market(current, payload.get("teamId"), payload.get("cases"))
+                if result != current:
+                    write_data_js(result)
+                response = {"success": True, "data": result}
+                self.send_response(200)
+            except (ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
+                response = {"success": False, "error": str(exc)}
+                self.send_response(400)
+            except Exception as exc:
+                response = {"success": False, "error": str(exc)}
+                self.send_response(500)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps(response, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if path == "/api/market/rebase-budget":
+            try:
+                payload = json.loads(body)
+                current = read_data_js()
+                result = rebase_market_budget(current, payload.get("teamId"))
+                write_data_js(result, refresh_assets=False)
+                response = {"success": True, "draft": result["midseasonMarketState"]["clubs"][payload["teamId"]]}
+                self.send_response(200)
+            except (ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
+                response = {"success": False, "error": str(exc)}
+                self.send_response(400)
+            except Exception as exc:
+                response = {"success": False, "error": str(exc)}
+                self.send_response(500)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps(response, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if path == "/api/market/reserve":
+            try:
+                payload = json.loads(body)
+                current = read_data_js()
+                item = next((entry for entry in current.get("marketReserve", []) if entry.get("id") == payload.get("id")), None)
+                if item is None or payload.get("status") not in ("pending", "possible", "conflict", "conciliated", "resolved", "discarded"):
+                    raise ValueError("Registro de reserva o estado no válido")
+                if not isinstance(payload.get("notes", ""), str):
+                    raise ValueError("Notas no válidas")
+                item["status"] = payload["status"]
+                item["notes"] = payload.get("notes", "")
+                audit = current.setdefault("midseasonMarketAudit", {"version": 1, "cuts": [], "events": [], "applications": []})
+                audit.setdefault("events", []).append({"type": "reserve_updated", "reserveId": item["id"], "status": item["status"], "notes": item["notes"]})
+                write_data_js(current, refresh_assets=False)
+                response = {"success": True, "data": current}
+                self.send_response(200)
+            except (ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
+                response = {"success": False, "error": str(exc)}
+                self.send_response(400)
+            except Exception as exc:
+                response = {"success": False, "error": str(exc)}
+                self.send_response(500)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps(response, ensure_ascii=False).encode("utf-8"))
+            return
+
         if path == "/api/save":
             try:
                 payload = json.loads(body)
+                current = read_data_js()
+                if isinstance(current.get("midseasonMarketState"), dict):
+                    payload["midseasonMarketState"] = current["midseasonMarketState"]
                 write_data_js(payload)
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")

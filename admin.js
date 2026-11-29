@@ -558,7 +558,7 @@ const AdminApp = {
     const currentVal = targetTeamId || sel.value;
     sel.innerHTML = '';
     
-    let teams = this.data.teams.filter(t => !t.hidden && t.division !== 'inactivo' && t.id !== 'brightonhovealbion');
+    let teams = this.data.teams.filter(t => !t.hidden && t.division !== 'inactivo');
     if (filterDiv !== 'all') {
       teams = teams.filter(t => (t.division || 'oro') === filterDiv);
     }
@@ -579,7 +579,7 @@ const AdminApp = {
   },
 
   populateMarketAndModalTeams() {
-    const teams = (this.data.teams || []).filter(t => !t.hidden && t.division !== 'inactivo' && t.id !== 'brightonhovealbion');
+    const teams = (this.data.teams || []).filter(t => !t.hidden && t.division !== 'inactivo');
     const fill = (id) => {
       const el = document.getElementById(id);
       if (!el) return;
@@ -835,7 +835,7 @@ const AdminApp = {
     const sel2 = document.getElementById('match-team2-select');
     if (!sel1 || !sel2 || !this.data || !this.data.teams) return;
 
-    let teams = this.data.teams.filter(t => !t.hidden && t.division !== 'inactivo' && t.id !== 'brightonhovealbion');
+    let teams = this.data.teams.filter(t => !t.hidden && t.division !== 'inactivo');
     if (comp === 'oro') {
       teams = teams.filter(t => t.division === 'oro');
     } else if (comp === 'plata') {
@@ -870,7 +870,7 @@ const AdminApp = {
 
     // Ordenar alfabéticamente los clubes activos
     const sortedTeams = [...this.data.teams]
-      .filter(t => !t.hidden && t.division !== 'inactivo' && t.id !== 'brightonhovealbion' && t.id !== 'vascodagama')
+      .filter(t => !t.hidden && t.division !== 'inactivo' && t.id !== 'vascodagama')
       .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
     sortedTeams.forEach(t => {
       const opt = document.createElement('option');
@@ -2065,7 +2065,7 @@ const AdminApp = {
     const divTeams = division === 'champions' 
       ? this.data.teams 
       : (division === 'plata'
-          ? this.data.teams.filter(t => (t.division || 'oro') === 'plata' && t.id !== 'brightonhovealbion' && t.id !== 'vascodagama' && !t.hidden)
+          ? this.data.teams.filter(t => (t.division || 'oro') === 'plata' && t.id !== 'vascodagama' && !t.hidden)
           : this.data.teams.filter(t => (t.division || 'oro') === division && !t.hidden));
     const stats = {};
     divTeams.forEach(t => {
@@ -5829,7 +5829,7 @@ const AdminApp = {
 
     // Contadores de clubes para generadores de fechas
     const oroCount = (this.data.teams || []).filter(t => (t.division || '').toLowerCase() === 'oro').length;
-    const plataCount = (this.data.teams || []).filter(t => (t.division || '').toLowerCase() === 'plata' && t.id !== 'brightonhovealbion' && t.id !== 'vascodagama' && !t.hidden).length;
+    const plataCount = (this.data.teams || []).filter(t => (t.division || '').toLowerCase() === 'plata' && t.id !== 'vascodagama' && !t.hidden).length;
     const elOro = document.getElementById('gen-oro-count');
     if (elOro) elOro.textContent = oroCount;
     const elPlata = document.getElementById('gen-plata-count');
@@ -6461,7 +6461,7 @@ const AdminApp = {
       return;
     }
 
-    const eligible = this.data.teams.filter(t => (t.division || '').toLowerCase() === divisionKey.toLowerCase() && !t.hidden && t.id !== 'brightonhovealbion' && t.id !== 'vascodagama');
+    const eligible = this.data.teams.filter(t => (t.division || '').toLowerCase() === divisionKey.toLowerCase() && !t.hidden && t.id !== 'vascodagama');
     if (eligible.length < 2) {
       this.showToast(`No hay suficientes clubes en ${divName} para generar calendario`, 'error');
       return;
@@ -6502,13 +6502,12 @@ const AdminApp = {
     const rangers = this.getTeamById('rangersfootballclub');
     if (!carabobo || !rangers) return;
 
-    // Obtener rivales de Plata (excluyendo Carabobo, Rangers, Brighton y Vasco)
+    // Obtener rivales de Plata (excluyendo Carabobo, Rangers y Vasco)
     const plataRivals = this.data.teams.filter(t => 
       (t.division || '').toLowerCase() === 'plata' && 
       !t.hidden && 
       t.id !== 'carabobofutbolclub' && 
       t.id !== 'rangersfootballclub' &&
-      t.id !== 'brightonhovealbion' && 
       t.id !== 'vascodagama'
     ).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
 
@@ -7289,7 +7288,7 @@ const AdminApp = {
     if (this.data.teams) {
       this.data.teams.forEach(t => {
         teamsMap[t.id] = t.name;
-        if (!t.hidden && t.division !== 'inactivo' && t.id !== 'brightonhovealbion') {
+        if (!t.hidden && t.division !== 'inactivo') {
           activeTeamIds.add(t.id);
         }
       });
@@ -7439,14 +7438,59 @@ const AdminApp = {
     this.renderMidseasonFinance(draft);
   },
 
+  parseMidseasonFinanceReport() {
+    const draft = this.midseason.draftRosters[this.midseason.currentTeamId];
+    if (!draft) return;
+    const text = document.getElementById('midseason-finance-report')?.value || '';
+    const result = document.getElementById('midseason-finance-report-result');
+    const lines = text.replace(/\\\s*\r?\n/g, '\n').split(/\r?\n/);
+    const labels = [
+      ['initial', /^saldo antes de mercado\s*:\s*(\d+(?:[.,]\d+)?)\s*m?\s*$/i],
+      ['income', /^ingresos totales\s*:\s*(\d+(?:[.,]\d+)?)\s*m?\s*$/i],
+      ['expenses', /^gastos totales\s*:\s*(\d+(?:[.,]\d+)?)\s*m?\s*$/i],
+      ['reportedFinal', /^saldo declarado\s*:\s*(\d+(?:[.,]\d+)?)\s*m?\s*$/i]
+    ];
+    const parsed = {};
+    const loans = [];
+    const errors = [];
+    lines.forEach((raw, index) => {
+      const line = raw.replace(/\*\*/g, '').replace(/\\\s*$/, '').trim();
+      if (!line || /^pr[eé]stamos\s*:\s*(?:0\s*m?|ninguno|sin pr[eé]stamos)?\s*$/i.test(line)) return;
+      const label = labels.find(([, pattern]) => pattern.test(line));
+      if (label) {
+        if (parsed[label[0]] !== undefined) errors.push(`Línea ${index + 1}: campo repetido.`);
+        parsed[label[0]] = Number(line.match(label[1])[1].replace(',', '.'));
+        return;
+      }
+      const incoming = line.match(/^<---\s+(.+?)\s+\(([^)]+)\)(.*)$/);
+      const outgoing = line.match(/^(.+?)\s+\(([^)]+)\)\s*--->(.*)$/);
+      if (incoming || outgoing) {
+        const match = incoming || outgoing;
+        loans.push({ direction: incoming ? 'incoming' : 'outgoing', player: match[1].trim(), otherClub: match[2].trim(), notes: match[3].trim(), rawLine: raw, line: index + 1 });
+      } else errors.push(`Línea ${index + 1}: formato no reconocido: ${line}`);
+    });
+    labels.forEach(([field]) => { if (parsed[field] === undefined) errors.push(`Falta ${field}.`); });
+    if (parsed.initial !== undefined && Math.abs(parsed.initial - draft.originalBudget) > 0.001) errors.push(`Saldo inicial declarado: ${parsed.initial}M; presupuesto guardado del club: ${draft.originalBudget}M. Revisa si seleccionaste el club correcto o corrige el reporte.`);
+    if (labels.every(([field]) => parsed[field] !== undefined) && Math.abs(parsed.initial + parsed.income - parsed.expenses - parsed.reportedFinal) > 0.001) errors.push(`El saldo calculado es ${parsed.initial + parsed.income - parsed.expenses}M y el declarado es ${parsed.reportedFinal}M.`);
+    if (errors.length) {
+      if (result) { result.textContent = errors.join(' · '); result.style.color = '#f87171'; }
+      return;
+    }
+    draft.finance = { ...draft.finance, ...parsed, touched: true };
+    draft.financeReport = text;
+    draft.loanDeclarations = loans;
+    ['initial', 'income', 'expenses', 'reportedFinal'].forEach(field => { const input = document.getElementById(`midseason-finance-${field}`); if (input) input.value = parsed[field]; });
+    this.renderMidseasonFinance(draft);
+    if (result) { result.textContent = `Reporte válido · ${loans.length} préstamo(s) declarado(s). Guarda el progreso del club.`; result.style.color = '#34d399'; }
+  },
+
   renderMidseasonFinance(draft) {
     const finance = draft && draft.finance;
     const summary = document.getElementById('midseason-finance-summary');
     if (!finance || !summary) return;
-    const net = this.getMidseasonTransferNet(draft.teamId);
-    const calculated = Number(finance.initial || 0) + Number(finance.income || 0) - Number(finance.expenses || 0) + net;
+    const calculated = Number(finance.initial || 0) + Number(finance.income || 0) - Number(finance.expenses || 0);
     const difference = Number(finance.reportedFinal || 0) - calculated;
-    summary.textContent = `Calculado: $${calculated.toLocaleString()}M (mercado: $${net.toLocaleString()}M) · Declarado: $${Number(finance.reportedFinal || 0).toLocaleString()}M · Diferencia: $${difference.toLocaleString()}M`;
+    summary.textContent = `Calculado: $${calculated.toLocaleString()}M · Declarado: $${Number(finance.reportedFinal || 0).toLocaleString()}M · Diferencia: $${difference.toLocaleString()}M`;
     summary.style.color = difference === 0 ? '#34d399' : '#f87171';
   },
 
@@ -7593,17 +7637,30 @@ const AdminApp = {
   initMidseasonMarketView() {
     if (!this.data || !this.data.teams) return;
     this.ensureMidseasonAudit();
-
-    // Initialize draft rosters if not yet initialized
-    if (!this.midseason.draftRosters || Object.keys(this.midseason.draftRosters).length === 0) {
+    if (this.midseason.hydratedData !== this.data) {
+      this.midseason.hydratedData = this.data;
       this.midseason.draftRosters = {};
+      const stored = this.data.midseasonMarketState;
+      if (stored && stored.version === 1 && stored.clubs) {
+        this.data.teams.forEach(team => {
+          const saved = stored.clubs[team.id];
+          if (saved && saved.teamId === team.id && saved.season === this.data.season && Array.isArray(saved.originalPlayers) && saved.originalBudget !== undefined && saved.originalBudgetDetails !== undefined) {
+            this.midseason.draftRosters[team.id] = JSON.parse(JSON.stringify(saved));
+          }
+        });
+      }
       this.data.teams.forEach(team => {
+        if (this.midseason.draftRosters[team.id]) return;
         const teamPlayers = this.data.players.filter(p => p.teamId === team.id);
         const budget = (this.data.teamBudgets || {})[team.id] || team.budgetDetails || {};
-        const initial = Number(budget.presupuestoFinal ?? (team.budget ? team.budget / 1000000 : 0) ?? 0);
+        const initial = Number(Number.isFinite(team.budget) ? team.budget / 1000000 : (budget.presupuestoFinal ?? 0));
         this.midseason.draftRosters[team.id] = {
           teamId: team.id,
           teamName: team.name,
+          season: this.data.season,
+          stage: 1,
+          originalBudget: initial,
+          originalBudgetDetails: JSON.parse(JSON.stringify(budget)),
           status: 'pending', // 'pending' | 'unchanged' | 'modified'
           originalPlayers: teamPlayers.map(p => ({ ...p })),
           newPlayers: teamPlayers.map(p => ({ ...p })),
@@ -7623,8 +7680,81 @@ const AdminApp = {
 
     this.renderMidseasonClubSelectors();
     this.detectCurrentDuplicates();
-    this.setMidseasonStep(this.midseason.step || 1);
+    const selectedDraft = this.midseason.draftRosters[this.midseason.currentTeamId];
+    this.setMidseasonStep(selectedDraft && selectedDraft.stage < 4 ? Math.min(selectedDraft.stage, 3) : 1);
     this.renderCurrentMidseasonTeam();
+  },
+
+  async persistMidseasonDraft(teamId, retried = false) {
+    const draft = this.midseason.draftRosters[teamId];
+    if (!draft || this.providerMode !== 'legacy') {
+      this.showToast('El guardado local requiere el proveedor data.js.', 'error');
+      return false;
+    }
+    const snapshot = JSON.parse(JSON.stringify({ ...draft, season: this.data.season, updatedAt: new Date().toISOString() }));
+    try {
+      const base = await this.getApiBase();
+      const response = await fetch(`${base}/api/market/draft`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ teamId, draft: snapshot }) });
+      const result = await response.json();
+      if (!response.ok && !retried && result.error?.includes('La copia original no coincide con los datos actuales')) {
+        const freshResponse = await fetch(`${base}/api/data?_t=${Date.now()}`, { cache: 'no-store' });
+        if (!freshResponse.ok) throw new Error('No se pudieron recargar los datos actuales del club.');
+        const fresh = await freshResponse.json();
+        if (fresh.midseasonMarketState?.clubs?.[teamId]) throw new Error('Otro borrador de este club ya fue guardado. Recarga la página para revisarlo.');
+        const currentTeam = (fresh.teams || []).find(team => team.id === teamId);
+        if (!currentTeam) throw new Error('El club ya no existe en los datos actuales.');
+        const currentPlayers = (fresh.players || []).filter(player => player.teamId === teamId);
+        const currentBudgetDetails = (fresh.teamBudgets || {})[teamId] || currentTeam.budgetDetails || {};
+        const currentBudget = Number(Number.isFinite(currentTeam.budget) ? currentTeam.budget / 1000000 : (currentBudgetDetails.presupuestoFinal ?? 0));
+        this.data.players = fresh.players;
+        this.data.teams = fresh.teams;
+        this.data.teamBudgets = fresh.teamBudgets;
+        this.data.midseasonMarketState = fresh.midseasonMarketState;
+        const oldBudget = draft.originalBudget;
+        draft.originalPlayers = JSON.parse(JSON.stringify(currentPlayers));
+        draft.originalBudget = currentBudget;
+        draft.originalBudgetDetails = JSON.parse(JSON.stringify(currentBudgetDetails));
+        if (oldBudget !== currentBudget) draft.finance = { initial: currentBudget, income: 0, expenses: 0, reportedFinal: currentBudget, touched: false };
+        if (draft.status === 'modified') {
+          if (!this.analyzeCurrentClubChanges()) return false;
+        } else if (draft.status === 'unchanged') {
+          draft.newPlayers = currentPlayers.map(player => ({ ...player }));
+          draft.kept = draft.newPlayers.map(player => ({ ...player }));
+          draft.altas = [];
+          draft.bajas = [];
+        } else {
+          draft.newPlayers = currentPlayers.map(player => ({ ...player }));
+          draft.kept = draft.newPlayers.map(player => ({ ...player }));
+        }
+        const persisted = await this.persistMidseasonDraft(teamId, true);
+        if (persisted) this.showToast('Plantilla de referencia actualizada y borrador guardado.', 'success');
+        return persisted;
+      }
+      if (!response.ok || !result.success) throw new Error(result.error || `HTTP ${response.status}`);
+      this.data.midseasonMarketState = this.data.midseasonMarketState || { version: 1, clubs: {} };
+      this.data.midseasonMarketState.clubs[teamId] = snapshot;
+      draft.updatedAt = snapshot.updatedAt;
+      return true;
+    } catch (error) {
+      this.showToast(`No se guardó el borrador de ${draft.teamName}: ${error.message}`, 'error');
+      return false;
+    }
+  },
+
+  async rebaseCurrentClubBudget() {
+    const teamId = this.midseason.currentTeamId;
+    const report = document.getElementById('midseason-finance-report')?.value || '';
+    try {
+      const base = await this.getApiBase();
+      const response = await fetch(`${base}/api/market/rebase-budget`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ teamId }) });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || `HTTP ${response.status}`);
+      this.midseason.draftRosters[teamId] = result.draft;
+      this.midseason.draftRosters[teamId].financeReport = report || result.draft.financeReport || '';
+      this.data.midseasonMarketState.clubs[teamId] = result.draft;
+      this.renderCurrentMidseasonTeam();
+      this.showToast('Saldo inicial sincronizado con el presupuesto público. Interpreta de nuevo el reporte.', 'success');
+    } catch (error) { this.showToast(`No se pudo sincronizar: ${error.message}`, 'error'); }
   },
 
   setMidseasonStep(stepNum) {
@@ -7652,7 +7782,41 @@ const AdminApp = {
     if (stepNum === 3) {
       this.renderActiveLoansReport();
       this.renderLoanClauses();
+      this.renderMarketReserve();
     }
+  },
+
+  renderMarketReserve() {
+    const container = document.getElementById('midseason-market-reserve');
+    if (!container) return;
+    container.replaceChildren();
+    const items = this.data.marketReserve || [];
+    if (!items.length) { container.textContent = 'Sin registros pendientes.'; return; }
+    items.forEach(item => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;padding:.5rem;border-bottom:1px solid var(--border-color)';
+      const label = document.createElement('span'); label.textContent = `${item.player || 'Jugador'} · ${item.reason || ''} · ${item.otherClub || item.fromTeamId || ''}`; row.appendChild(label);
+      const status = document.createElement('select'); status.className = 'form-select';
+      [['pending', 'Pendiente'], ['possible', 'Posible coincidencia'], ['conflict', 'Conflicto'], ['conciliated', 'Conciliado'], ['resolved', 'Resuelto manualmente'], ['discarded', 'Descartado']].forEach(([value, name]) => { const option = document.createElement('option'); option.value = value; option.textContent = name; option.selected = item.status === value; status.appendChild(option); });
+      row.appendChild(status);
+      const notes = document.createElement('input'); notes.className = 'form-control'; notes.placeholder = 'Notas de conciliación'; notes.value = item.notes || ''; row.appendChild(notes);
+      const save = document.createElement('button'); save.className = 'btn btn-secondary'; save.textContent = 'Guardar';
+      save.onclick = () => this.updateMarketReserve(item.id, status.value, notes.value); row.appendChild(save);
+      container.appendChild(row);
+    });
+  },
+
+  async updateMarketReserve(id, status, notes) {
+    try {
+      const base = await this.getApiBase();
+      const response = await fetch(`${base}/api/market/reserve`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, status, notes }) });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || `HTTP ${response.status}`);
+      this.data.marketReserve = result.data.marketReserve;
+      this.data.midseasonMarketAudit = result.data.midseasonMarketAudit;
+      this.renderMarketReserve();
+      this.showToast('Reserva actualizada.', 'success');
+    } catch (error) { this.showToast(`No se guardó la reserva: ${error.message}`, 'error'); }
   },
 
   renderMidseasonClubSelectors() {
@@ -7667,9 +7831,11 @@ const AdminApp = {
       const draft = this.midseason.draftRosters[t.id];
       const status = draft ? draft.status : 'pending';
       let icon = '⚪';
-      if (status === 'unchanged') { icon = '🟢'; confirmedCount++; }
-      else if (status === 'modified') { icon = '🔄'; confirmedCount++; }
-      return `<option value="${t.id}" ${t.id === this.midseason.currentTeamId ? 'selected' : ''}>${icon} ${t.name} (${(t.division || 'ORO').toUpperCase()})</option>`;
+      if (status === 'unchanged') icon = '🟢';
+      else if (status === 'modified') icon = '🔄';
+      else if (status === 'finished') { icon = '✅'; confirmedCount++; }
+      const stageLabel = draft && draft.updatedAt ? (status === 'finished' ? 'Finalizado' : status === 'unchanged' ? 'No modificar' : `Etapa ${draft.stage || 1}`) : 'Sin iniciar';
+      return `<option value="${t.id}" ${t.id === this.midseason.currentTeamId ? 'selected' : ''}>${icon} ${this.escape(t.name)} · ${stageLabel}</option>`;
     }).join('');
 
     pills.innerHTML = this.data.teams.map(t => {
@@ -7677,7 +7843,7 @@ const AdminApp = {
       const status = draft ? draft.status : 'pending';
       const isActive = t.id === this.midseason.currentTeamId;
       let extraClass = '';
-      if (status === 'unchanged') extraClass = 'status-done';
+      if (status === 'unchanged' || status === 'finished') extraClass = 'status-done';
       else if (status === 'modified') extraClass = 'status-modified';
       if (isActive) extraClass += ' active';
 
@@ -7702,8 +7868,11 @@ const AdminApp = {
 
   onMidseasonTeamSelected(teamId) {
     this.midseason.currentTeamId = teamId;
+    const draft = this.midseason.draftRosters[teamId];
+    this.setMidseasonStep(draft && draft.stage < 4 ? Math.min(draft.stage, 3) : 1);
     this.renderMidseasonClubSelectors();
     this.renderCurrentMidseasonTeam();
+    if (this.midseason.step === 2) this.renderMarketCases();
   },
 
   navigateMidseasonClub(delta) {
@@ -7721,6 +7890,13 @@ const AdminApp = {
     if (!team) return;
 
     const draft = this.midseason.draftRosters[teamId];
+    const publicBudget = Number.isFinite(team.budget) ? team.budget / 1000000 : Number((this.data.teamBudgets || {})[teamId]?.presupuestoFinal);
+    const budgetNotice = document.getElementById('midseason-budget-source-notice');
+    const rebaseButton = document.getElementById('midseason-rebase-budget-btn');
+    if (budgetNotice) budgetNotice.textContent = `Presupuesto público del club: ${publicBudget}M · saldo inicial del borrador: ${draft.originalBudget}M.`;
+    if (rebaseButton) rebaseButton.style.display = Number.isFinite(publicBudget) && Math.abs(publicBudget - draft.originalBudget) > 0.001 && draft.status !== 'finished' ? 'inline-flex' : 'none';
+    const progressBtn = document.getElementById('midseason-save-progress-btn');
+    if (progressBtn) progressBtn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> ${draft.updatedAt ? 'Guardar progreso' : 'Iniciar actualización'}`;
 
     // Info header
     const nameEl = document.getElementById('midseason-club-name');
@@ -7733,8 +7909,12 @@ const AdminApp = {
     if (logoEl) logoEl.src = team.logo || 'Imagenes/placeholder.png';
 
     if (badgeEl) {
-      if (draft.status === 'unchanged') {
-        badgeEl.textContent = '🟢 Sin Cambios (23)';
+      if (draft.status === 'finished') {
+        badgeEl.textContent = '✅ Corte finalizado';
+        badgeEl.style.background = 'rgba(16, 185, 129, 0.15)';
+        badgeEl.style.color = '#10b981';
+      } else if (draft.status === 'unchanged') {
+        badgeEl.textContent = '🟢 No modificar';
         badgeEl.style.background = 'rgba(16, 185, 129, 0.15)';
         badgeEl.style.color = '#10b981';
       } else if (draft.status === 'modified') {
@@ -7742,7 +7922,7 @@ const AdminApp = {
         badgeEl.style.background = 'rgba(59, 130, 246, 0.15)';
         badgeEl.style.color = '#60a5fa';
       } else {
-        badgeEl.textContent = '⚪ Pendiente de Revisar';
+        badgeEl.textContent = draft.updatedAt ? `⚪ Borrador · etapa ${draft.stage || 1}` : '⚪ Sin iniciar';
         badgeEl.style.background = 'rgba(255, 255, 255, 0.08)';
         badgeEl.style.color = 'var(--text-secondary)';
       }
@@ -7784,6 +7964,8 @@ const AdminApp = {
       const input = document.getElementById(`midseason-finance-${field}`);
       if (input) input.value = draft.finance ? (draft.finance[field] || 0) : 0;
     });
+    const report = document.getElementById('midseason-finance-report');
+    if (report) report.value = draft.financeReport || '';
     this.renderMidseasonFinance(draft);
 
     // Render diff card if modified
@@ -7801,6 +7983,18 @@ const AdminApp = {
       this.onMidseasonInputChanged();
       this.showToast('Plantilla actual copiada al editor. Ahora puedes modificar las altas y bajas.', 'info');
     }
+  },
+
+  async saveMidseasonProgress() {
+    const draft = this.midseason.draftRosters[this.midseason.currentTeamId];
+    if (!draft) return;
+    draft.rawText = document.getElementById('midseason-plaintext-input')?.value || '';
+    draft.financeReport = document.getElementById('midseason-finance-report')?.value || '';
+    draft.status = 'pending';
+    draft.stage = 1;
+    if (!await this.persistMidseasonDraft(draft.teamId)) return;
+    this.renderMidseasonClubSelectors();
+    this.showToast(`Progreso de ${draft.teamName} guardado.`, 'success');
   },
 
   onMidseasonInputChanged() {
@@ -7826,18 +8020,22 @@ const AdminApp = {
     }
   },
 
-  markCurrentClubUnchanged() {
+  async markCurrentClubUnchanged() {
     const teamId = this.midseason.currentTeamId;
     const team = this.getTeamById(teamId);
     if (!team) return;
 
     const draft = this.midseason.draftRosters[teamId];
+    const previous = JSON.parse(JSON.stringify(draft));
     draft.status = 'unchanged';
     draft.newPlayers = draft.originalPlayers.map(p => ({ ...p }));
     draft.rawText = draft.originalPlayers.map(p => `${p.position || 'MC'} ${p.name}`).join('\n');
     draft.altas = [];
     draft.bajas = [];
     draft.kept = draft.originalPlayers.map(p => ({ ...p }));
+    draft.finance = { initial: draft.originalBudget, income: 0, expenses: 0, reportedFinal: draft.originalBudget, touched: false };
+    draft.stage = 4;
+    if (!await this.persistMidseasonDraft(teamId)) { this.midseason.draftRosters[teamId] = previous; return; }
     this.recordMidseasonEvent('roster_confirmed_unchanged', { teamId, teamName: team.name });
 
     this.renderMidseasonClubSelectors();
@@ -7908,6 +8106,7 @@ const AdminApp = {
     const referencedPlayers = new Set();
     (this.data.teams || []).forEach(team => {
       const draft = this.midseason.draftRosters[team.id];
+      if (!draft || draft.status !== 'modified') return;
       (draft && draft.newPlayers || []).filter(player => !player.excluded).forEach(entry => {
         const exact = this.getGlobalExactCandidates(entry.name);
         const key = this.caseKeyForEntry(entry, exact);
@@ -7953,6 +8152,8 @@ const AdminApp = {
     });
     (this.data.players || []).forEach(player => {
       if (!player.teamId || referencedPlayers.has(player.id)) return;
+      const sourceDraft = this.midseason.draftRosters[player.teamId];
+      if (!sourceDraft || sourceDraft.status !== 'modified') return;
       const key = `player:${player.id}`;
       cases.set(key, { id: `case_${player.id}`, key, rawLines: [], name: player.name, position: player.position, playerId: player.id, candidate: player, confidence: 'exacta', evidence: 'No aparece en ninguna plantilla final.', previousTeamId: player.teamId, ownerTeamId: this.getPlayerOwnerTeamId(player), destinationTeamIds: [], occurrences: [], classification: 'baja', pending: [], loanClause: null, decisions: [] });
     });
@@ -7962,6 +8163,20 @@ const AdminApp = {
   goToCaseConciliation() {
     this.midseason.reviewItems = []; // tickets v1 no son compatibles con el expediente único.
     this.midseason.marketCases = this.buildMarketCases();
+    this.midseason.marketCases.forEach(record => {
+      const teamId = record.destinationTeamIds[0];
+      const saved = this.midseason.draftRosters[teamId]?.caseDecisions?.[record.key];
+      if (!saved) return;
+      record.playerId = saved.playerId;
+      record.candidate = saved.playerId ? (this.data.players || []).find(p => p.id === saved.playerId) : null;
+      record.confidence = saved.confidence;
+      record.ownerTeamId = saved.ownerTeamId;
+      record.classification = saved.classification;
+      record.loanClause = saved.loanClause;
+      record.pending = saved.pending;
+      record.decisions = saved.decisions;
+      record.occurrences.forEach(o => { o.entry.resolvedPlayerId = saved.playerId; o.entry.createNew = saved.confidence === 'nuevo'; });
+    });
     this.midseason.detectedDeals = this.midseason.marketCases.filter(c => c.classification === 'traspaso' || c.classification === 'prestamo').map(c => {
       const destinationTeamId = c.destinationTeamIds[0];
       const destination = this.getTeamById(destinationTeamId);
@@ -7983,7 +8198,7 @@ const AdminApp = {
       if (player) {
         record.playerId = player.id; record.candidate = player; record.previousTeamId = player.teamId;
         record.confidence = 'manual'; record.evidence = 'Identidad confirmada manualmente.';
-        record.pending = record.pending.filter(x => !x.includes('identidad') && !x.includes('Crea el jugador') && !x.includes('Confirma'));
+        record.pending = record.pending.filter(x => !/identidad|crea el jugador|confirma/i.test(x));
         record.occurrences.forEach(o => { o.entry.resolvedPlayerId = player.id; });
         const destination = record.destinationTeamIds[0];
         record.classification = record.occurrences.some(o => o.entry.isLoaned) ? 'prestamo' : (player.teamId === destination ? 'permanece' : 'traspaso');
@@ -7991,9 +8206,17 @@ const AdminApp = {
       }
     } else if (field === 'ownerTeamId') {
       record.ownerTeamId = value; record.pending = record.pending.filter(x => !x.includes('propietario'));
-    } else if (field === 'classification') record.classification = value;
+    } else if (field === 'classification') {
+      record.classification = value;
+      if (value === 'prestamo') {
+        record.loanClause = record.loanClause || { type: 'none', amount: 0, decisionTeamId: record.destinationTeamIds[0], expiresSeason: '', status: 'pending', notes: '' };
+        if (!record.ownerTeamId && !record.pending.some(x => x.includes('propietario'))) record.pending.push('Selecciona el club propietario del préstamo.');
+      }
+    }
     else if (field.startsWith('clause.')) { record.loanClause = record.loanClause || {}; record.loanClause[field.slice(7)] = value; }
-    else if (field === 'create') { record.playerId = null; record.confidence = 'nuevo'; record.occurrences.forEach(o => { o.entry.createNew = true; }); record.pending = record.pending.filter(x => !x.includes('Crea el jugador') && !x.includes('Confirma')); }
+    else if (field === 'create') { record.playerId = null; record.confidence = 'nuevo'; record.occurrences.forEach(o => { o.entry.createNew = true; }); record.pending = record.pending.filter(x => !/identidad|crea el jugador|confirma/i.test(x)); }
+    else if (field === 'free') { record.playerId = null; record.confidence = 'nuevo'; record.classification = 'alta_libre'; record.occurrences.forEach(o => { o.entry.createNew = true; }); record.pending = record.pending.filter(x => !/identidad|crea el jugador|confirma/i.test(x)); }
+    else if (field === 'exclude') { record.classification = 'excluido'; record.pending = []; record.occurrences.forEach(o => { o.entry.excluded = true; }); }
     if ((record.classification === 'traspaso' || record.classification === 'prestamo') && record.playerId && !this.midseason.detectedDeals.some(deal => deal.caseId === id)) {
       const destinationTeamId = record.destinationTeamIds[0];
       const fromTeamId = record.classification === 'prestamo' ? record.ownerTeamId : record.previousTeamId;
@@ -8009,6 +8232,12 @@ const AdminApp = {
     });
     this.midseason.freeAgents = this.midseason.marketCases.filter(c => c.classification === 'baja');
     this.midseason.newExternal = this.midseason.marketCases.filter(c => c.classification === 'alta_libre');
+    record.decisions.push({ field, value, at: new Date().toISOString() });
+    const draft = this.midseason.draftRosters[record.destinationTeamIds[0]];
+    if (draft) {
+      draft.caseDecisions = draft.caseDecisions || {};
+      draft.caseDecisions[record.key] = { playerId: record.playerId, confidence: record.confidence, ownerTeamId: record.ownerTeamId, classification: record.classification, loanClause: record.loanClause, pending: record.pending, decisions: record.decisions };
+    }
     this.renderConciliationStep();
     this.setMidseasonStep(2);
   },
@@ -8017,13 +8246,49 @@ const AdminApp = {
     const container = document.getElementById('midseason-review-inbox');
     const count = document.getElementById('midseason-review-count');
     if (!container) return;
-    const records = this.midseason.marketCases || [];
+    const records = (this.midseason.marketCases || []).filter(c => c.destinationTeamIds.includes(this.midseason.currentTeamId) || (c.classification === 'baja' && c.previousTeamId === this.midseason.currentTeamId));
+    const summary = document.getElementById('midseason-club-confirm-summary');
+    const draft = this.midseason.draftRosters[this.midseason.currentTeamId];
+    if (summary && draft) {
+      const counts = records.reduce((result, record) => { result[record.classification] = (result[record.classification] || 0) + 1; return result; }, {});
+      const finance = draft.finance || {};
+      summary.textContent = `${draft.teamName}: ${draft.originalPlayers.length} → ${(draft.newPlayers || []).filter(p => !p.excluded).length} jugadores · ${counts.traspaso || 0} traspasos · ${counts.prestamo || 0} préstamos · ${counts.alta_libre || 0} altas libres · ${counts.baja || 0} bajas · ${records.filter(c => c.pending.length).length} pendientes · presupuesto ${draft.originalBudget}M → ${finance.reportedFinal ?? '—'}M.`;
+    }
     const shown = this.midseason.caseFilter === 'all' ? records : records.filter(c => c.pending.length);
     if (count) count.textContent = records.filter(c => c.pending.length).length;
     const options = (this.data.players || []).map(p => `<option value="${p.id}">${this.escape(p.name)}</option>`).join('');
     const clubs = (this.data.teams || []).map(t => `<option value="${t.id}">${this.escape(t.name)}</option>`).join('');
     const byClub = new Map(); shown.forEach(c => { const club = c.destinationTeamIds[0] || c.previousTeamId || 'sin_club'; if (!byClub.has(club)) byClub.set(club, []); byClub.get(club).push(c); });
     container.innerHTML = `<div style="margin-bottom:.75rem;display:flex;gap:.5rem;align-items:center;"><button class="btn btn-secondary" onclick="AdminApp.midseason.caseFilter='pending';AdminApp.renderMarketCases()">Pendientes (${records.filter(c=>c.pending.length).length})</button><button class="btn btn-secondary" onclick="AdminApp.midseason.caseFilter='all';AdminApp.renderMarketCases()">Todos (${records.length})</button></div>` + [...byClub.entries()].map(([clubId, items]) => `<section style="margin-bottom:1rem;"><h4 style="color:#93c5fd;">${this.escape((this.getTeamById(clubId) || {}).name || 'Bajas / libres')} · ${items.length}</h4>${items.map(c => `<article style="padding:.8rem;border:1px solid ${c.pending.length ? 'rgba(245,158,11,.5)' : 'rgba(16,185,129,.35)'};border-radius:8px;margin:.5rem 0;background:rgba(15,23,42,.45);"><strong>${this.escape(c.name)}</strong> <span style="font-size:.75rem;color:#a7f3d0;">${this.escape(c.classification)} · ${this.escape(c.confidence)}</span><div style="font-size:.78rem;color:var(--text-muted);">${this.escape(c.evidence)} · línea: ${this.escape(c.rawLines[0] || '—')}</div><div style="font-size:.8rem;color:#fbbf24;">${c.pending.map(message => this.escape(message)).join(' · ') || 'Sin acción pendiente'}</div>${c.classification === 'prestamo' ? `<div style="display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.55rem;padding:.5rem;background:rgba(168,85,247,.08);border-radius:6px;"><select class="form-select" onchange="AdminApp.updateMarketCase('${c.id}','clause.type',this.value)"><option value="none" ${(c.loanClause || {}).type === 'none' ? 'selected' : ''}>Sin cláusula</option><option value="option" ${(c.loanClause || {}).type === 'option' ? 'selected' : ''}>Opción</option><option value="obligation" ${(c.loanClause || {}).type === 'obligation' ? 'selected' : ''}>Obligación</option></select><input class="form-control" style="max-width:110px;" type="number" placeholder="Importe" value="${(c.loanClause || {}).amount || 0}" onchange="AdminApp.updateMarketCase('${c.id}','clause.amount',this.value)"><input class="form-control" style="max-width:130px;" placeholder="Vencimiento" value="${this.escape((c.loanClause || {}).expiresSeason || '')}" onchange="AdminApp.updateMarketCase('${c.id}','clause.expiresSeason',this.value)"></div>` : ''}${c.pending.length ? `<div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem;"><select id="case-player-${c.id}" class="form-select"><option value="">Vincular identidad…</option>${options}</select><button class="btn btn-secondary" onclick="AdminApp.updateMarketCase('${c.id}','playerId',document.getElementById('case-player-${c.id}').value)">Vincular</button><button class="btn btn-secondary" onclick="AdminApp.updateMarketCase('${c.id}','create','1')">Crear</button>${c.classification === 'prestamo' ? `<select id="case-owner-${c.id}" class="form-select"><option value="">Propietario…</option>${clubs}</select><button class="btn btn-secondary" onclick="AdminApp.updateMarketCase('${c.id}','ownerTeamId',document.getElementById('case-owner-${c.id}').value)">Confirmar propietario</button>` : ''}</div>` : ''}</article>`).join('')}</section>`).join('');
+    const articles = container.querySelectorAll('article');
+    shown.forEach((record, index) => {
+      const article = articles[index];
+      if (!article || record.classification === 'baja') return;
+      const controls = document.createElement('div');
+      controls.style.cssText = 'display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem';
+      const select = document.createElement('select');
+      select.className = 'form-select';
+      ['permanece', 'alta_libre', 'traspaso', 'prestamo', 'retorno'].forEach(kind => {
+        const option = document.createElement('option'); option.value = kind; option.textContent = kind; option.selected = record.classification === kind; select.appendChild(option);
+      });
+      select.onchange = () => this.updateMarketCase(record.id, 'classification', select.value);
+      controls.appendChild(select);
+      if (record.pending.length) {
+        const free = document.createElement('button'); free.className = 'btn btn-secondary'; free.textContent = 'Registrar libre'; free.onclick = () => this.updateMarketCase(record.id, 'free', ''); controls.appendChild(free);
+        const exclude = document.createElement('button'); exclude.className = 'btn btn-danger'; exclude.textContent = 'Excluir'; exclude.onclick = () => this.updateMarketCase(record.id, 'exclude', ''); controls.appendChild(exclude);
+      }
+      if (record.classification === 'prestamo') {
+        const owner = document.createElement('select'); owner.className = 'form-select';
+        const empty = document.createElement('option'); empty.value = ''; empty.textContent = 'Club propietario…'; owner.appendChild(empty);
+        (this.data.teams || []).forEach(team => { const option = document.createElement('option'); option.value = team.id; option.textContent = team.name; option.selected = record.ownerTeamId === team.id; owner.appendChild(option); });
+        owner.onchange = () => this.updateMarketCase(record.id, 'ownerTeamId', owner.value); controls.appendChild(owner);
+        const notes = document.createElement('input'); notes.className = 'form-control'; notes.placeholder = 'Notas de cláusula'; notes.value = record.loanClause?.notes || ''; notes.onchange = () => this.updateMarketCase(record.id, 'clause.notes', notes.value); controls.appendChild(notes);
+        const decider = document.createElement('select'); decider.className = 'form-select';
+        (this.data.teams || []).forEach(team => { const option = document.createElement('option'); option.value = team.id; option.textContent = `Decide: ${team.name}`; option.selected = record.loanClause?.decisionTeamId === team.id; decider.appendChild(option); });
+        decider.onchange = () => this.updateMarketCase(record.id, 'clause.decisionTeamId', decider.value); controls.appendChild(decider);
+      }
+      article.appendChild(controls);
+    });
   },
 
   analyzeCurrentClubChanges() {
@@ -8307,12 +8572,29 @@ const AdminApp = {
     this.showToast(`"${baja.name}" vinculado exitosamente con "${alta.name}".`, 'success');
   },
 
-  saveCurrentClubDraft() {
+  async saveCurrentClubDraft() {
+    const raw = document.getElementById('midseason-plaintext-input')?.value || '';
+    const seen = new Set();
+    for (const [index, source] of raw.split(/\r?\n/).entries()) {
+      const line = source.trim();
+      if (!line) continue;
+      const match = line.match(/^(PT|CT|LI|LD|MCD|MC|MP|II|ID|ED|EI|SD|DC) (.+)$/i);
+      const name = match ? this.stripLoanMarker(match[2]).trim() : '';
+      const identity = this.normalizePlayerKey(name);
+      if (!match || !identity || seen.has(identity)) {
+        this.showToast(`Línea ${index + 1}: ${line || '(vacía)'} · ${!match ? 'posición o formato inválido' : !identity ? 'nombre vacío' : 'jugador duplicado'}.`, 'error');
+        return;
+      }
+      seen.add(identity);
+    }
     const draft = this.analyzeCurrentClubChanges();
     if (!draft) return;
+    draft.financeReport = document.getElementById('midseason-finance-report')?.value || '';
 
     draft.status = 'modified';
+    draft.stage = 2;
     draft.finance = draft.finance || { initial: 0, income: 0, expenses: 0, reportedFinal: 0, touched: false };
+    if (!await this.persistMidseasonDraft(draft.teamId)) return;
     this.recordMidseasonEvent('roster_submitted', { teamId: draft.teamId, teamName: draft.teamName, rawText: draft.rawText, finance: { ...draft.finance } });
     this.renderMidseasonClubSelectors();
     this.renderCurrentMidseasonTeam();
@@ -8327,11 +8609,22 @@ const AdminApp = {
     }, 400);
   },
 
-  resetMidseasonDraft() {
-    if (!confirm('¿Estás seguro de reiniciar el borrador del mercado de mitad de temporada? Se restablecerán las plantillas originales de la base de datos.')) return;
-    this.midseason.draftRosters = {};
-    this.initMidseasonMarketView();
-    this.showToast('Borrador de mercado reiniciado.', 'info');
+  async resetMidseasonDraft() {
+    const teamId = this.midseason.currentTeamId;
+    const team = this.getTeamById(teamId);
+    if (!team || !confirm(`¿Reiniciar únicamente el borrador de ${team.name}?`)) return;
+    try {
+      const base = await this.getApiBase();
+      const response = await fetch(`${base}/api/market/draft`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ teamId, reset: true }) });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || `HTTP ${response.status}`);
+      if (this.data.midseasonMarketState?.clubs) delete this.data.midseasonMarketState.clubs[teamId];
+      this.midseason.hydratedData = null;
+      this.initMidseasonMarketView();
+      this.showToast(`Borrador de ${team.name} reiniciado.`, 'info');
+    } catch (error) {
+      this.showToast(`No se pudo reiniciar: ${error.message}`, 'error');
+    }
   },
 
   goToConciliationStep() {
@@ -8624,7 +8917,53 @@ const AdminApp = {
     this.recordMidseasonEvent('loan_clause_drafted', { index: idx, field, value });
   },
 
+  async saveMarketReview() {
+    const teamId = this.midseason.currentTeamId;
+    const draft = this.midseason.draftRosters[teamId];
+    if (!draft) return false;
+    if (!await this.persistMidseasonDraft(teamId)) return false;
+    this.showToast(`Revisión de ${draft.teamName} guardada.`, 'success');
+    return true;
+  },
+
+  async confirmCurrentClubMarket() {
+    const teamId = this.midseason.currentTeamId;
+    const draft = this.midseason.draftRosters[teamId];
+    if (!draft) return;
+    if (draft.status === 'finished') {
+      this.showToast('Este corte ya está confirmado.', 'info');
+      return;
+    }
+    if (draft.status !== 'modified' && draft.status !== 'unchanged') {
+      this.showToast('Guarda primero la plantilla del club.', 'error');
+      return;
+    }
+    if (draft.status === 'modified' && !(this.midseason.marketCases || []).length) this.goToCaseConciliation();
+    const cases = (this.midseason.marketCases || []).filter(c => c.destinationTeamIds.includes(teamId));
+    if (cases.some(c => c.pending.length || c.destinationTeamIds.length !== 1)) {
+      this.showToast('Resuelve los expedientes pendientes de este club.', 'error');
+      this.setMidseasonStep(2);
+      return;
+    }
+    if (!await this.persistMidseasonDraft(teamId)) return;
+    if (!confirm(`¿Confirmar el corte de ${draft.teamName} y actualizar su plantilla y presupuesto públicos?`)) return;
+    try {
+      const base = await this.getApiBase();
+      const compact = cases.map(c => ({ name: c.name, playerId: c.playerId, confidence: c.confidence, classification: c.classification, ownerTeamId: c.ownerTeamId, destinationTeamIds: c.destinationTeamIds, pending: c.pending, loanClause: c.loanClause, decisions: c.decisions }));
+      const response = await fetch(`${base}/api/market/confirm`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ teamId, cases: compact }) });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || `HTTP ${response.status}`);
+      await this.loadData();
+      this.midseason.currentTeamId = teamId;
+      this.initMidseasonMarketView();
+      this.showToast(`Corte de ${draft.teamName} confirmado.`, 'success');
+    } catch (error) {
+      this.showToast(`No se confirmó el club: ${error.message}`, 'error');
+    }
+  },
+
   async applyAllMidseasonMarket() {
+    return this.confirmCurrentClubMarket();
     const validationErrors = this.validateMidseasonMarket();
     if (validationErrors.length) {
       this.renderConciliationStep();
@@ -9787,7 +10126,7 @@ const AdminApp = {
       const prev = teamSel.value || 'all';
       teamSel.innerHTML = '<option value="all">-- Todos los Clubes --</option>';
       const sortedTeams = [...this.data.teams]
-        .filter(t => !t.hidden && t.division !== 'inactivo' && t.id !== 'brightonhovealbion' && t.id !== 'vascodagama')
+        .filter(t => !t.hidden && t.division !== 'inactivo' && t.id !== 'vascodagama')
         .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
       sortedTeams.forEach(t => {
         const opt = document.createElement('option');
@@ -10086,7 +10425,7 @@ const AdminApp = {
 
   getActiveSelectableTeams() {
     if (!this.data || !Array.isArray(this.data.teams)) return [];
-    return this.data.teams.filter(t => !t.hidden && t.id !== 'brightonhovealbion' && t.id !== 'vascodagama');
+    return this.data.teams.filter(t => !t.hidden && t.id !== 'vascodagama');
   },
 
   initTournamentGeneratorView() {

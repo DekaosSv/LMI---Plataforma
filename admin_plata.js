@@ -2960,7 +2960,7 @@ const PlataApp = {
 
   calculateStandings(division = 'plata') {
     if (!this.data || !this.data.teams) return [];
-    const divTeams = this.data.teams.filter(t => (t.division || 'oro') === division && !t.hidden && t.id !== 'brightonhovealbion' && t.id !== 'vascodagama');
+    const divTeams = this.data.teams.filter(t => (t.division || 'oro') === division && !t.hidden && t.id !== 'vascodagama');
 
     const stats = {};
     divTeams.forEach(t => {
@@ -3054,7 +3054,7 @@ const PlataApp = {
         : (p.teamId ? [[p.teamId, { [statKey]: p[statKey] || 0 }]] : []);
 
       teamEntries.forEach(([tId, s]) => {
-        if (tId === 'brightonhovealbion' || tId === 'vascodagama') return;
+        if (tId === 'vascodagama') return;
         const t = allTeams.find(tm => tm.id === tId);
         if (!t || t.hidden || t.division === 'inactivo') return;
         const tDiv = t.division || 'oro';
