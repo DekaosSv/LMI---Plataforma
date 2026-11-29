@@ -3027,12 +3027,11 @@ function renderMercado() {
   // 1. Calculate and render general stats
   let totalInvested = 0;
   let recordTransfer = { player: 'Ninguno', price: 0, dest: '' };
-  let activeLoansCount = 0;
+  const activeLoansCount = (lmiData.players || []).filter(p => p.isLoaned && p.teamId).length;
 
   movements.forEach(m => {
     const isFichaje = m.type.toLowerCase().includes('fichaje') || m.type.toLowerCase().includes('compra') || m.type.toLowerCase().includes('venta');
     const isPrestamoCosto = m.type.toLowerCase().includes('costo');
-    const isAnyPrestamo = m.type.toLowerCase().includes('préstamo') || m.type.toLowerCase().includes('prestamo');
 
     if (isFichaje || isPrestamoCosto) {
       totalInvested += m.price || 0;
@@ -3042,9 +3041,7 @@ function renderMercado() {
       recordTransfer = { player: m.player, price: m.price, dest: m.toTeamName || 'Liga' };
     }
 
-    if (isAnyPrestamo) {
-      activeLoansCount++;
-    }
+    // Current loans come from player state; historical movements remain in the ledger.
   });
 
   const statsRow = document.getElementById('market-stats-row');
@@ -3128,7 +3125,7 @@ function loadMarketForTeam(teamId) {
     } else {
       altasTbody.innerHTML = altas.map(m => {
         const seasonsText = m.seasons ? ` (${m.seasons} Temp.)` : '';
-        const priceVal = m.price > 0 ? `$${m.price.toFixed(1)}M USD` : 'Gratis';
+        const priceVal = m.price == null ? 'Sin conciliar' : m.price > 0 ? `$${m.price.toFixed(1)}M USD` : 'Gratis';
         let displayType = m.type;
         if (displayType.toLowerCase() === 'venta') {
           displayType = 'Compra';
@@ -3152,7 +3149,7 @@ function loadMarketForTeam(teamId) {
       bajasTbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">Sin bajas registradas.</td></tr>`;
     } else {
       bajasTbody.innerHTML = bajas.map(m => {
-        const priceVal = m.price > 0 ? `$${m.price.toFixed(1)}M USD` : 'Gratis';
+        const priceVal = m.price == null ? 'Sin conciliar' : m.price > 0 ? `$${m.price.toFixed(1)}M USD` : 'Gratis';
         let displayType = m.type;
         if (displayType.toLowerCase() === 'compra') {
           displayType = 'Venta';
@@ -3202,7 +3199,7 @@ function renderMarketRecords() {
         <td style="text-align: center; color: var(--text-muted); font-size: 0.8rem;"><i class="fa-solid fa-arrow-right"></i></td>
         <td>${renderTeamWithLogo(m.toTeamId, m.toTeamName)}</td>
         <td style="text-align: right; font-family: var(--font-heading); font-weight: 800; color: var(--lmi-green); font-size: 1.05rem;">
-          $${(m.price || 0).toFixed(1)}M USD
+          ${m.price == null ? 'Sin conciliar' : `$${m.price.toFixed(1)}M USD`}
         </td>
         <td style="font-size: 0.8rem; color: var(--text-muted); font-style: italic;">
           ${m.details || '-'}
@@ -3217,11 +3214,20 @@ function renderMarketPrestamos() {
   if (!tbody) return;
 
   const movements = lmiData.marketMovements || [];
-
-  // Filter for loans
-  const prestamos = movements.filter(m => {
-    const typeLower = m.type.toLowerCase();
-    return typeLower.includes('préstamo') || typeLower.includes('prestamo');
+  const prestamos = (lmiData.players || []).filter(p => p.isLoaned && p.teamId).map(p => {
+    const match = movements.find(m => (m.playerId === p.id ||
+      (m.player || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s*\(P\)\s*$/i, '').toLowerCase() ===
+      (p.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s*\(P\)\s*$/i, '').toLowerCase()) &&
+      m.toTeamId === p.teamId && /pr[eé]stamo/i.test(m.type || ''));
+    const owner = (lmiData.teams || []).find(t => t.id === p.ownerTeamId);
+    const team = (lmiData.teams || []).find(t => t.id === p.teamId);
+    return {
+      ...(match || {}), player: p.name, fromTeamId: p.ownerTeamId || '',
+      fromTeamName: owner ? owner.name : 'Propietario pendiente',
+      toTeamId: p.teamId, toTeamName: team ? team.name : p.teamId,
+      price: match ? match.price : null, seasons: match ? match.seasons : null,
+      details: match ? match.details : 'Cesión actual; condiciones pendientes de conciliar.'
+    };
   });
 
   if (prestamos.length === 0) {
@@ -3230,7 +3236,7 @@ function renderMarketPrestamos() {
   }
 
   tbody.innerHTML = prestamos.map(m => {
-    const priceVal = m.price > 0 ? `$${m.price.toFixed(1)}M USD` : 'Gratis';
+    const priceVal = m.price == null ? 'Sin conciliar' : m.price > 0 ? `$${m.price.toFixed(1)}M USD` : 'Gratis';
     const seasonsVal = m.seasons ? `${m.seasons} ${m.seasons === 1 ? 'temporada' : 'temporadas'}` : 'No especificado';
 
     return `
