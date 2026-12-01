@@ -135,10 +135,10 @@
         <div class="data-provider-control" title="Selector de origen para pruebas locales">
           <label for="data-provider-select">Datos</label>
           <select id="data-provider-select">
-            <option value="legacy">Legacy (data.js?v=1795917729>
+            <option value="legacy">Legacy (data.js)</option>
             <option value="supabase">Supabase LOCAL</option>
           </select>
-          <span id="data-provider-mode-badge">LEGACY · data.js?v=1795917729>
+          <span id="data-provider-mode-badge">LEGACY · data.js</span>
         </div>
         <button class="btn btn-secondary" id="btn-sync-cloud" onclick="AdminApp.syncWithCloud()" title="Descargar de GitHub los partidos que hayan registrado tus delegados" style="border-color: rgba(56, 189, 248, 0.4); color: #38bdf8;">
           <i class="fa-solid fa-arrows-rotate"></i>
@@ -148,7 +148,7 @@
           <i class="fa-solid fa-arrow-up-right-from-square"></i>
           <span>Ver Web</span>
         </a>
-        <button class="btn btn-primary" id="btn-save-data" title="Guardar cambios en data.js?v=1795917729">
+        <button class="btn btn-primary" id="btn-save-data" title="Guardar cambios en data.js">
           <i class="fa-solid fa-floppy-disk"></i>
           <span>Guardar Cambios</span>
         </button>
@@ -1743,7 +1743,7 @@
               ¡Mercado de Mitad de Temporada Aplicado Exitosamente!
             </h2>
             <p style="color: var(--text-secondary); font-size: 0.92rem; max-width: 650px; margin: 0 auto;">
-              Las plantillas confirmadas fueron actualizadas, los casos pendientes quedaron bloqueados, las estadísticas históricas se conservaron y el corte quedó auditado localmente en <code>data.js?v=1795917729>.
+              Las plantillas confirmadas fueron actualizadas, los casos pendientes quedaron bloqueados, las estadísticas históricas se conservaron y el corte quedó auditado localmente en <code>data.js</code>.
             </p>
           </div>
 
@@ -1955,7 +1955,7 @@
 
             <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
               <button class="btn-primary" onclick="AdminApp.saveData()" style="padding: 0.7rem 1.2rem; font-size: 0.88rem; background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
-                <i class="fa-solid fa-floppy-disk"></i> Guardar data.js?v=1795917729
+                <i class="fa-solid fa-floppy-disk"></i> Guardar data.js
               </button>
               <button class="btn-secondary" onclick="AdminApp.openDeployModal()" style="padding: 0.7rem 1.2rem; font-size: 0.88rem;">
                 <i class="fa-solid fa-cloud-arrow-up" style="color: #38bdf8;"></i> Publicar (Git)
@@ -2237,7 +2237,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title"><i class="fa-solid fa-award" style="color: var(--lmi-gold);"></i> Ganadores del Balón de Oro</h2>
-              <p class="card-desc">Sincronizado automáticamente con <code>data.js?v=1795917729> y <code>Registro Balon de Oro.txt</code>.</p>
+              <p class="card-desc">Sincronizado automáticamente con <code>data.js</code> y <code>Registro Balon de Oro.txt</code>.</p>
             </div>
             <button class="btn btn-gold" id="btn-add-bdo-modal">
               <i class="fa-solid fa-plus"></i> Añadir Ganador de Balón de Oro
@@ -3893,9 +3893,9 @@
   <div class="toast-box" id="toast-box"></div>
 
   <!-- Application Logic with cache-busting -->
-  <script src="data.js?v=1795917729"></script>
+  <script src="data.js?v=1796095488"></script>
   <script src="config.local.js"></script>
   <script src="src/data-provider.js"></script>
-  <script src="admin.js?v=1795917729"></script>
+  <script src="admin.js?v=1796095488"></script>
 </body>
 </html>

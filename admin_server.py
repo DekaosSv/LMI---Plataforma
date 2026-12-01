@@ -176,8 +176,10 @@ def update_index_cache_buster():
         try:
             with open(f_path, "r", encoding="utf-8") as f:
                 content = f.read()
-            updated = re.sub(r'data\.js(?:\?v=[^"\'\s>]+)?', f'data.js?v={new_v}', content)
-            updated = re.sub(r'admin\.js(?:\?v=[^"\'\s>]+)?', f'admin.js?v={new_v}', updated)
+            updated = re.sub(r'(?P<prefix>\b(?:src|href)=["\'])data\.js(?:\?v=[^"\']*)?',
+                             lambda m: f'{m.group("prefix")}data.js?v={new_v}', content)
+            updated = re.sub(r'(?P<prefix>\b(?:src|href)=["\'])admin\.js(?:\?v=[^"\']*)?',
+                             lambda m: f'{m.group("prefix")}admin.js?v={new_v}', updated)
             with open(f_path, "w", encoding="utf-8") as f:
                 f.write(updated)
             print(f"✅ '{html_file}' cache buster actualizado a v={new_v}")

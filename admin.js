@@ -4916,7 +4916,7 @@ const AdminApp = {
         </td>
         <td>${this.escape(m.fromTeamName || '-')}</td>
         <td>${this.escape(m.toTeamName || '-')}</td>
-        <td style="font-weight: 700; color: var(--lmi-gold);">${this.formatMoney(m.price || 0)}</td>
+        <td style="font-weight: 700; color: var(--lmi-gold);">${m.price == null ? 'Sin conciliar' : this.formatMoney(m.price)}</td>
         <td>
           <div style="display: flex; align-items: center; gap: 0.4rem;">
             <input type="number" min="1" max="10" value="${m.seasons || 1}" class="form-control" style="width: 58px; padding: 0.25rem 0.4rem; font-weight: 700; text-align: center;" onchange="AdminApp.quickUpdateMarketSeasons(${idx}, this.value)" title="Modificar temporadas del préstamo">
@@ -7095,6 +7095,7 @@ const AdminApp = {
   getPlayerOwnerTeamId(player) {
     if (!player) return '';
     if (player.ownerTeamId) return player.ownerTeamId;
+    if (player.isLoaned && !player.ownerTeamId) return '';
     const contract = (this.data.loanContracts || []).find(c =>
       (c.status === 'active' || c.status === 'pending') && (c.playerId === player.id || this.normalizePlayerKey(c.player) === this.normalizePlayerKey(player.name))
     );
@@ -7151,6 +7152,10 @@ const AdminApp = {
   updateLoanClause(contractId, field, value) {
     const contract = this.ensureLoanState().find(c => c.id === contractId);
     if (!contract) return;
+    if (field === 'status' && value === 'executed' && (!contract.ownerTeamId || contract.clauseType === 'none')) {
+      this.showToast('Confirma el propietario y la cláusula antes de ejecutar la compra.', 'error');
+      return;
+    }
     contract[field] = field === 'clauseAmount' ? (Number(value) || 0) : value;
     contract.updatedAt = new Date().toISOString();
     if (field === 'status' && value === 'executed') {
@@ -7170,7 +7175,7 @@ const AdminApp = {
   renderLoanClauses() {
     const container = document.getElementById('midseason-loan-clauses');
     if (!container) return;
-    const pending = this.ensureLoanState().filter(c => c.status === 'pending' || c.status === 'active');
+    const pending = this.ensureLoanState().filter(c => (c.status === 'pending' || c.status === 'active') && c.clauseType !== 'none');
     if (!pending.length) { container.innerHTML = '<div style="color:var(--text-muted);">No hay cláusulas de préstamo pendientes.</div>'; return; }
     container.innerHTML = pending.map(c => `<div style="padding:.7rem;border:1px solid rgba(168,85,247,.4);border-radius:8px;margin-bottom:.5rem;">
       <strong>${this.escape(c.player)}</strong> · ${this.escape(c.ownerTeamName)} → ${this.escape(c.currentTeamName)}
@@ -9155,13 +9160,26 @@ const AdminApp = {
     const tbody = document.getElementById('midseason-loans-tbody');
     if (!tbody || !this.data || !this.data.marketMovements) return;
 
-    // Los contratos son la fuente preferida: un historial de movimientos no implica que la cesión siga activa.
+    // La ficha actual decide si la cesión sigue vigente; el historial puede
+    // contener préstamos cancelados o ya comprados.
     const contracts = this.ensureLoanState().filter(c => c.status === 'pending' || c.status === 'active');
-    const loanMovements = contracts.length ? contracts.map(c => ({
-      player: c.player, playerId: c.playerId, fromTeamId: c.ownerTeamId, fromTeamName: c.ownerTeamName,
-      toTeamId: c.currentTeamId, toTeamName: c.currentTeamName, seasons: c.seasons,
-      details: c.notes, status: c.status, clauseType: c.clauseType, expiresSeason: c.expiresSeason
-    })) : (this.data.marketMovements || []).filter(m => (m.type || '').toLowerCase().includes('prestamo'));
+    const loanMovements = (this.data.players || []).filter(p => p.isLoaned && p.teamId).map(p => {
+      const contract = contracts.find(c => c.playerId === p.id);
+      const movement = (this.data.marketMovements || []).find(m =>
+        (m.playerId === p.id || this.normalizePlayerKey(m.player) === this.normalizePlayerKey(p.name)) &&
+        m.toTeamId === p.teamId && /pr[eé]stamo/i.test(m.type || '')
+      );
+      const ownerId = p.ownerTeamId || contract?.ownerTeamId || '';
+      return {
+        player: p.name, playerId: p.id, ownerTeamId: ownerId,
+        fromTeamId: ownerId, fromTeamName: this.getTeamById(ownerId)?.name || 'Propietario pendiente',
+        toTeamId: p.teamId, toTeamName: this.getTeamById(p.teamId)?.name || p.teamId,
+        seasons: contract?.seasons || movement?.seasons || null,
+        details: contract?.notes || movement?.details || 'Condiciones pendientes de conciliar',
+        status: ownerId ? 'active' : 'pending', clauseType: contract?.clauseType || 'none',
+        expiresSeason: contract?.expiresSeason || ''
+      };
+    });
 
     // Check which player is currently active in the destination team
     const playersMap = {};
@@ -9190,13 +9208,13 @@ const AdminApp = {
           <td style="color: #34d399; font-weight: 700;">${this.escape(m.toTeamName || '-')}</td>
           <td>
             <span class="badge" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.4); font-size: 0.8rem; font-weight: 700;">
-              ${m.seasons || 1} ${(m.seasons || 1) === 1 ? 'temporada' : 'temporadas'}
+              ${m.seasons ? `${m.seasons} ${m.seasons === 1 ? 'temporada' : 'temporadas'}` : 'Plazo por confirmar'}
             </span>
           </td>
           <td style="color: var(--text-secondary); font-size: 0.85rem;">${this.escape(m.details || 'Sin cláusulas adicionales')}</td>
           <td>
             <span class="badge" style="background: rgba(16, 185, 129, 0.15); color: #10b981; font-size: 0.75rem;">
-              <i class="fa-solid fa-circle-check"></i> Activo
+              <i class="fa-solid fa-circle-check"></i> ${m.ownerTeamId ? 'Activo' : 'Propietario pendiente'}
             </span>
           </td>
         </tr>
@@ -9211,10 +9229,10 @@ const AdminApp = {
       return;
     }
 
-    let report = `📋 REPORTE OFICIAL LMI - PRÉSTAMOS ACTIVOS (TEMPORADA 10)\n`;
+    let report = `📋 REPORTE OFICIAL LMI - PRÉSTAMOS ACTIVOS (${this.data.season || 'TEMPORADA ACTUAL'})\n`;
     report += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
     loans.forEach((l, idx) => {
-      report += `⚽ ${l.player} | ${l.fromTeamName} ➔ ${l.toTeamName} (${l.seasons || 1} temp)${l.details ? ' • ' + l.details : ''}\n`;
+      report += `⚽ ${l.player} | ${l.fromTeamName} ➔ ${l.toTeamName} (${l.seasons ? l.seasons + ' temp' : 'plazo pendiente'})${l.details ? ' • ' + l.details : ''}\n`;
     });
     report += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
     report += `Total de jugadores a préstamo activos: ${loans.length}\n`;
