@@ -1657,9 +1657,9 @@ var INITIAL_LMI_DATA = {
       "name": "Matías Soulé",
       "position": "MP",
       "teamId": "fcbayernmunich",
-      "goals": 1,
+      "goals": 2,
       "assists": 0,
-      "goals_liga": 1,
+      "goals_liga": 2,
       "assists_liga": 0,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -1671,9 +1671,9 @@ var INITIAL_LMI_DATA = {
         "fcbayernmunich": {
           "teamId": "fcbayernmunich",
           "teamName": "FC Bayern Múnich",
-          "goals": 1,
+          "goals": 2,
           "assists": 0,
-          "goals_liga": 1,
+          "goals_liga": 2,
           "assists_liga": 0,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -1721,9 +1721,9 @@ var INITIAL_LMI_DATA = {
       "position": "ED",
       "teamId": "fcbayernmunich",
       "goals": 6,
-      "assists": 2,
+      "assists": 3,
       "goals_liga": 5,
-      "assists_liga": 2,
+      "assists_liga": 3,
       "goals_champions": 1,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -1735,9 +1735,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "fcbayernmunich",
           "teamName": "FC Bayern Múnich",
           "goals": 6,
-          "assists": 2,
+          "assists": 3,
           "goals_liga": 5,
-          "assists_liga": 2,
+          "assists_liga": 3,
           "goals_champions": 1,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -1805,9 +1805,9 @@ var INITIAL_LMI_DATA = {
       "name": "Ademola Lookman",
       "position": "DC",
       "teamId": "fcbayernmunich",
-      "goals": 6,
+      "goals": 7,
       "assists": 2,
-      "goals_liga": 6,
+      "goals_liga": 7,
       "assists_liga": 1,
       "goals_champions": 0,
       "assists_champions": 1,
@@ -1818,9 +1818,9 @@ var INITIAL_LMI_DATA = {
       "statsByTeam": {
         "fcbayernmunich": {
           "teamId": "fcbayernmunich",
-          "goals": 6,
+          "goals": 7,
           "assists": 2,
-          "goals_liga": 6,
+          "goals_liga": 7,
           "assists_liga": 1,
           "goals_champions": 0,
           "assists_champions": 1,
@@ -3276,9 +3276,9 @@ var INITIAL_LMI_DATA = {
       "position": "SD",
       "teamId": "manchesterunited",
       "goals": 3,
-      "assists": 5,
+      "assists": 6,
       "goals_liga": 2,
-      "assists_liga": 4,
+      "assists_liga": 5,
       "goals_champions": 1,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -3290,9 +3290,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "manchesterunited",
           "teamName": "Manchester United",
           "goals": 3,
-          "assists": 5,
+          "assists": 6,
           "goals_liga": 2,
-          "assists_liga": 4,
+          "assists_liga": 5,
           "goals_champions": 1,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -3308,9 +3308,9 @@ var INITIAL_LMI_DATA = {
       "name": "Diego Forlán",
       "position": "DC",
       "teamId": "manchesterunited",
-      "goals": 17,
+      "goals": 19,
       "assists": 6,
-      "goals_liga": 12,
+      "goals_liga": 14,
       "assists_liga": 5,
       "goals_champions": 4,
       "assists_champions": 1,
@@ -3322,9 +3322,9 @@ var INITIAL_LMI_DATA = {
         "manchesterunited": {
           "teamId": "manchesterunited",
           "teamName": "Manchester United",
-          "goals": 17,
+          "goals": 19,
           "assists": 6,
-          "goals_liga": 12,
+          "goals_liga": 14,
           "assists_liga": 5,
           "goals_champions": 4,
           "assists_champions": 1,
@@ -3824,9 +3824,9 @@ var INITIAL_LMI_DATA = {
       "position": "SD",
       "teamId": "arsenal",
       "goals": 2,
-      "assists": 9,
+      "assists": 10,
       "goals_liga": 2,
-      "assists_liga": 8,
+      "assists_liga": 9,
       "goals_champions": 0,
       "assists_champions": 1,
       "goals_estelar": 0,
@@ -3837,9 +3837,9 @@ var INITIAL_LMI_DATA = {
         "arsenal": {
           "teamId": "arsenal",
           "goals": 2,
-          "assists": 9,
+          "assists": 10,
           "goals_liga": 2,
-          "assists_liga": 8,
+          "assists_liga": 9,
           "goals_champions": 0,
           "assists_champions": 1,
           "goals_estelar": 0,
@@ -3855,9 +3855,9 @@ var INITIAL_LMI_DATA = {
       "name": "Darwin Núñez",
       "position": "SD",
       "teamId": "arsenal",
-      "goals": 33,
+      "goals": 36,
       "assists": 11,
-      "goals_liga": 19,
+      "goals_liga": 22,
       "assists_liga": 9,
       "goals_champions": 10,
       "assists_champions": 2,
@@ -3869,13 +3869,13 @@ var INITIAL_LMI_DATA = {
         "arsenal": {
           "teamId": "arsenal",
           "teamName": "Arsenal",
-          "goals_liga": 19,
+          "goals_liga": 22,
           "assists_liga": 9,
           "goals_champions": 10,
           "assists_champions": 2,
           "goals_estelar": 4,
           "assists_estelar": 0,
-          "goals": 33,
+          "goals": 36,
           "assists": 11
         }
       },
@@ -3889,9 +3889,9 @@ var INITIAL_LMI_DATA = {
       "position": "DC",
       "teamId": "arsenal",
       "goals": 25,
-      "assists": 10,
+      "assists": 11,
       "goals_liga": 16,
-      "assists_liga": 7,
+      "assists_liga": 8,
       "goals_champions": 6,
       "assists_champions": 0,
       "goals_estelar": 3,
@@ -3903,13 +3903,13 @@ var INITIAL_LMI_DATA = {
           "teamId": "arsenal",
           "teamName": "Arsenal",
           "goals_liga": 16,
-          "assists_liga": 7,
+          "assists_liga": 8,
           "goals_champions": 6,
           "assists_champions": 0,
           "goals_estelar": 3,
           "assists_estelar": 3,
           "goals": 25,
-          "assists": 10
+          "assists": 11
         }
       },
       "ownerTeamId": "arsenal",
@@ -5989,9 +5989,9 @@ var INITIAL_LMI_DATA = {
       "position": "DC",
       "teamId": "manchesterunited",
       "goals": 5,
-      "assists": 0,
+      "assists": 1,
       "goals_liga": 5,
-      "assists_liga": 0,
+      "assists_liga": 1,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -6015,9 +6015,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "manchesterunited",
           "teamName": "Manchester United",
           "goals": 4,
-          "assists": 0,
+          "assists": 1,
           "goals_liga": 4,
-          "assists_liga": 0,
+          "assists_liga": 1,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -10284,11 +10284,11 @@ var INITIAL_LMI_DATA = {
       "name": "Lilian Thuram",
       "position": "LD",
       "teamId": "clubuniversidaddechile",
-      "goals": 2,
+      "goals": 3,
       "assists": 0,
       "goals_liga": 1,
       "assists_liga": 0,
-      "goals_champions": 1,
+      "goals_champions": 2,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
@@ -10297,11 +10297,11 @@ var INITIAL_LMI_DATA = {
       "statsByTeam": {
         "clubuniversidaddechile": {
           "teamId": "clubuniversidaddechile",
-          "goals": 2,
+          "goals": 3,
           "assists": 0,
           "goals_liga": 1,
           "assists_liga": 0,
-          "goals_champions": 1,
+          "goals_champions": 2,
           "assists_champions": 0,
           "goals_estelar": 0,
           "assists_estelar": 0
@@ -10418,12 +10418,12 @@ var INITIAL_LMI_DATA = {
       "name": "Franck Ribéry",
       "position": "MP",
       "teamId": "clubuniversidaddechile",
-      "goals": 14,
-      "assists": 16,
-      "goals_liga": 10,
+      "goals": 15,
+      "assists": 17,
+      "goals_liga": 11,
       "assists_liga": 8,
       "goals_champions": 1,
-      "assists_champions": 4,
+      "assists_champions": 5,
       "goals_estelar": 3,
       "assists_estelar": 4,
       "cardType": "Normal",
@@ -10431,12 +10431,12 @@ var INITIAL_LMI_DATA = {
       "statsByTeam": {
         "clubuniversidaddechile": {
           "teamId": "clubuniversidaddechile",
-          "goals": 14,
-          "assists": 16,
-          "goals_liga": 10,
+          "goals": 15,
+          "assists": 17,
+          "goals_liga": 11,
           "assists_liga": 8,
           "goals_champions": 1,
-          "assists_champions": 4,
+          "assists_champions": 5,
           "goals_estelar": 3,
           "assists_estelar": 4
         }
@@ -10448,11 +10448,11 @@ var INITIAL_LMI_DATA = {
       "position": "MP",
       "teamId": "clubuniversidaddechile",
       "goals": 7,
-      "assists": 5,
+      "assists": 6,
       "goals_liga": 1,
       "assists_liga": 4,
       "goals_champions": 4,
-      "assists_champions": 1,
+      "assists_champions": 2,
       "goals_estelar": 2,
       "assists_estelar": 0,
       "cardType": "Normal",
@@ -10461,11 +10461,11 @@ var INITIAL_LMI_DATA = {
         "clubuniversidaddechile": {
           "teamId": "clubuniversidaddechile",
           "goals": 7,
-          "assists": 5,
+          "assists": 6,
           "goals_liga": 1,
           "assists_liga": 4,
           "goals_champions": 4,
-          "assists_champions": 1,
+          "assists_champions": 2,
           "goals_estelar": 2,
           "assists_estelar": 0
         }
@@ -10522,9 +10522,9 @@ var INITIAL_LMI_DATA = {
       "name": "Florian Thauvin",
       "position": "MP",
       "teamId": "clubuniversidaddechile",
-      "goals": 1,
+      "goals": 2,
       "assists": 3,
-      "goals_liga": 1,
+      "goals_liga": 2,
       "assists_liga": 1,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -10536,9 +10536,9 @@ var INITIAL_LMI_DATA = {
         "clubuniversidaddechile": {
           "teamId": "clubuniversidaddechile",
           "teamName": "Club Universidad de Chile",
-          "goals": 1,
+          "goals": 2,
           "assists": 3,
-          "goals_liga": 1,
+          "goals_liga": 2,
           "assists_liga": 1,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -10615,9 +10615,9 @@ var INITIAL_LMI_DATA = {
       "position": "DC",
       "teamId": "clubuniversidaddechile",
       "goals": 12,
-      "assists": 2,
+      "assists": 3,
       "goals_liga": 7,
-      "assists_liga": 2,
+      "assists_liga": 3,
       "goals_champions": 2,
       "assists_champions": 0,
       "goals_estelar": 3,
@@ -10628,9 +10628,9 @@ var INITIAL_LMI_DATA = {
         "clubuniversidaddechile": {
           "teamId": "clubuniversidaddechile",
           "goals": 12,
-          "assists": 2,
+          "assists": 3,
           "goals_liga": 7,
-          "assists_liga": 2,
+          "assists_liga": 3,
           "goals_champions": 2,
           "assists_champions": 0,
           "goals_estelar": 3,
@@ -10643,12 +10643,12 @@ var INITIAL_LMI_DATA = {
       "name": "Lucas Paquetá",
       "position": "MC",
       "teamId": "clubuniversidaddechile",
-      "goals": 3,
-      "assists": 14,
-      "goals_liga": 2,
-      "assists_liga": 7,
+      "goals": 4,
+      "assists": 16,
+      "goals_liga": 3,
+      "assists_liga": 8,
       "goals_champions": 0,
-      "assists_champions": 4,
+      "assists_champions": 5,
       "goals_estelar": 1,
       "assists_estelar": 3,
       "cardType": "Normal",
@@ -10656,12 +10656,12 @@ var INITIAL_LMI_DATA = {
       "statsByTeam": {
         "clubuniversidaddechile": {
           "teamId": "clubuniversidaddechile",
-          "goals": 3,
-          "assists": 14,
-          "goals_liga": 2,
-          "assists_liga": 7,
+          "goals": 4,
+          "assists": 16,
+          "goals_liga": 3,
+          "assists_liga": 8,
           "goals_champions": 0,
-          "assists_champions": 4,
+          "assists_champions": 5,
           "goals_estelar": 1,
           "assists_estelar": 3
         }
@@ -10732,11 +10732,11 @@ var INITIAL_LMI_DATA = {
       "name": "Yoane Wissa",
       "position": "DC",
       "teamId": "clubuniversidaddechile",
-      "goals": 27,
+      "goals": 30,
       "assists": 7,
-      "goals_liga": 13,
+      "goals_liga": 14,
       "assists_liga": 5,
-      "goals_champions": 8,
+      "goals_champions": 10,
       "assists_champions": 2,
       "goals_estelar": 6,
       "assists_estelar": 0,
@@ -10745,11 +10745,11 @@ var INITIAL_LMI_DATA = {
       "statsByTeam": {
         "clubuniversidaddechile": {
           "teamId": "clubuniversidaddechile",
-          "goals": 27,
+          "goals": 30,
           "assists": 7,
-          "goals_liga": 13,
+          "goals_liga": 14,
           "assists_liga": 5,
-          "goals_champions": 8,
+          "goals_champions": 10,
           "assists_champions": 2,
           "goals_estelar": 6,
           "assists_estelar": 0
@@ -14582,11 +14582,11 @@ var INITIAL_LMI_DATA = {
       "position": "MC",
       "teamId": "como1907",
       "goals": 0,
-      "assists": 4,
+      "assists": 5,
       "goals_liga": 0,
       "assists_liga": 4,
       "goals_champions": 0,
-      "assists_champions": 0,
+      "assists_champions": 1,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
@@ -14596,11 +14596,11 @@ var INITIAL_LMI_DATA = {
           "teamId": "como1907",
           "teamName": "Como 1907",
           "goals": 0,
-          "assists": 4,
+          "assists": 5,
           "goals_liga": 0,
           "assists_liga": 4,
           "goals_champions": 0,
-          "assists_champions": 0,
+          "assists_champions": 1,
           "goals_estelar": 0,
           "assists_estelar": 0
         }
@@ -14614,11 +14614,11 @@ var INITIAL_LMI_DATA = {
       "name": "Harry Kane",
       "position": "SD",
       "teamId": "como1907",
-      "goals": 5,
+      "goals": 8,
       "assists": 2,
       "goals_liga": 4,
       "assists_liga": 1,
-      "goals_champions": 1,
+      "goals_champions": 4,
       "assists_champions": 1,
       "goals_estelar": 0,
       "assists_estelar": 0,
@@ -14628,11 +14628,11 @@ var INITIAL_LMI_DATA = {
         "como1907": {
           "teamId": "como1907",
           "teamName": "Como 1907",
-          "goals": 5,
+          "goals": 8,
           "assists": 2,
           "goals_liga": 4,
           "assists_liga": 1,
-          "goals_champions": 1,
+          "goals_champions": 4,
           "assists_champions": 1,
           "goals_estelar": 0,
           "assists_estelar": 0
@@ -14680,12 +14680,12 @@ var INITIAL_LMI_DATA = {
       "name": "Bukayo Saka",
       "position": "ED",
       "teamId": "como1907",
-      "goals": 9,
-      "assists": 5,
+      "goals": 11,
+      "assists": 6,
       "goals_liga": 5,
       "assists_liga": 4,
-      "goals_champions": 4,
-      "assists_champions": 1,
+      "goals_champions": 6,
+      "assists_champions": 2,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
@@ -14694,12 +14694,12 @@ var INITIAL_LMI_DATA = {
         "como1907": {
           "teamId": "como1907",
           "teamName": "Como 1907",
-          "goals": 9,
-          "assists": 5,
+          "goals": 11,
+          "assists": 6,
           "goals_liga": 5,
           "assists_liga": 4,
-          "goals_champions": 4,
-          "assists_champions": 1,
+          "goals_champions": 6,
+          "assists_champions": 2,
           "goals_estelar": 0,
           "assists_estelar": 0
         }
@@ -14785,18 +14785,32 @@ var INITIAL_LMI_DATA = {
       "position": "LI",
       "teamId": "como1907",
       "goals": 0,
-      "assists": 0,
+      "assists": 1,
       "goals_liga": 0,
       "assists_liga": 0,
       "goals_champions": 0,
-      "assists_champions": 0,
+      "assists_champions": 1,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
       "isLegend": false,
       "ownerTeamId": "como1907",
       "loanedToTeamId": null,
-      "isLoaned": false
+      "isLoaned": false,
+      "statsByTeam": {
+        "como1907": {
+          "teamId": "como1907",
+          "teamName": "Como 1907",
+          "goals": 0,
+          "assists": 1,
+          "goals_liga": 0,
+          "assists_liga": 0,
+          "goals_champions": 0,
+          "assists_champions": 1,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
     },
     {
       "id": "p_1794028919267_15",
@@ -16250,12 +16264,12 @@ var INITIAL_LMI_DATA = {
       "name": "Thierry Henry",
       "position": "DC",
       "teamId": "como1907",
-      "goals": 1,
-      "assists": 0,
+      "goals": 2,
+      "assists": 1,
       "goals_liga": 1,
       "assists_liga": 0,
-      "goals_champions": 0,
-      "assists_champions": 0,
+      "goals_champions": 1,
+      "assists_champions": 1,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
@@ -16267,12 +16281,12 @@ var INITIAL_LMI_DATA = {
         "como1907": {
           "teamId": "como1907",
           "teamName": "Como 1907",
-          "goals": 1,
-          "assists": 0,
+          "goals": 2,
+          "assists": 1,
           "goals_liga": 1,
           "assists_liga": 0,
-          "goals_champions": 0,
-          "assists_champions": 0,
+          "goals_champions": 1,
+          "assists_champions": 1,
           "goals_estelar": 0,
           "assists_estelar": 0
         }
@@ -18732,18 +18746,117 @@ var INITIAL_LMI_DATA = {
     {
       "fase": "Semifinal 1 (Ida)",
       "team1": "Como 1907",
-      "score1": "",
+      "score1": "5",
       "team2": "Club Universidad de Chile",
-      "score2": "",
-      "estado": "Pendiente"
+      "score2": "1",
+      "estado": "Finalizado",
+      "annulled": false,
+      "events": [
+        {
+          "playerId": "p_1794028919267_10",
+          "playerName": "Bukayo Saka",
+          "teamId": "como1907",
+          "type": "gol",
+          "count": 2
+        },
+        {
+          "playerId": "p_1794028919267_14",
+          "playerName": "Sergi Cardona",
+          "teamId": "como1907",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1794028919267_8",
+          "playerName": "Harry Kane",
+          "teamId": "como1907",
+          "type": "gol",
+          "count": 2
+        },
+        {
+          "playerId": "p_1794028919267_7",
+          "playerName": "Rodri",
+          "teamId": "como1907",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1794017628489_4",
+          "playerName": "Lilian Thuram",
+          "teamId": "clubuniversidaddechile",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1794017628489_9",
+          "playerName": "Franck Ribéry",
+          "teamId": "clubuniversidaddechile",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_t13_cut_como1907_263",
+          "playerName": "Thierry Henry",
+          "teamId": "como1907",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_t13_cut_como1907_263",
+          "playerName": "Thierry Henry",
+          "teamId": "como1907",
+          "type": "asistencia",
+          "count": 1
+        }
+      ],
+      "winner": "Como 1907"
     },
     {
       "fase": "Semifinal 1 (Vuelta)",
       "team1": "Club Universidad de Chile",
-      "score1": "",
+      "score1": "2",
       "team2": "Como 1907",
-      "score2": "",
-      "estado": "Pendiente"
+      "score2": "1",
+      "estado": "Finalizado",
+      "annulled": false,
+      "events": [
+        {
+          "playerId": "p_1794017628489_21",
+          "playerName": "Yoane Wissa",
+          "teamId": "clubuniversidaddechile",
+          "type": "gol",
+          "count": 2
+        },
+        {
+          "playerId": "p_1794017628489_18",
+          "playerName": "Lucas Paquetá",
+          "teamId": "clubuniversidaddechile",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1794028919267_8",
+          "playerName": "Harry Kane",
+          "teamId": "como1907",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1794028919267_10",
+          "playerName": "Bukayo Saka",
+          "teamId": "como1907",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1794017628489_10",
+          "playerName": "Nicolás de la Cruz",
+          "teamId": "clubuniversidaddechile",
+          "type": "asistencia",
+          "count": 1
+        }
+      ],
+      "winner": "Como 1907"
     },
     {
       "fase": "Semifinal 2 (Ida)",
@@ -18869,7 +18982,7 @@ var INITIAL_LMI_DATA = {
     },
     {
       "fase": "Final",
-      "team1": "Ganador Semifinal 1",
+      "team1": "Como 1907",
       "score1": "",
       "team2": "Arsenal",
       "score2": "",
@@ -31494,10 +31607,56 @@ var INITIAL_LMI_DATA = {
             "jornada": 26,
             "team1Id": "fcbayernmunich",
             "team2Id": "arsenal",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 2,
+            "score2": 3,
+            "played": true,
+            "events": [
+              {
+                "playerId": "p_1793936559088_10",
+                "playerName": "Darwin Núñez",
+                "teamId": "arsenal",
+                "type": "gol",
+                "count": 3
+              },
+              {
+                "playerId": "p_1793936559088_9",
+                "playerName": "Enzo Fernández",
+                "teamId": "arsenal",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1793936559088_11",
+                "playerName": "Gareth Bale",
+                "teamId": "arsenal",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1793936362024_18",
+                "playerName": "Matías Soulé",
+                "teamId": "fcbayernmunich",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1793936362024_20",
+                "playerName": "Lamine Yamal (P)",
+                "teamId": "fcbayernmunich",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1793936362024_23",
+                "playerName": "Ademola Lookman",
+                "teamId": "fcbayernmunich",
+                "type": "gol",
+                "count": 1
+              }
+            ],
+            "annulled": false,
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2026-12-02T04:00:16.895Z"
           },
           {
             "id": "plata_j26_m4",
@@ -31514,10 +31673,77 @@ var INITIAL_LMI_DATA = {
             "jornada": 26,
             "team1Id": "clubuniversidaddechile",
             "team2Id": "manchesterunited",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 7,
+            "score2": 3,
+            "played": true,
+            "events": [
+              {
+                "playerId": "p_1793936522127_11",
+                "playerName": "Diego Forlán",
+                "teamId": "manchesterunited",
+                "type": "gol",
+                "count": 2
+              },
+              {
+                "playerId": "p_1793936873896_22",
+                "playerName": "Nicolas Jackson",
+                "teamId": "manchesterunited",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1794017628489_21",
+                "playerName": "Yoane Wissa",
+                "teamId": "clubuniversidaddechile",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1794017628489_18",
+                "playerName": "Lucas Paquetá",
+                "teamId": "clubuniversidaddechile",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1794017628489_13",
+                "playerName": "Florian Thauvin",
+                "teamId": "clubuniversidaddechile",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1794017628489_17",
+                "playerName": "Rasmus Højlund",
+                "teamId": "clubuniversidaddechile",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1794017628489_9",
+                "playerName": "Franck Ribéry",
+                "teamId": "clubuniversidaddechile",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1793936522127_10",
+                "playerName": "João Félix",
+                "teamId": "manchesterunited",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1794017628489_18",
+                "playerName": "Lucas Paquetá",
+                "teamId": "clubuniversidaddechile",
+                "type": "gol",
+                "count": 1
+              }
+            ],
+            "annulled": false,
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2026-12-02T03:59:13.335Z"
           },
           {
             "id": "plata_j26_m6",
@@ -33309,6 +33535,286 @@ var INITIAL_LMI_DATA = {
     ]
   },
   "matchHistory": [
+    {
+      "id": "match_1796184155279",
+      "timestamp": 1796184155279,
+      "date": "01 dic 2026, 10:02 p.m.",
+      "competition": "champions_ko",
+      "jornada": null,
+      "fixtureMatchId": null,
+      "phase": "Semifinal 1 (Vuelta)",
+      "team1Id": "clubuniversidaddechile",
+      "team1Name": "Club Universidad de Chile",
+      "team1Logo": "Logos Equipos/uchile.png",
+      "score1": 2,
+      "team2Id": "como1907",
+      "team2Name": "Como 1907",
+      "team2Logo": "Logos Equipos/como.webp",
+      "score2": 1,
+      "events": [
+        {
+          "playerId": "p_1794017628489_21",
+          "playerName": "Yoane Wissa",
+          "teamId": "clubuniversidaddechile",
+          "type": "gol",
+          "count": 2
+        },
+        {
+          "playerId": "p_1794017628489_18",
+          "playerName": "Lucas Paquetá",
+          "teamId": "clubuniversidaddechile",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1794028919267_8",
+          "playerName": "Harry Kane",
+          "teamId": "como1907",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1794028919267_10",
+          "playerName": "Bukayo Saka",
+          "teamId": "como1907",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1794017628489_10",
+          "playerName": "Nicolás de la Cruz",
+          "teamId": "clubuniversidaddechile",
+          "type": "asistencia",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-02T04:02:35.279Z"
+    },
+    {
+      "id": "match_1796184114647",
+      "timestamp": 1796184114647,
+      "date": "01 dic 2026, 10:01 p.m.",
+      "competition": "champions_ko",
+      "jornada": null,
+      "fixtureMatchId": null,
+      "phase": "Semifinal 1 (Ida)",
+      "team1Id": "como1907",
+      "team1Name": "Como 1907",
+      "team1Logo": "Logos Equipos/como.webp",
+      "score1": 5,
+      "team2Id": "clubuniversidaddechile",
+      "team2Name": "Club Universidad de Chile",
+      "team2Logo": "Logos Equipos/uchile.png",
+      "score2": 1,
+      "events": [
+        {
+          "playerId": "p_1794028919267_10",
+          "playerName": "Bukayo Saka",
+          "teamId": "como1907",
+          "type": "gol",
+          "count": 2
+        },
+        {
+          "playerId": "p_1794028919267_14",
+          "playerName": "Sergi Cardona",
+          "teamId": "como1907",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1794028919267_8",
+          "playerName": "Harry Kane",
+          "teamId": "como1907",
+          "type": "gol",
+          "count": 2
+        },
+        {
+          "playerId": "p_1794028919267_7",
+          "playerName": "Rodri",
+          "teamId": "como1907",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1794017628489_4",
+          "playerName": "Lilian Thuram",
+          "teamId": "clubuniversidaddechile",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1794017628489_9",
+          "playerName": "Franck Ribéry",
+          "teamId": "clubuniversidaddechile",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_t13_cut_como1907_263",
+          "playerName": "Thierry Henry",
+          "teamId": "como1907",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_t13_cut_como1907_263",
+          "playerName": "Thierry Henry",
+          "teamId": "como1907",
+          "type": "asistencia",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-02T04:01:54.647Z"
+    },
+    {
+      "id": "match_1796184016895",
+      "timestamp": 1796184016895,
+      "date": "01 dic 2026, 10:00 p.m.",
+      "competition": "plata",
+      "jornada": 26,
+      "fixtureMatchId": "plata_j26_m3",
+      "phase": "Jornada 26",
+      "team1Id": "fcbayernmunich",
+      "team1Name": "FC Bayern Múnich",
+      "team1Logo": "Logos Equipos/bayernmunich.webp",
+      "score1": 2,
+      "team2Id": "arsenal",
+      "team2Name": "Arsenal",
+      "team2Logo": "Logos Equipos/arsenal.png",
+      "score2": 3,
+      "events": [
+        {
+          "playerId": "p_1793936559088_10",
+          "playerName": "Darwin Núñez",
+          "teamId": "arsenal",
+          "type": "gol",
+          "count": 3
+        },
+        {
+          "playerId": "p_1793936559088_9",
+          "playerName": "Enzo Fernández",
+          "teamId": "arsenal",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1793936559088_11",
+          "playerName": "Gareth Bale",
+          "teamId": "arsenal",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1793936362024_18",
+          "playerName": "Matías Soulé",
+          "teamId": "fcbayernmunich",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1793936362024_20",
+          "playerName": "Lamine Yamal (P)",
+          "teamId": "fcbayernmunich",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1793936362024_23",
+          "playerName": "Ademola Lookman",
+          "teamId": "fcbayernmunich",
+          "type": "gol",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-02T04:00:16.895Z"
+    },
+    {
+      "id": "match_1796183953335",
+      "timestamp": 1796183953335,
+      "date": "01 dic 2026, 09:59 p.m.",
+      "competition": "plata",
+      "jornada": 26,
+      "fixtureMatchId": "plata_j26_m5",
+      "phase": "Jornada 26",
+      "team1Id": "clubuniversidaddechile",
+      "team1Name": "Club Universidad de Chile",
+      "team1Logo": "Logos Equipos/uchile.png",
+      "score1": 7,
+      "team2Id": "manchesterunited",
+      "team2Name": "Manchester United",
+      "team2Logo": "Logos Equipos/manchesterunited.png",
+      "score2": 3,
+      "events": [
+        {
+          "playerId": "p_1793936522127_11",
+          "playerName": "Diego Forlán",
+          "teamId": "manchesterunited",
+          "type": "gol",
+          "count": 2
+        },
+        {
+          "playerId": "p_1793936873896_22",
+          "playerName": "Nicolas Jackson",
+          "teamId": "manchesterunited",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1794017628489_21",
+          "playerName": "Yoane Wissa",
+          "teamId": "clubuniversidaddechile",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1794017628489_18",
+          "playerName": "Lucas Paquetá",
+          "teamId": "clubuniversidaddechile",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1794017628489_13",
+          "playerName": "Florian Thauvin",
+          "teamId": "clubuniversidaddechile",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1794017628489_17",
+          "playerName": "Rasmus Højlund",
+          "teamId": "clubuniversidaddechile",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1794017628489_9",
+          "playerName": "Franck Ribéry",
+          "teamId": "clubuniversidaddechile",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1793936522127_10",
+          "playerName": "João Félix",
+          "teamId": "manchesterunited",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1794017628489_18",
+          "playerName": "Lucas Paquetá",
+          "teamId": "clubuniversidaddechile",
+          "type": "gol",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-02T03:59:13.336Z"
+    },
     {
       "id": "match_1796181129216",
       "timestamp": 1796181129216,
