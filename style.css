@@ -2865,6 +2865,101 @@ footer {
   color: var(--text-dim);
 }
 
+/* Renovaciones: tarjetas legibles y controles accesibles en pantallas pequeñas. */
+@media (max-width: 600px) {
+  #sec-renovaciones > .card {
+    padding: 1.15rem 0.9rem;
+  }
+
+  #sec-renovaciones .card-header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  #sec-renovaciones .card-header > button {
+    width: 100%;
+  }
+
+  #renovation-team-select {
+    max-width: 100%;
+    width: 100% !important;
+  }
+
+  #renovation-team-bar .renovation-team-control {
+    align-items: stretch !important;
+    flex-direction: column;
+    gap: 0.5rem !important;
+    width: 100%;
+  }
+
+  #renovation-manual-form > label,
+  #renovation-manual-form > button {
+    flex: 1 1 100%;
+  }
+
+  #renovation-manual-form input {
+    width: 100%;
+  }
+
+  #sec-renovaciones .standings-table,
+  #sec-renovaciones .standings-table tbody {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+
+  #sec-renovaciones .standings-table thead {
+    display: none;
+  }
+
+  #sec-renovaciones .standings-table tr {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 0.4rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  #sec-renovaciones .standings-table td {
+    border: 0;
+    min-width: 0;
+    padding: 0.25rem;
+  }
+
+  #sec-renovaciones .standings-table tr:not([id]) td {
+    grid-column: 1 / -1;
+  }
+
+  #sec-renovaciones .dashboard-grid .card > div {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  #sec-renovaciones .standings-table tr[id^="renovation-row-"] td:last-child {
+    grid-column: 1 / -1;
+    text-align: left !important;
+    padding-left: 0.25rem;
+  }
+
+  #sec-renovaciones .standings-table tr[id^="renovation-row-"] td:last-child::before {
+    content: 'Renovación: ';
+    font-weight: 700;
+  }
+
+  #sec-renovaciones .standings-table td:nth-child(2) > div {
+    flex-wrap: wrap;
+  }
+
+  #sec-renovaciones .dashboard-grid .card {
+    padding: 1rem;
+  }
+
+  #sec-renovaciones #renovation-report-preview {
+    font-size: 0.82rem;
+  }
+}
+
 .balance-positive {
   color: #34d399 !important;
   text-shadow: 0 0 12px rgba(52, 211, 153, 0.3);

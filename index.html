@@ -15,7 +15,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=28100703">
+  <link rel="stylesheet" href="style.css?v=20261203-renovaciones-mobile-v2">
 </head>
 
 <body>
@@ -186,11 +186,9 @@
         <button class="btn-tab" id="tab-web-champions" onclick="switchWebDivision('champions')" style="padding: 0.75rem 1.5rem; font-size: 1rem; font-weight: 800; border-radius: var(--radius-md); cursor: pointer; border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155; display: flex; align-items: center; gap: 0.5rem; box-shadow: none; transition: all 0.2s;">
           <i class="fa-solid fa-star" style="color: #0284c7;"></i> <span>UEFA Champions League (<span id="lbl-tab-count-champions">26</span> Clubes)</span>
         </button>
-        <!-- Habilitar para mostrar Copa Estelar en posiciones:
         <button class="btn-tab" id="tab-web-estelar" onclick="switchWebDivision('estelar')" style="padding: 0.75rem 1.5rem; font-size: 1rem; font-weight: 800; border-radius: var(--radius-md); cursor: pointer; border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155; display: flex; align-items: center; gap: 0.5rem; box-shadow: none; transition: all 0.2s;">
           <i class="fa-solid fa-shield-halved" style="color: #9333ea;"></i> <span>Copa Estelar (<span id="lbl-tab-count-estelar">18</span> Clubes)</span>
         </button>
-        -->
       </div>
 
       <!-- Tabla de Posiciones Tradicional -->
@@ -911,10 +909,10 @@
             Resumen</button>
         </div>
 
-        <!-- Team Selector & Budget Header -->
-        <div
+        <!-- Team Selector -->
+        <div id="renovation-team-bar"
           style="background: var(--lmi-blue); border: 1px solid var(--lmi-blue); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; color: #ffffff;">
-          <div style="display: flex; align-items: center; gap: 1rem;">
+          <div class="renovation-team-control" style="display: flex; align-items: center; gap: 1rem;">
             <label class="form-label" style="margin-bottom:0; color: #ffffff;">Seleccionar tu Club:</label>
             <select id="renovation-team-select" class="form-control"
               style="width: auto; font-weight: 700; background-color: rgba(255,255,255,0.15); color: #ffffff; border-color: rgba(255,255,255,0.25);"
@@ -923,9 +921,6 @@
             </select>
           </div>
 
-          <div id="renovation-discount-badge" style="display: flex; align-items: center; gap: 0.75rem;">
-            <!-- Rendered via JS -->
-          </div>
         </div>
 
         <!-- Roster Renewal Table -->
@@ -935,7 +930,6 @@
               <tr>
                 <th style="width: 50px;">Pos</th>
                 <th>Jugador & Verificación</th>
-                <th style="text-align: center;">¿Épico?</th>
                 <th style="text-align: right;">Sueldo / Renovación ($M)</th>
               </tr>
             </thead>
@@ -945,7 +939,7 @@
           </table>
         </div>
 
-        <!-- Total Calculation Breakdown & Legend Notes -->
+        <!-- Total Calculation Breakdown -->
         <div class="dashboard-grid">
           <div class="card"
             style="background: var(--lmi-blue); border-color: var(--lmi-blue); color: #ffffff; box-shadow: var(--shadow-card);">
@@ -953,44 +947,34 @@
               <i class="fa-solid fa-calculator"></i> Desglose de Renovaciones
             </h3>
             <div
-              style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.15);">
-              <span>Presupuesto Actual del Club:</span>
-              <strong id="renovation-team-budget"
-                style="font-family: var(--font-heading); color: var(--neon-gold); font-weight: 800;">$0.0M USD</strong>
-            </div>
-            <div
               style="display: flex; justify-content: space-between; padding: 0.75rem 0; font-size: 1.2rem; font-weight: 700;">
               <span>Total Renovaciones (Suma):</span>
               <strong id="renovation-total-final"
                 style="font-family: var(--font-heading); color: var(--lmi-green); font-size: 1.4rem; font-weight: 800; text-shadow: 0 0 10px rgba(0,255,136,0.2);">$0.0M USD</strong>
             </div>
-            <div id="renovation-budget-remaining-container" style="display: none;">
-              <strong id="renovation-budget-remaining">$0.0M USD</strong>
-            </div>
           </div>
 
-          <!-- Épicos Change / Removal Notes -->
-          <div class="card"
-            style="background: var(--lmi-blue); border-color: var(--lmi-blue); color: #ffffff; box-shadow: var(--shadow-card);">
-            <h3 style="font-family: var(--font-heading); font-size: 1.1rem; color: #ffffff; margin-bottom: 1rem;">
-              <i class="fa-solid fa-crown"></i> Registro de Épicos
-            </h3>
-            <p style="font-size: 0.8rem; color: rgba(255,255,255,0.8); margin-bottom: 1rem; line-height: 1.4;">
-              Si deseas cambiar o eliminar tu Épico, debes pagar su renovación y especificarlo aquí abajo:
-            </p>
-            <div class="form-group" style="margin-bottom: 0.75rem;">
-              <label class="form-label" style="color: #ffffff;">Cambio de Épico:</label>
-              <input type="text" id="renovation-note-change" class="form-control"
-                style="background-color: rgba(255,255,255,0.15); color: #ffffff; border-color: rgba(255,255,255,0.25);"
-                placeholder="Ej. Cambio mi épico Sergio Agüero por Ronaldinho" onchange="saveRenovationNotes()">
-            </div>
-            <div class="form-group" style="margin-bottom: 0;">
-              <label class="form-label" style="color: #ffffff;">Eliminación de Épico:</label>
-              <input type="text" id="renovation-note-remove" class="form-control"
-                style="background-color: rgba(255,255,255,0.15); color: #ffffff; border-color: rgba(255,255,255,0.25);"
-                placeholder="Ej. Elimino mi épico Pelé" onchange="saveRenovationNotes()">
-            </div>
+        </div>
+        <div class="card" style="margin-top: 1.5rem;">
+          <h3>Fin de préstamo (P)</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">Los jugadores que permanezcan aquí regresan a su club propietario y quedan fuera de la renovación. Si uno debe continuar en la plantilla, súbelo a la lista normal para anotar su monto. El cambio queda en este borrador y aparece en el resumen.</p>
+          <div id="renovation-loaned-list"></div>
+        </div>
+        <div class="card" style="margin-top: 1.5rem;">
+          <h3>Agregar jugador manualmente</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">Úsalo si un jugador propio aún no aparece en la plantilla. Se incluirá en el resumen copiado.</p>
+          <div id="renovation-manual-form" style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: end;">
+            <label>Nombre<br><input id="renovation-manual-name" class="form-control" placeholder="Nombre del jugador"></label>
+            <label>Posición<br><input id="renovation-manual-position" class="form-control" placeholder="Ej. MC"></label>
+            <label>Renovación ($M)<br><input id="renovation-manual-price" class="form-control" type="number" min="0" step="0.01" placeholder="0"></label>
+            <button class="btn-secondary" onclick="addManualRenewal()">Agregar</button>
           </div>
+          <div id="renovation-manual-list" style="margin-top: 1rem;"></div>
+        </div>
+        <div class="card" style="margin-top: 1.5rem;">
+          <h3>Vista previa del resumen para copiar</h3>
+          <button class="btn-secondary" onclick="previewRenewalReport()">Actualizar vista previa</button>
+          <textarea id="renovation-report-preview" class="form-control" rows="15" readonly style="margin-top: 0.75rem; width: 100%; white-space: pre-wrap;" aria-label="Vista previa del resumen de renovaciones"></textarea>
         </div>
       </div>
     </section>
@@ -1424,8 +1408,8 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="data.js?v=1796272835"></script>
-  <script src="app.js?v=1795922242"></script>
+  <script src="data.js?v=20261203-renovaciones"></script>
+  <script src="app.js?v=20261203-renovaciones-v4"></script>
 </body>
 
 </html>

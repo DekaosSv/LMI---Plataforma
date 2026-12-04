@@ -142,7 +142,7 @@ function renderMainNavMenu() {
 
   // Si existe configuración de pestañas desde Admin Hub, usarla dinámicamente
   if (lmiData && lmiData.webConfig && Array.isArray(lmiData.webConfig.tabs)) {
-    const enabledTabs = lmiData.webConfig.tabs.filter(t => t.enabled !== false && t.id !== 'ruleta');
+    const enabledTabs = lmiData.webConfig.tabs.filter(t => t.enabled !== false && t.id !== 'ruleta' && t.id !== 'copa-estelar');
     if (enabledTabs.length > 0) {
       navContainer.innerHTML = enabledTabs.map(tab => {
         const isActive = (currentNav === tab.id);
@@ -2378,7 +2378,7 @@ function initRenovationSelect() {
   const sel = document.getElementById('renovation-team-select');
   if (!sel) return;
   const activeTeams = lmiData.teams.filter(t => !t.hidden);
-  sel.innerHTML = activeTeams.map(t => `<option value="${t.id}" style="background-color: #0b1528; color: #ffffff;">${t.name} (Presupuesto: $${formatRenewalValue((t.budget || 100000000) / 1000000)}M)</option>`).join('');
+  sel.innerHTML = activeTeams.map(t => `<option value="${t.id}" style="background-color: #0b1528; color: #ffffff;">${escapeHTML(t.name)}</option>`).join('');
   const teamSel = document.getElementById('team-select');
   const targetId = (teamSel && teamSel.value) ? teamSel.value : (activeTeams.length > 0 ? activeTeams[0].id : null);
   if (targetId) {
@@ -2387,34 +2387,96 @@ function initRenovationSelect() {
   }
 }
 
+// Borrador local de la calculadora; no modifica la plantilla ni los precios oficiales.
+const renewalDrafts = {};
+function renewalDraft(teamId) {
+  return renewalDrafts[teamId] ||= { prices: {}, manual: [], loans: {} };
+}
+function isLoanedForRenewal(player, teamId) {
+  return !!player.isLoaned || (!!player.ownerTeamId && player.ownerTeamId !== teamId) || /\s(?:\(P\)|\[P\]|P)$/i.test(player.name || '');
+}
+function isInLoanRenewalList(player, teamId) {
+  const decision = renewalDraft(teamId).loans[player.id];
+  if (decision === 'promote') return false;
+  if (decision === 'keep') return true;
+  return isLoanedForRenewal(player, teamId);
+}
+function renewalPlayers(teamId) {
+  return lmiData.players.filter(p => p.teamId === teamId && !isInLoanRenewalList(p, teamId));
+}
+function loanedRenewalPlayers(teamId) {
+  return lmiData.players.filter(p => p.teamId === teamId && isInLoanRenewalList(p, teamId));
+}
+function renewalDisplayName(player, teamId) {
+  return renewalDraft(teamId).loans[player.id] === 'promote'
+    ? player.name.replace(/\s(?:\(P\)|\[P\]|P)$/i, '')
+    : player.name;
+}
+function renewalPrice(player, teamId) {
+  const draft = renewalDraft(teamId);
+  return Object.hasOwn(draft.prices, player.id) ? draft.prices[player.id] : ((player.price ?? 5000000) / 1000000);
+}
+function renderManualRenewals(teamId) {
+  const container = document.getElementById('renovation-manual-list');
+  if (!container) return;
+  const manual = renewalDraft(teamId).manual;
+  container.innerHTML = manual.length ? manual.map((p, i) => `<div style="padding: .5rem; border-bottom: 1px solid #cbd5e1;">${escapeHTML(p.name)} [${escapeHTML(p.position)}] — $${formatRenewalValue(p.price)}M <button class="btn-secondary" onclick="removeManualRenewal('${teamId}', ${i})">Quitar</button></div>`).join('') : '<span style="color: var(--text-muted);">Aún no agregas jugadores.</span>';
+}
+function addManualRenewal() {
+  const teamId = document.getElementById('renovation-team-select')?.value;
+  const nameEl = document.getElementById('renovation-manual-name');
+  const positionEl = document.getElementById('renovation-manual-position');
+  const priceEl = document.getElementById('renovation-manual-price');
+  const name = nameEl?.value.trim();
+  const position = positionEl?.value.trim().toUpperCase();
+  const price = Number(priceEl?.value);
+  if (!teamId || !name || !position || !Number.isFinite(price) || price < 0 || priceEl.value === '') {
+    showToast('Completa nombre, posición y monto válido.', 'fa-triangle-exclamation');
+    return;
+  }
+  if (lmiData.players.some(p => p.teamId === teamId && p.name.trim().toLowerCase() === name.toLowerCase()) || renewalDraft(teamId).manual.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+    showToast('Ese jugador ya aparece en el club.', 'fa-triangle-exclamation');
+    return;
+  }
+  renewalDraft(teamId).manual.push({ name, position, price });
+  nameEl.value = ''; positionEl.value = ''; priceEl.value = '';
+  renderManualRenewals(teamId);
+  recalculateRenovationTotals(teamId);
+  previewRenewalReport();
+}
+function removeManualRenewal(teamId, index) {
+  renewalDraft(teamId).manual.splice(index, 1);
+  renderManualRenewals(teamId);
+  recalculateRenovationTotals(teamId);
+  previewRenewalReport();
+}
+function setLoanRenewalDecision(teamId, playerId, decision) {
+  const player = lmiData.players.find(p => p.id === playerId && p.teamId === teamId);
+  if (!player) return;
+  if (decision === 'promote' && !Object.hasOwn(renewalDraft(teamId).prices, playerId)) {
+    renewalDraft(teamId).prices[playerId] = 0;
+  }
+  renewalDraft(teamId).loans[playerId] = decision === 'promote' ? 'promote' : 'keep';
+  loadRenovationsForTeam(teamId);
+}
+
 function loadRenovationsForTeam(teamId) {
   const team = lmiData.teams.find(t => t.id === teamId);
   if (!team) return;
 
-  const teamBudgetM = ((team.budget || 100000000) / 1000000);
-
-  // Render Budget Badge
-  const badgeContainer = document.getElementById('renovation-discount-badge');
-  if (badgeContainer) {
-    badgeContainer.innerHTML = `
-      <span style="font-size: 0.9rem; color: rgba(255, 255, 255, 0.85);">Presupuesto Club:</span>
-      <span class="discount-pill discount-50" style="background: rgba(255, 215, 0, 0.2); color: #ffd700; border-color: rgba(255, 215, 0, 0.4);">
-        <i class="fa-solid fa-wallet"></i> $${formatRenewalValue(teamBudgetM)}M USD
-      </span>
-    `;
-  }
-
   // Render Players Renewal Table
   const tbody = document.getElementById('renovation-tbody');
-  const teamPlayers = lmiData.players.filter(p => p.teamId === teamId);
+  const teamPlayers = renewalPlayers(teamId);
+  const loaned = loanedRenewalPlayers(teamId);
+  const loanedList = document.getElementById('renovation-loaned-list');
+  if (loanedList) loanedList.innerHTML = loaned.length ? loaned.map(p => `<div style="padding: .5rem 0; display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; border-bottom: 1px solid #cbd5e1;"><span>${escapeHTML(p.name)} <small>(${escapeHTML(p.position || '—')})</small></span><button type="button" class="btn-secondary" onclick="setLoanRenewalDecision('${teamId}', '${p.id}', 'promote')">Subir a plantilla normal</button></div>`).join('') : '<span style="color: var(--text-muted);">Sin jugadores a préstamo.</span>';
 
   if (!teamPlayers || teamPlayers.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-muted);">Sin jugadores registrados en este club.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="3" style="text-align: center; color: var(--text-muted);">Sin jugadores propios registrados en este club.</td></tr>`;
   } else {
     tbody.innerHTML = teamPlayers.map(p => {
-      const priceVal = (p.price !== undefined && p.price !== null) ? p.price / 1000000 : 5;
+      const priceVal = renewalPrice(p, teamId);
       const isNotRenewed = priceVal === 0;
-      const cardType = p.cardType || (p.isLegend ? 'Epico' : 'Normal');
 
       return `
         <tr id="renovation-row-${p.id}" style="${isNotRenewed ? 'opacity: 0.7; background: rgba(231, 76, 60, 0.08);' : ''}">
@@ -2422,26 +2484,16 @@ function loadRenovationsForTeam(teamId) {
           <td>
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
               <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-                <span id="player-name-${p.id}" style="font-weight: 600; color: #0f172a; ${isNotRenewed ? 'text-decoration: line-through; color: #64748b !important;' : ''}">${p.name}</span>
+                <span id="player-name-${p.id}" style="font-weight: 600; color: #0f172a; ${isNotRenewed ? 'text-decoration: line-through; color: #64748b !important;' : ''}">${escapeHTML(renewalDisplayName(p, teamId))}</span>
                 <span id="player-status-badge-${p.id}">
                   ${isNotRenewed ? '<span class="badge" style="background: rgba(231, 76, 60, 0.2); color: #ef4444; border: 1px solid rgba(231, 76, 60, 0.4); font-size: 0.7rem; padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 700;">No Renovado</span>' : ''}
                 </span>
-                ${cardType === 'Epico' ? '<span class="badge" style="background: rgba(255, 215, 0, 0.2); color: #b45309; border: 1px solid rgba(217, 119, 6, 0.4); font-size: 0.7rem; padding: 0.15rem 0.45rem; border-radius: 4px; font-weight: 700;"><i class="fa-solid fa-crown"></i> ÉPICO</span>' : ''}
-                ${cardType === 'Big Time' ? '<span class="badge" style="background: rgba(2, 132, 199, 0.18); color: #0284c7; border: 1px solid rgba(2, 132, 199, 0.4); font-size: 0.7rem; padding: 0.15rem 0.45rem; border-radius: 4px; font-weight: 700;"><i class="fa-solid fa-bolt"></i> BIG TIME</span>' : ''}
               </div>
               <div style="display: flex; gap: 0.3rem;">
                 <a href="${getFichajesUrl(p.name)}" target="_blank" class="ext-link-btn ext-fcom">F.COM</a>
+                <button type="button" class="btn-secondary" style="font-size: .72rem; padding: .22rem .45rem; line-height: 1.2; white-space: nowrap;" onclick="setLoanRenewalDecision('${teamId}', '${p.id}', 'keep')">Pasar a préstamo</button>
               </div>
             </div>
-          </td>
-          <td style="text-align: center;">
-            <select class="form-control card-type-select" onchange="changePlayerCardType('${p.id}', this.value, '${teamId}')" style="display: inline-block; width: auto; font-size: 0.8rem; font-weight: 700; padding: 0.25rem 0.5rem; border-radius: 6px; text-align: center; cursor: pointer; ${cardType === 'Epico'
-          ? 'background: rgba(255, 215, 0, 0.18); color: #b45309; border: 1px solid rgba(217, 119, 6, 0.4);'
-          : 'background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1;'
-        }">
-              <option value="Normal" ${cardType === 'Normal' ? 'selected' : ''}>Normal</option>
-              <option value="Epico" ${cardType === 'Epico' ? 'selected' : ''}>⭐ Épico</option>
-            </select>
           </td>
           <td style="text-align: right; white-space: nowrap;">
             <input 
@@ -2463,13 +2515,9 @@ function loadRenovationsForTeam(teamId) {
     }).join('');
   }
 
-  // Load Notes
-  const noteChangeEl = document.getElementById('renovation-note-change');
-  const noteRemoveEl = document.getElementById('renovation-note-remove');
-  if (noteChangeEl) noteChangeEl.value = team.legendChangeNote || '';
-  if (noteRemoveEl) noteRemoveEl.value = team.legendRemoveNote || '';
-
+  renderManualRenewals(teamId);
   recalculateRenovationTotals(teamId);
+  previewRenewalReport();
 }
 
 // Keydown: rechazar de inmediato teclas de negativos '-', exponente 'e', signo '+' y letras o símbolos
@@ -2514,21 +2562,23 @@ function handleRenewalPriceInput(input, playerId, teamId) {
     input.value = clean;
   }
 
-  const player = lmiData.players.find(p => p.id === playerId);
+  const player = renewalPlayers(teamId).find(p => p.id === playerId);
   if (!player) return;
 
   if (clean !== '') {
     const val = parseFloat(clean);
     if (!isNaN(val) && val >= 0) {
-      player.price = Math.round(val * 1000000);
+      renewalDraft(teamId).prices[playerId] = val;
       recalculateRenovationTotals(teamId);
       updateRowVisualsForRenewal(playerId, val);
+      previewRenewalReport();
     }
   } else {
     // Si borra el texto temporalmente, reflejar 0 en tiempo real
-    player.price = 0;
+    renewalDraft(teamId).prices[playerId] = 0;
     recalculateRenovationTotals(teamId);
     updateRowVisualsForRenewal(playerId, 0);
+    previewRenewalReport();
   }
 }
 
@@ -2542,12 +2592,12 @@ function handleRenewalPriceBlur(input, playerId, teamId) {
   if (val < 0) val = 0;
   input.value = formatRenewalValue(val);
 
-  const player = lmiData.players.find(p => p.id === playerId);
+  const player = renewalPlayers(teamId).find(p => p.id === playerId);
   if (player) {
-    player.price = Math.round(val * 1000000);
-    saveDataToStorage();
+    renewalDraft(teamId).prices[playerId] = val;
     recalculateRenovationTotals(teamId);
     updateRowVisualsForRenewal(playerId, val);
+    previewRenewalReport();
   }
 }
 
@@ -2573,22 +2623,11 @@ function updateRowVisualsForRenewal(playerId, val) {
   }
 }
 
-// Cambiar tipo de carta de jugador (Normal o Épico)
-function changePlayerCardType(playerId, newType, teamId) {
-  const player = lmiData.players.find(p => p.id === playerId);
-  if (!player) return;
-
-  player.cardType = (newType === 'Epico') ? 'Epico' : 'Normal';
-  player.isLegend = (newType === 'Epico');
-  saveDataToStorage();
-  loadRenovationsForTeam(teamId);
-}
-
 function recalculateRenovationTotals(teamId) {
   const team = lmiData.teams.find(t => t.id === teamId);
   if (!team) return;
 
-  const teamPlayers = lmiData.players.filter(p => p.teamId === teamId);
+  const teamPlayers = renewalPlayers(teamId);
   let totalRenovations = 0;
   let renewedCount = 0;
   let nonRenewedCount = 0;
@@ -2601,7 +2640,7 @@ function recalculateRenovationTotals(teamId) {
       const parsed = parseFloat(inputEl.value.replace(/[^0-9.]/g, ''));
       pVal = (!isNaN(parsed) && parsed >= 0) ? parsed : 0;
     } else {
-      pVal = (p.price !== undefined && p.price !== null) ? p.price / 1000000 : 5.0;
+      pVal = renewalPrice(p, teamId);
     }
 
     if (pVal > 0) {
@@ -2612,64 +2651,35 @@ function recalculateRenovationTotals(teamId) {
     totalRenovations += pVal;
   });
 
-  totalRenovations = Math.round(totalRenovations * 100) / 100;
-  const teamBudgetM = ((team.budget || 100000000) / 1000000);
-  const remainingM = Math.round((teamBudgetM - totalRenovations) * 100) / 100;
+  renewalDraft(teamId).manual.forEach(p => {
+    totalRenovations += p.price;
+    if (p.price > 0) renewedCount++; else nonRenewedCount++;
+  });
 
-  const teamBudgetEl = document.getElementById('renovation-team-budget');
+  totalRenovations = Math.round(totalRenovations * 100) / 100;
   const totalFinalEl = document.getElementById('renovation-total-final');
-  const remainingEl = document.getElementById('renovation-budget-remaining');
-  const balanceStatusEl = document.getElementById('renovation-balance-status');
   const rosterSummaryEl = document.getElementById('renovation-roster-summary');
   const rosterSubEl = document.getElementById('renovation-roster-sub');
 
-  if (teamBudgetEl) teamBudgetEl.innerText = `$${formatRenewalValue(teamBudgetM)}M USD`;
   if (totalFinalEl) totalFinalEl.innerText = `$${formatRenewalValue(totalRenovations)}M USD`;
 
-  if (remainingEl) {
-    remainingEl.innerText = `$${formatRenewalValue(remainingM)}M USD`;
-    if (remainingM >= 0) {
-      remainingEl.className = 'renovation-metric-value balance-positive';
-      if (balanceStatusEl) {
-        balanceStatusEl.innerHTML = '<span style="color: #34d399;"><i class="fa-solid fa-check"></i> Superávit disponible</span>';
-      }
-    } else {
-      remainingEl.className = 'renovation-metric-value balance-negative';
-      if (balanceStatusEl) {
-        balanceStatusEl.innerHTML = `<span style="color: #f87171;"><i class="fa-solid fa-triangle-exclamation"></i> Déficit de -$${formatRenewalValue(Math.abs(remainingM))}M</span>`;
-      }
-    }
-  }
-
   if (rosterSummaryEl) {
-    rosterSummaryEl.innerText = `${renewedCount} / ${teamPlayers.length}`;
+    rosterSummaryEl.innerText = `${renewedCount} / ${teamPlayers.length + renewalDraft(teamId).manual.length}`;
   }
   if (rosterSubEl) {
     rosterSubEl.innerText = `${renewedCount} renovados • ${nonRenewedCount} bajas`;
   }
 }
 
-function saveRenovationNotes() {
+function buildRenewalReport() {
   const sel = document.getElementById('renovation-team-select');
-  if (!sel || !sel.value) return;
+  if (!sel || !sel.value) return '';
 
   const team = lmiData.teams.find(t => t.id === sel.value);
-  if (team) {
-    team.legendChangeNote = document.getElementById('renovation-note-change').value;
-    team.legendRemoveNote = document.getElementById('renovation-note-remove').value;
-    saveDataToStorage();
-    showToast("Notas de renovación guardadas", "fa-circle-check");
-  }
-}
+  if (!team) return '';
 
-function exportRenewalReport() {
-  const sel = document.getElementById('renovation-team-select');
-  if (!sel || !sel.value) return;
-
-  const team = lmiData.teams.find(t => t.id === sel.value);
-  if (!team) return;
-
-  const teamPlayers = lmiData.players.filter(p => p.teamId === sel.value);
+  const teamPlayers = renewalPlayers(sel.value);
+  const loanedPlayers = loanedRenewalPlayers(sel.value);
   const curSeason = (lmiData && lmiData.season) ? lmiData.season.toUpperCase() : 'TEMPORADA 13';
   let summary = `📋 *INFORME DE RENOVACIONES - LMI ${curSeason}*\n`;
   summary += `🛡️ *Club:* ${team.name}\n`;
@@ -2686,25 +2696,34 @@ function exportRenewalReport() {
     if (inputEl) {
       const parsed = parseFloat(inputEl.value.replace(/[^0-9.]/g, ''));
       pVal = (!isNaN(parsed) && parsed >= 0) ? parsed : 0;
-      p.price = Math.round(pVal * 1000000);
     } else {
-      pVal = (p.price !== undefined && p.price !== null) ? p.price / 1000000 : 5.0;
-    }
-
-    let typeTag = "";
-    if (p.cardType === 'Epico' || p.isLegend) {
-      typeTag = ' ⭐ [Épico]';
+      pVal = renewalPrice(p, sel.value);
     }
 
     if (pVal === 0) {
       nonRenewedCount++;
-      summary += `❌ ${idx + 1}. [${p.position}] ${p.name} - *NO RENOVADO ($0M)*${typeTag}\n`;
+      summary += `❌ ${idx + 1}. [${p.position}] ${renewalDisplayName(p, sel.value)} - *NO RENOVADO ($0M)*${renewalDraft(sel.value).loans[p.id] === 'promote' ? ' [Subido desde préstamos]' : ''}\n`;
     } else {
       renewedCount++;
       totalRenovations += pVal;
-      summary += `✅ ${idx + 1}. [${p.position}] ${p.name} - *$${formatRenewalValue(pVal)}M*${typeTag}\n`;
+      summary += `✅ ${idx + 1}. [${p.position}] ${renewalDisplayName(p, sel.value)} - *$${formatRenewalValue(pVal)}M*${renewalDraft(sel.value).loans[p.id] === 'promote' ? ' [Subido desde préstamos]' : ''}\n`;
     }
   });
+
+  const manual = renewalDraft(sel.value).manual;
+  if (manual.length) {
+    summary += `\n✍️ *JUGADORES AGREGADOS MANUALMENTE:*\n`;
+    manual.forEach((p, idx) => {
+      if (p.price > 0) { renewedCount++; totalRenovations += p.price; } else nonRenewedCount++;
+      summary += `${p.price > 0 ? '✅' : '❌'} ${idx + 1}. [${p.position}] ${p.name} - ${p.price > 0 ? `*$${formatRenewalValue(p.price)}M*` : '*NO RENOVADO ($0M)*'}\n`;
+    });
+  }
+  if (loanedPlayers.length) {
+    summary += `\n📌 *FIN DE PRÉSTAMO — REGRESAN A SU CLUB PROPIETARIO (SIN COSTO DE RENOVACIÓN):*\n`;
+    loanedPlayers.forEach(p => {
+      summary += `• ${p.name}: Fin de préstamo; vuelve a su club propietario\n`;
+    });
+  }
 
   totalRenovations = Math.round(totalRenovations * 100) / 100;
 
@@ -2714,12 +2733,17 @@ function exportRenewalReport() {
   summary += `• Bajas (No Renovados): ${nonRenewedCount}\n`;
   summary += `• Gasto en Renovaciones: $${formatRenewalValue(totalRenovations)} M\n`;
 
-  if (team.legendChangeNote && team.legendChangeNote.trim()) {
-    summary += `\n🔄 *Cambio de Épico:* ${team.legendChangeNote.trim()}\n`;
-  }
-  if (team.legendRemoveNote && team.legendRemoveNote.trim()) {
-    summary += `🗑️ *Baja de Épico:* ${team.legendRemoveNote.trim()}\n`;
-  }
+  return summary;
+}
+
+function previewRenewalReport() {
+  const preview = document.getElementById('renovation-report-preview');
+  if (preview) preview.value = buildRenewalReport();
+}
+
+function exportRenewalReport() {
+  const summary = buildRenewalReport();
+  if (!summary) return;
 
   // Copiar al portapapeles con fallback robusto
   if (navigator.clipboard && navigator.clipboard.writeText) {

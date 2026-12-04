@@ -50673,7 +50673,7 @@ var INITIAL_LMI_DATA = {
         "id": "renovaciones",
         "label": "Renovaciones",
         "icon": "fa-calculator",
-        "enabled": false
+        "enabled": true
       },
       {
         "id": "ruleta",
