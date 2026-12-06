@@ -2214,27 +2214,12 @@ function loadTeamHub(teamId) {
 
 // Helper para renderizar desglose financiero en Team Hub
 function renderTeamBudgetBox(team) {
-  // Control Web: Ocultar tarjeta de presupuesto y balance si está desactivada
-  if (lmiData && lmiData.webConfig && lmiData.webConfig.showTeamBudgetCard === false) {
-    return '';
-  }
   const b = team.budgetDetails || (lmiData.teamBudgets && lmiData.teamBudgets[team.id]);
-  if (!b) {
-    return `
-      <div style="margin-top: 1.25rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
-        <h3 style="font-family: var(--font-heading); font-size: 1rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between;">
-          <span><i class="fa-solid fa-wallet" style="color: #0284c7;"></i> Presupuesto & Finanzas</span>
-          <span style="font-size: 0.7rem; font-weight: 800; background: #f1f5f9; color: #64748b; padding: 0.15rem 0.5rem; border-radius: 4px; border: 1px solid #cbd5e1;">TEMP 13</span>
-        </h3>
-        <div style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: var(--radius-md); padding: 1rem; text-align: center; color: #64748b; font-size: 0.85rem;">
-          <i class="fa-solid fa-circle-info" style="margin-right: 0.35rem; color: #3b82f6;"></i> Sin desglose registrado para esta temporada.
-        </div>
-      </div>
-    `;
-  }
+  if (!b || b.webVisible !== true) return '';
 
   const ing = b.ingresos || {};
   const liga = ing.liga || {};
+  const copa = ing.copaEstelar || {};
   const champ = ing.champions || {};
 
   // Formato compacto de items generados
@@ -2270,7 +2255,15 @@ function renderTeamBudgetBox(team) {
     });
   }
 
-  // 3. Champions League
+  // 3. Copa Estelar
+  if (copa.fase || Number(copa.premio)) {
+    items.push({ label: `Copa Estelar (${copa.fase || 'Fase final'})`, val: Number(copa.premio) || 0, icon: 'fa-trophy', color: '#d97706' });
+  }
+  if (Number(copa.goleadorAsistidor) > 0) {
+    items.push({ label: 'Goleador / Asistidor Copa Estelar', val: Number(copa.goleadorAsistidor), icon: 'fa-award', color: '#d97706' });
+  }
+
+  // 4. Champions League
   if (champ.fase || Number(champ.premio) > 0) {
     items.push({
       label: `Champions League (${champ.fase || 'Fase Final'})`,
@@ -2288,7 +2281,7 @@ function renderTeamBudgetBox(team) {
     });
   }
 
-  // 4. Pretemporada y Adicionales
+  // 5. Pretemporada y Adicionales
   if (Number(ing.pretemporada) > 0) {
     items.push({
       label: 'Premio Pretemporada',
@@ -2350,7 +2343,7 @@ function renderTeamBudgetBox(team) {
             <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.25rem 0; border-bottom: 1px dashed #e2e8f0;">
               <span style="color: #334155; display: flex; align-items: center; gap: 0.45rem;">
                 <i class="fa-solid ${it.icon}" style="color: ${it.color}; font-size: 0.8rem;"></i>
-                <span>${it.label}</span>
+                <span>${escapeHTML(it.label)}</span>
               </span>
               <span style="font-weight: 800; color: ${it.val >= 0 ? '#059669' : '#dc2626'};">
                 ${it.val >= 0 ? '+' : ''}$${it.val}M

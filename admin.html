@@ -1879,7 +1879,7 @@
           <!-- Métricas Resumen -->
           <div class="grid-4" style="margin-bottom: 1.5rem;">
             <div class="stat-card" style="border-left: 3px solid #38bdf8;">
-              <span class="stat-label">Clubes con Presupuesto</span>
+              <span class="stat-label">Tarjetas visibles en la web</span>
               <div class="stat-value" id="b-stat-total-clubs">25 / 26</div>
             </div>
             <div class="stat-card" style="border-left: 3px solid #10b981;">
@@ -2398,17 +2398,9 @@
                 <h2 class="card-title" style="color: #34d399;">
                   <i class="fa-solid fa-wallet" style="color: #10b981;"></i> Finanzas en Perfiles de Clubes (Web Pública)
                 </h2>
-                <p class="card-desc">
-                  Controla si los usuarios de la web ven la tarjeta detallada de <strong>Presupuesto & Balance</strong> (desglose de premios de liga, champions y renovaciones) al visitar el perfil de cada club.
-                </p>
+                <p class="card-desc">La tarjeta de <strong>Presupuesto & Balance</strong> se activa individualmente desde Presupuestos y Finanzas.</p>
               </div>
-              <div style="display: flex; align-items: center; gap: 0.75rem;">
-                <span style="font-size: 0.88rem; font-weight: 700; color: #fff;">Mostrar Tarjeta "Presupuesto & Balance"</span>
-                <label class="lmi-switch">
-                  <input type="checkbox" id="web-config-show-team-budget-card" onchange="AdminApp.onWebConfigChange()">
-                  <span class="lmi-slider"></span>
-                </label>
-              </div>
+              <button type="button" class="btn btn-secondary" onclick="AdminApp.switchView('view-budgets')">Administrar por club</button>
             </div>
           </div>
         </div>
@@ -3337,6 +3329,11 @@
 
       <input type="hidden" id="modal-budget-team-id">
 
+      <label style="display: flex; align-items: center; gap: 0.65rem; margin: 0.8rem 0 1rem; color: #fff; font-weight: 700;">
+        <input type="checkbox" id="modal-b-web-visible" style="width: 18px; height: 18px; accent-color: #10b981;">
+        Mostrar tarjeta de presupuesto de este club en la web
+      </label>
+
       <div style="max-height: 70vh; overflow-y: auto; padding-right: 4px;">
         <!-- Resumen Rápido -->
         <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; margin-bottom: 1.25rem;">
@@ -3401,9 +3398,17 @@
           </div>
         </div>
 
-        <!-- 3. Champions League y Adicionales -->
+        <!-- 3. Copa Estelar -->
+        <h4 style="font-size: 0.9rem; font-weight: 800; color: #38bdf8; margin-bottom: 0.6rem; text-transform: uppercase;">3. Copa Estelar</h4>
+        <div class="grid-3" style="margin-bottom: 1rem;">
+          <div class="form-group"><label>Fase Copa Estelar</label><input type="text" class="form-control" id="modal-b-copa-pos" placeholder="Ej: 8vos, Semis, Campeón"></div>
+          <div class="form-group"><label>Premio Copa ($M)</label><input type="number" step="any" class="form-control" id="modal-b-copa-prem" oninput="AdminApp.calcLiveBudgetModal()"></div>
+          <div class="form-group"><label>Gol/Asis Copa ($M)</label><input type="number" step="any" class="form-control" id="modal-b-copa-gol-asis" oninput="AdminApp.calcLiveBudgetModal()"></div>
+        </div>
+
+        <!-- 4. Champions League y Adicionales -->
         <h4 style="font-size: 0.9rem; font-weight: 800; color: #38bdf8; margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.5px;">
-          <i class="fa-solid fa-star"></i> 3. Champions League & Adicionales
+          <i class="fa-solid fa-star"></i> 4. Champions League & Adicionales
         </h4>
         <div class="grid-3" style="margin-bottom: 1rem;">
           <div class="form-group">
@@ -3893,9 +3898,9 @@
   <div class="toast-box" id="toast-box"></div>
 
   <!-- Application Logic with cache-busting -->
-  <script src="data.js?v=1796580889"></script>
+  <script src="data.js?v=20261206-presupuestos-clubes"></script>
   <script src="config.local.js"></script>
   <script src="src/data-provider.js"></script>
-  <script src="admin.js?v=1796580889"></script>
+  <script src="admin.js?v=20261206-presupuestos-clubes"></script>
 </body>
 </html>

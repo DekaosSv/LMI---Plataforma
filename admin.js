@@ -5822,10 +5822,6 @@ const AdminApp = {
       bannerType.value = (cfg.bannerAnnouncement && cfg.bannerAnnouncement.type) || 'info';
     }
 
-    const budgetCardChk = document.getElementById('web-config-show-team-budget-card');
-    if (budgetCardChk) {
-      budgetCardChk.checked = cfg.showTeamBudgetCard !== false;
-    }
 
     // Contadores de clubes para generadores de fechas
     const oroCount = (this.data.teams || []).filter(t => (t.division || '').toLowerCase() === 'oro').length;
@@ -5943,10 +5939,6 @@ const AdminApp = {
       };
     }
 
-    const budgetCardChk = document.getElementById('web-config-show-team-budget-card');
-    if (budgetCardChk) {
-      this.data.webConfig.showTeamBudgetCard = budgetCardChk.checked;
-    }
     this.markDirty();
   },
 
@@ -9266,12 +9258,12 @@ const AdminApp = {
     let totalPrizes = 0;
     let totalRenov = 0;
     let totalMass = 0;
-    let countWithBudget = 0;
+    let countVisible = 0;
 
     activeTeams.forEach(t => {
       const b = (this.data.teamBudgets && this.data.teamBudgets[t.id]) || t.budgetDetails;
       if (b) {
-        countWithBudget++;
+        if (b.webVisible === true) countVisible++;
         totalPrizes += Number(b.balanceTemporada || 0);
         totalRenov += Number(b.gastosRenovaciones || 0);
         totalMass += Number(b.presupuestoFinal || 0);
@@ -9284,7 +9276,7 @@ const AdminApp = {
     const elRenov = document.getElementById('b-stat-total-renov');
     const elMass = document.getElementById('b-stat-total-mass');
 
-    if (elClubs) elClubs.textContent = `${countWithBudget} / ${activeTeams.length}`;
+    if (elClubs) elClubs.textContent = `${countVisible} / ${activeTeams.length}`;
     if (elPrizes) elPrizes.textContent = `$${totalPrizes.toLocaleString()}M`;
     if (elRenov) elRenov.textContent = `$${totalRenov.toLocaleString()}M`;
     if (elMass) elMass.textContent = `$${totalMass.toLocaleString()}M`;
@@ -9355,9 +9347,11 @@ const AdminApp = {
             $${Number(b.presupuestoFinal || 0).toLocaleString()}M
           </td>
           <td style="text-align: center;">
+            <span style="display: block; color: ${b.webVisible === true ? '#34d399' : '#94a3b8'}; font-size: 0.72rem; margin-bottom: 0.3rem;">${b.webVisible === true ? 'Visible en web' : 'Oculta en web'}</span>
             <button class="btn btn-secondary" style="font-size: 0.78rem; padding: 0.3rem 0.65rem;" onclick="AdminApp.openEditBudgetModal('${t.id}')">
               <i class="fa-solid fa-pen"></i> Editar
             </button>
+            <button class="btn btn-secondary" style="font-size: 0.72rem; padding: 0.3rem 0.5rem; margin-left: 0.25rem;" onclick="AdminApp.toggleBudgetCardVisibility('${t.id}')">${b.webVisible === true ? 'Deshabilitar' : 'Habilitar'}</button>
           </td>
         </tr>
       `;
@@ -9366,6 +9360,19 @@ const AdminApp = {
 
   filterBudgetsTable(val) {
     this.renderBudgetsView();
+  },
+
+  toggleBudgetCardVisibility(teamId) {
+    this.ensureTeamBudgets();
+    const team = (this.data.teams || []).find(t => t.id === teamId);
+    const b = team && ((this.data.teamBudgets && this.data.teamBudgets[teamId]) || team.budgetDetails);
+    if (!b) return;
+    b.webVisible = b.webVisible !== true;
+    this.data.teamBudgets[teamId] = b;
+    team.budgetDetails = b;
+    this.markDirty();
+    this.renderBudgetsView();
+    this.showToast(`Tarjeta de ${team.name} ${b.webVisible ? 'habilitada' : 'deshabilitada'}. Guarda los cambios para publicarlos.`, 'success');
   },
 
   openEditBudgetModal(teamId) {
@@ -9384,6 +9391,7 @@ const AdminApp = {
         gastosRenovaciones: 0,
         ingresos: {
           liga: { posicion: null, premio: 0, goleadores: 0, asistidores: 0 },
+          copaEstelar: { fase: null, premio: 0, goleadorAsistidor: 0 },
           champions: { fase: null, premio: 0, goleadorAsistidor: 0 },
           pretemporada: 0,
           adicionales: 0
@@ -9395,10 +9403,12 @@ const AdminApp = {
 
     const ing = b.ingresos || {};
     const liga = ing.liga || {};
+    const copa = ing.copaEstelar || {};
     const champ = ing.champions || {};
 
     document.getElementById('modal-budget-team-id').value = team.id;
     document.getElementById('modal-budget-team-name').textContent = team.name;
+    document.getElementById('modal-b-web-visible').checked = b.webVisible === true;
 
     document.getElementById('modal-b-ant').value = b.presupuestoAnterior !== undefined ? b.presupuestoAnterior : 0;
     document.getElementById('modal-b-renov').value = b.gastosRenovaciones !== undefined ? b.gastosRenovaciones : 0;
@@ -9408,6 +9418,10 @@ const AdminApp = {
     document.getElementById('modal-b-liga-gol').value = liga.goleadores !== undefined ? liga.goleadores : 0;
     document.getElementById('modal-b-liga-asis').value = liga.asistidores !== undefined ? liga.asistidores : 0;
     document.getElementById('modal-b-pretemp').value = ing.pretemporada !== undefined ? ing.pretemporada : 0;
+
+    document.getElementById('modal-b-copa-pos').value = copa.fase || '';
+    document.getElementById('modal-b-copa-prem').value = copa.premio !== undefined ? copa.premio : 0;
+    document.getElementById('modal-b-copa-gol-asis').value = copa.goleadorAsistidor !== undefined ? copa.goleadorAsistidor : 0;
 
     document.getElementById('modal-b-champ-pos').value = champ.fase || '';
     document.getElementById('modal-b-champ-prem').value = champ.premio !== undefined ? champ.premio : 0;
@@ -9433,12 +9447,14 @@ const AdminApp = {
     const ligaGol = parseFloat(document.getElementById('modal-b-liga-gol')?.value) || 0;
     const ligaAsis = parseFloat(document.getElementById('modal-b-liga-asis')?.value) || 0;
     const pretemp = parseFloat(document.getElementById('modal-b-pretemp')?.value) || 0;
+    const copaPrem = parseFloat(document.getElementById('modal-b-copa-prem')?.value) || 0;
+    const copaGolAsis = parseFloat(document.getElementById('modal-b-copa-gol-asis')?.value) || 0;
 
     const champPrem = parseFloat(document.getElementById('modal-b-champ-prem')?.value) || 0;
     const champGolAsis = parseFloat(document.getElementById('modal-b-champ-gol-asis')?.value) || 0;
     const adic = parseFloat(document.getElementById('modal-b-adic')?.value) || 0;
 
-    const seasonGain = ligaPrem + ligaGol + ligaAsis + pretemp + champPrem + champGolAsis + adic;
+    const seasonGain = ligaPrem + ligaGol + ligaAsis + copaPrem + copaGolAsis + pretemp + champPrem + champGolAsis + adic;
     const finalBudget = ant - renov + seasonGain;
 
     const elFinal = document.getElementById('modal-live-final-budget');
@@ -9450,7 +9466,7 @@ const AdminApp = {
       elBal.style.color = seasonGain >= 0 ? '#34d399' : '#f87171';
     }
 
-    return { ant, renov, seasonGain, finalBudget, ligaPrem, ligaGol, ligaAsis, pretemp, champPrem, champGolAsis, adic };
+    return { ant, renov, seasonGain, finalBudget, ligaPrem, ligaGol, ligaAsis, copaPrem, copaGolAsis, pretemp, champPrem, champGolAsis, adic };
   },
 
   saveBudgetModal() {
@@ -9464,11 +9480,13 @@ const AdminApp = {
     const c = this.calcLiveBudgetModal();
     const ligaPos = parseInt(document.getElementById('modal-b-liga-pos')?.value, 10) || null;
     const champFase = document.getElementById('modal-b-champ-pos')?.value.trim() || null;
+    const copaFase = document.getElementById('modal-b-copa-pos')?.value.trim() || null;
 
     const updated = {
       excelName: team.name,
       teamId: team.id,
       season: 'TEMP 13',
+      webVisible: document.getElementById('modal-b-web-visible').checked,
       presupuestoAnterior: c.ant,
       gastosRenovaciones: c.renov,
       ingresos: {
@@ -9478,6 +9496,7 @@ const AdminApp = {
           goleadores: c.ligaGol,
           asistidores: c.ligaAsis
         },
+        copaEstelar: { fase: copaFase, premio: c.copaPrem, goleadorAsistidor: c.copaGolAsis },
         champions: {
           fase: champFase,
           premio: c.champPrem,
