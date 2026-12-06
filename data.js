@@ -31025,13 +31025,13 @@ var INITIAL_LMI_DATA = {
             "jornada": 18,
             "team1Id": "manchesterunited",
             "team2Id": "flamengo",
-            "score1": 0,
+            "score1": 1,
             "score2": 0,
             "played": true,
             "events": [],
-            "annulled": true,
+            "annulled": false,
             "registeredBy": "Administrador Principal",
-            "registeredAt": "2026-12-03T04:23:30.828Z"
+            "registeredAt": "2026-12-06T18:14:16.272Z"
           },
           {
             "id": "plata_j18_m6",
@@ -34030,6 +34030,26 @@ var INITIAL_LMI_DATA = {
     ]
   },
   "matchHistory": [
+    {
+      "id": "match_1796580856272",
+      "timestamp": 1796580856272,
+      "date": "06 dic 2026, 12:14 p.m.",
+      "competition": "plata",
+      "jornada": 18,
+      "fixtureMatchId": "plata_j18_m5",
+      "phase": "Jornada 18",
+      "team1Id": "manchesterunited",
+      "team1Name": "Manchester United",
+      "team1Logo": "Logos Equipos/manchesterunited.png",
+      "score1": 1,
+      "team2Id": "flamengo",
+      "team2Name": "Flamengo",
+      "team2Logo": "Logos Equipos/flamengo.webp",
+      "score2": 0,
+      "events": [],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-06T18:14:16.272Z"
+    },
     {
       "id": "match_1796445750605",
       "timestamp": 1796445750605,
