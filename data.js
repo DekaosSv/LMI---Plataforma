@@ -25,7 +25,7 @@ var INITIAL_LMI_DATA = {
         "excelName": "Liverpool",
         "teamId": "liverpool",
         "season": "TEMP 13",
-        "webVisible": false,
+        "webVisible": true,
         "presupuestoAnterior": 15,
         "gastosRenovaciones": 289,
         "ingresos": {
@@ -143,7 +143,7 @@ var INITIAL_LMI_DATA = {
         "excelName": "FC Barcelona",
         "teamId": "fcbarcelona",
         "season": "TEMP 13",
-        "webVisible": false,
+        "webVisible": true,
         "presupuestoAnterior": 2348,
         "gastosRenovaciones": 1188,
         "ingresos": {
@@ -202,7 +202,7 @@ var INITIAL_LMI_DATA = {
         "excelName": "Stade Rennais",
         "teamId": "staderennais",
         "season": "TEMP 13",
-        "webVisible": false,
+        "webVisible": true,
         "presupuestoAnterior": 547,
         "gastosRenovaciones": 490,
         "ingresos": {
@@ -281,7 +281,7 @@ var INITIAL_LMI_DATA = {
         "balanceTemporada": -250,
         "presupuestoFinal": -151,
         "teamName": "Atletico de Madrid",
-        "webVisible": false
+        "webVisible": true
       },
       "stats": {
         "played": 0,
@@ -375,7 +375,7 @@ var INITIAL_LMI_DATA = {
         "excelName": "PSG",
         "teamId": "psg",
         "season": "TEMP 13",
-        "webVisible": false,
+        "webVisible": true,
         "presupuestoAnterior": 1046,
         "gastosRenovaciones": 1590,
         "ingresos": {
@@ -454,7 +454,7 @@ var INITIAL_LMI_DATA = {
         "balanceTemporada": 60,
         "presupuestoFinal": 767,
         "teamName": "Real Madrid",
-        "webVisible": false
+        "webVisible": true
       },
       "stats": {
         "played": 0,
@@ -489,7 +489,7 @@ var INITIAL_LMI_DATA = {
         "excelName": "Como 1907",
         "teamId": "como1907",
         "season": "TEMP 13",
-        "webVisible": false,
+        "webVisible": true,
         "presupuestoAnterior": 1657,
         "gastosRenovaciones": 2001,
         "ingresos": {
@@ -627,7 +627,7 @@ var INITIAL_LMI_DATA = {
         "balanceTemporada": -190,
         "presupuestoFinal": 96,
         "teamName": "LOSC Lille",
-        "webVisible": false
+        "webVisible": true
       },
       "stats": {
         "played": 0,
@@ -721,7 +721,7 @@ var INITIAL_LMI_DATA = {
         "excelName": "AC Milan",
         "teamId": "acmiln",
         "season": "TEMP 13",
-        "webVisible": false,
+        "webVisible": true,
         "presupuestoAnterior": 399,
         "gastosRenovaciones": 407,
         "ingresos": {
@@ -849,7 +849,7 @@ var INITIAL_LMI_DATA = {
         "excelName": "Ajax de Ámsterdam",
         "teamId": "ajaxdeamsterdam",
         "season": "TEMP 13",
-        "webVisible": false,
+        "webVisible": true,
         "presupuestoAnterior": 466,
         "gastosRenovaciones": 1037,
         "ingresos": {
@@ -908,7 +908,7 @@ var INITIAL_LMI_DATA = {
         "excelName": "Chelsea FC",
         "teamId": "chelseafc",
         "season": "TEMP 13",
-        "webVisible": false,
+        "webVisible": true,
         "presupuestoAnterior": 908,
         "gastosRenovaciones": 20,
         "ingresos": {
@@ -1085,7 +1085,7 @@ var INITIAL_LMI_DATA = {
         "excelName": "FC Bayern Múnich",
         "teamId": "fcbayernmunich",
         "season": "TEMP 13",
-        "webVisible": false,
+        "webVisible": true,
         "presupuestoAnterior": 127,
         "gastosRenovaciones": 328,
         "ingresos": {
@@ -1144,7 +1144,7 @@ var INITIAL_LMI_DATA = {
         "excelName": "Olympique Lyon",
         "teamId": "olympiquelyon",
         "season": "TEMP 13",
-        "webVisible": false,
+        "webVisible": true,
         "presupuestoAnterior": 661,
         "gastosRenovaciones": 427,
         "ingresos": {
@@ -1341,7 +1341,7 @@ var INITIAL_LMI_DATA = {
         "balanceTemporada": -10,
         "presupuestoFinal": 800,
         "teamName": "Manchester City",
-        "webVisible": false
+        "webVisible": true
       }
     },
     {
@@ -50060,7 +50060,7 @@ var INITIAL_LMI_DATA = {
       "excelName": "Como 1907",
       "teamId": "como1907",
       "season": "TEMP 13",
-      "webVisible": false,
+      "webVisible": true,
       "presupuestoAnterior": 1657,
       "gastosRenovaciones": 2001,
       "ingresos": {
@@ -50090,7 +50090,7 @@ var INITIAL_LMI_DATA = {
       "excelName": "PSG",
       "teamId": "psg",
       "season": "TEMP 13",
-      "webVisible": false,
+      "webVisible": true,
       "presupuestoAnterior": 1046,
       "gastosRenovaciones": 1590,
       "ingresos": {
@@ -50180,7 +50180,7 @@ var INITIAL_LMI_DATA = {
       "excelName": "Liverpool",
       "teamId": "liverpool",
       "season": "TEMP 13",
-      "webVisible": false,
+      "webVisible": true,
       "presupuestoAnterior": 15,
       "gastosRenovaciones": 289,
       "ingresos": {
@@ -50308,7 +50308,7 @@ var INITIAL_LMI_DATA = {
       "balanceTemporada": -10,
       "presupuestoFinal": 800,
       "teamName": "Manchester City",
-      "webVisible": false
+      "webVisible": true
     },
     "atleticodemadrid": {
       "excelName": "Atletico de Madrid",
@@ -50334,13 +50334,13 @@ var INITIAL_LMI_DATA = {
       "balanceTemporada": -250,
       "presupuestoFinal": -151,
       "teamName": "Atletico de Madrid",
-      "webVisible": false
+      "webVisible": true
     },
     "staderennais": {
       "excelName": "Stade Rennais",
       "teamId": "staderennais",
       "season": "TEMP 13",
-      "webVisible": false,
+      "webVisible": true,
       "presupuestoAnterior": 547,
       "gastosRenovaciones": 490,
       "ingresos": {
@@ -50394,7 +50394,7 @@ var INITIAL_LMI_DATA = {
       "excelName": "FC Barcelona",
       "teamId": "fcbarcelona",
       "season": "TEMP 13",
-      "webVisible": false,
+      "webVisible": true,
       "presupuestoAnterior": 2348,
       "gastosRenovaciones": 1188,
       "ingresos": {
@@ -50479,7 +50479,7 @@ var INITIAL_LMI_DATA = {
       "excelName": "Ajax de Ámsterdam",
       "teamId": "ajaxdeamsterdam",
       "season": "TEMP 13",
-      "webVisible": false,
+      "webVisible": true,
       "presupuestoAnterior": 466,
       "gastosRenovaciones": 1037,
       "ingresos": {
@@ -50509,7 +50509,7 @@ var INITIAL_LMI_DATA = {
       "excelName": "Chelsea FC",
       "teamId": "chelseafc",
       "season": "TEMP 13",
-      "webVisible": false,
+      "webVisible": true,
       "presupuestoAnterior": 908,
       "gastosRenovaciones": 20,
       "ingresos": {
@@ -50539,7 +50539,7 @@ var INITIAL_LMI_DATA = {
       "excelName": "AC Milan",
       "teamId": "acmiln",
       "season": "TEMP 13",
-      "webVisible": false,
+      "webVisible": true,
       "presupuestoAnterior": 399,
       "gastosRenovaciones": 407,
       "ingresos": {
@@ -50667,7 +50667,7 @@ var INITIAL_LMI_DATA = {
       "balanceTemporada": 60,
       "presupuestoFinal": 767,
       "teamName": "Real Madrid",
-      "webVisible": false
+      "webVisible": true
     },
     "losclille": {
       "excelName": "LOSC Lille",
@@ -50693,7 +50693,7 @@ var INITIAL_LMI_DATA = {
       "balanceTemporada": -190,
       "presupuestoFinal": 96,
       "teamName": "LOSC Lille",
-      "webVisible": false
+      "webVisible": true
     },
     "vascodagama": {
       "excelName": "Vasco Da Gama",
@@ -50723,7 +50723,7 @@ var INITIAL_LMI_DATA = {
       "excelName": "FC Bayern Múnich",
       "teamId": "fcbayernmunich",
       "season": "TEMP 13",
-      "webVisible": false,
+      "webVisible": true,
       "presupuestoAnterior": 127,
       "gastosRenovaciones": 328,
       "ingresos": {
@@ -50783,7 +50783,7 @@ var INITIAL_LMI_DATA = {
       "excelName": "Olympique Lyon",
       "teamId": "olympiquelyon",
       "season": "TEMP 13",
-      "webVisible": false,
+      "webVisible": true,
       "presupuestoAnterior": 661,
       "gastosRenovaciones": 427,
       "ingresos": {
