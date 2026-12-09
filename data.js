@@ -1431,6 +1431,35 @@ var INITIAL_LMI_DATA = {
         "balanceTemporada": -752,
         "presupuestoFinal": 48
       }
+    },
+    {
+      "id": "cfestreladaamadora",
+      "name": "CF Estrela da Amadora",
+      "shortName": "EDA",
+      "colors": {
+        "primary": "#f2b950",
+        "secondary": "#ffffff",
+        "bgGradient": "linear-gradient(135deg, #f2b950 0%, #000000 100%)"
+      },
+      "stadium": "Estádio José Gomes",
+      "manager": "Garu",
+      "budget": 800000000,
+      "initialBudget": 800000000,
+      "legendChangeNote": "",
+      "legendRemoveNote": "",
+      "leagueRank": 26,
+      "logo": "Logos Equipos/estrela.webp",
+      "division": "plata",
+      "stats": {
+        "played": 0,
+        "won": 0,
+        "drawn": 0,
+        "lost": 0,
+        "goalsFor": 0,
+        "goalsAgainst": 0,
+        "goalDiff": 0,
+        "points": 0
+      }
     }
   ],
   "players": [
