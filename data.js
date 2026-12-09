@@ -250,7 +250,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Cívitas Metropolitano",
       "manager": "Fernando",
-      "budget": -151000000,
+      "budget": -451000000,
       "initialBudget": 11000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -261,14 +261,20 @@ var INITIAL_LMI_DATA = {
         "excelName": "Atletico de Madrid",
         "teamId": "atleticodemadrid",
         "season": "TEMP 13",
-        "presupuestoAnterior": 397,
-        "gastosRenovaciones": 298,
+        "webVisible": true,
+        "presupuestoAnterior": -151,
+        "gastosRenovaciones": 300,
         "ingresos": {
           "liga": {
-            "posicion": 11,
-            "premio": -250,
+            "posicion": null,
+            "premio": 0,
             "goleadores": 0,
             "asistidores": 0
+          },
+          "copaEstelar": {
+            "fase": null,
+            "premio": 0,
+            "goleadorAsistidor": 0
           },
           "champions": {
             "fase": null,
@@ -278,10 +284,8 @@ var INITIAL_LMI_DATA = {
           "pretemporada": 0,
           "adicionales": 0
         },
-        "balanceTemporada": -250,
-        "presupuestoFinal": -151,
-        "teamName": "Atletico de Madrid",
-        "webVisible": true
+        "balanceTemporada": 0,
+        "presupuestoFinal": -451
       },
       "stats": {
         "played": 0,
@@ -423,7 +427,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Santiago Bernabéu",
       "manager": "Duvan Ardila",
-      "budget": 767000000,
+      "budget": 849000000,
       "initialBudget": 223000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -434,27 +438,31 @@ var INITIAL_LMI_DATA = {
         "excelName": "Real Madrid",
         "teamId": "realmadrid",
         "season": "TEMP 13",
-        "presupuestoAnterior": 1016,
-        "gastosRenovaciones": 309,
+        "webVisible": true,
+        "presupuestoAnterior": 767,
+        "gastosRenovaciones": 298,
         "ingresos": {
           "liga": {
-            "posicion": 12,
-            "premio": -140,
+            "posicion": 9,
+            "premio": 150,
             "goleadores": 0,
             "asistidores": 0
           },
-          "champions": {
-            "fase": "4tos",
-            "premio": 200,
+          "copaEstelar": {
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
-          "pretemporada": 0,
+          "champions": {
+            "fase": "Octavos",
+            "premio": 150,
+            "goleadorAsistidor": 0
+          },
+          "pretemporada": 80,
           "adicionales": 0
         },
-        "balanceTemporada": 60,
-        "presupuestoFinal": 767,
-        "teamName": "Real Madrid",
-        "webVisible": true
+        "balanceTemporada": 380,
+        "presupuestoFinal": 849
       },
       "stats": {
         "played": 0,
@@ -1123,7 +1131,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Parc Olympique Lyonnais",
       "manager": "David Gonzalez",
-      "budget": 1041000000,
+      "budget": 557000000,
       "initialBudget": 583000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -1146,7 +1154,7 @@ var INITIAL_LMI_DATA = {
         "season": "TEMP 13",
         "webVisible": true,
         "presupuestoAnterior": 661,
-        "gastosRenovaciones": 427,
+        "gastosRenovaciones": 911,
         "ingresos": {
           "liga": {
             "posicion": 5,
@@ -1168,7 +1176,7 @@ var INITIAL_LMI_DATA = {
           "adicionales": 0
         },
         "balanceTemporada": 807,
-        "presupuestoFinal": 1041
+        "presupuestoFinal": 557
       }
     },
     {
@@ -1371,6 +1379,36 @@ var INITIAL_LMI_DATA = {
         "goalsAgainst": 0,
         "goalDiff": 0,
         "points": 0
+      },
+      "budgetDetails": {
+        "excelName": "Unione Sportiva Avellino 1912",
+        "teamId": "unionesportivaavellino1912",
+        "season": "TEMP 13",
+        "webVisible": true,
+        "presupuestoAnterior": 800,
+        "gastosRenovaciones": 0,
+        "ingresos": {
+          "liga": {
+            "posicion": null,
+            "premio": 0,
+            "goleadores": 0,
+            "asistidores": 0
+          },
+          "copaEstelar": {
+            "fase": null,
+            "premio": 0,
+            "goleadorAsistidor": 0
+          },
+          "champions": {
+            "fase": null,
+            "premio": 0,
+            "goleadorAsistidor": 0
+          },
+          "pretemporada": 0,
+          "adicionales": 0
+        },
+        "balanceTemporada": 0,
+        "presupuestoFinal": 800
       }
     },
     {
@@ -1405,7 +1443,7 @@ var INITIAL_LMI_DATA = {
         "excelName": "Inter Miami CF",
         "teamId": "intermiamicf",
         "season": "TEMP 13",
-        "webVisible": false,
+        "webVisible": true,
         "presupuestoAnterior": 800,
         "gastosRenovaciones": 0,
         "ingresos": {
@@ -1459,6 +1497,36 @@ var INITIAL_LMI_DATA = {
         "goalsAgainst": 0,
         "goalDiff": 0,
         "points": 0
+      },
+      "budgetDetails": {
+        "excelName": "CF Estrela da Amadora",
+        "teamId": "cfestreladaamadora",
+        "season": "TEMP 13",
+        "webVisible": true,
+        "presupuestoAnterior": 800,
+        "gastosRenovaciones": 0,
+        "ingresos": {
+          "liga": {
+            "posicion": null,
+            "premio": 0,
+            "goleadores": 0,
+            "asistidores": 0
+          },
+          "copaEstelar": {
+            "fase": null,
+            "premio": 0,
+            "goleadorAsistidor": 0
+          },
+          "champions": {
+            "fase": null,
+            "premio": 0,
+            "goleadorAsistidor": 0
+          },
+          "pretemporada": 0,
+          "adicionales": 0
+        },
+        "balanceTemporada": 0,
+        "presupuestoFinal": 800
       }
     }
   ],
@@ -50741,14 +50809,20 @@ var INITIAL_LMI_DATA = {
       "excelName": "Atletico de Madrid",
       "teamId": "atleticodemadrid",
       "season": "TEMP 13",
-      "presupuestoAnterior": 397,
-      "gastosRenovaciones": 298,
+      "webVisible": true,
+      "presupuestoAnterior": -151,
+      "gastosRenovaciones": 300,
       "ingresos": {
         "liga": {
-          "posicion": 11,
-          "premio": -250,
+          "posicion": null,
+          "premio": 0,
           "goleadores": 0,
           "asistidores": 0
+        },
+        "copaEstelar": {
+          "fase": null,
+          "premio": 0,
+          "goleadorAsistidor": 0
         },
         "champions": {
           "fase": null,
@@ -50758,10 +50832,8 @@ var INITIAL_LMI_DATA = {
         "pretemporada": 0,
         "adicionales": 0
       },
-      "balanceTemporada": -250,
-      "presupuestoFinal": -151,
-      "teamName": "Atletico de Madrid",
-      "webVisible": true
+      "balanceTemporada": 0,
+      "presupuestoFinal": -451
     },
     "staderennais": {
       "excelName": "Stade Rennais",
@@ -51074,27 +51146,31 @@ var INITIAL_LMI_DATA = {
       "excelName": "Real Madrid",
       "teamId": "realmadrid",
       "season": "TEMP 13",
-      "presupuestoAnterior": 1016,
-      "gastosRenovaciones": 309,
+      "webVisible": true,
+      "presupuestoAnterior": 767,
+      "gastosRenovaciones": 298,
       "ingresos": {
         "liga": {
-          "posicion": 12,
-          "premio": -140,
+          "posicion": 9,
+          "premio": 150,
           "goleadores": 0,
           "asistidores": 0
         },
-        "champions": {
-          "fase": "4tos",
-          "premio": 200,
+        "copaEstelar": {
+          "fase": null,
+          "premio": 0,
           "goleadorAsistidor": 0
         },
-        "pretemporada": 0,
+        "champions": {
+          "fase": "Octavos",
+          "premio": 150,
+          "goleadorAsistidor": 0
+        },
+        "pretemporada": 80,
         "adicionales": 0
       },
-      "balanceTemporada": 60,
-      "presupuestoFinal": 767,
-      "teamName": "Real Madrid",
-      "webVisible": true
+      "balanceTemporada": 380,
+      "presupuestoFinal": 849
     },
     "losclille": {
       "excelName": "LOSC Lille",
@@ -51212,7 +51288,7 @@ var INITIAL_LMI_DATA = {
       "season": "TEMP 13",
       "webVisible": true,
       "presupuestoAnterior": 661,
-      "gastosRenovaciones": 427,
+      "gastosRenovaciones": 911,
       "ingresos": {
         "liga": {
           "posicion": 5,
@@ -51234,7 +51310,7 @@ var INITIAL_LMI_DATA = {
         "adicionales": 0
       },
       "balanceTemporada": 807,
-      "presupuestoFinal": 1041
+      "presupuestoFinal": 557
     },
     "adodenhaag": {
       "excelName": "ADO Den Haag",
@@ -51355,7 +51431,7 @@ var INITIAL_LMI_DATA = {
       "excelName": "Inter Miami CF",
       "teamId": "intermiamicf",
       "season": "TEMP 13",
-      "webVisible": false,
+      "webVisible": true,
       "presupuestoAnterior": 800,
       "gastosRenovaciones": 0,
       "ingresos": {
@@ -51380,6 +51456,66 @@ var INITIAL_LMI_DATA = {
       },
       "balanceTemporada": -752,
       "presupuestoFinal": 48
+    },
+    "unionesportivaavellino1912": {
+      "excelName": "Unione Sportiva Avellino 1912",
+      "teamId": "unionesportivaavellino1912",
+      "season": "TEMP 13",
+      "webVisible": true,
+      "presupuestoAnterior": 800,
+      "gastosRenovaciones": 0,
+      "ingresos": {
+        "liga": {
+          "posicion": null,
+          "premio": 0,
+          "goleadores": 0,
+          "asistidores": 0
+        },
+        "copaEstelar": {
+          "fase": null,
+          "premio": 0,
+          "goleadorAsistidor": 0
+        },
+        "champions": {
+          "fase": null,
+          "premio": 0,
+          "goleadorAsistidor": 0
+        },
+        "pretemporada": 0,
+        "adicionales": 0
+      },
+      "balanceTemporada": 0,
+      "presupuestoFinal": 800
+    },
+    "cfestreladaamadora": {
+      "excelName": "CF Estrela da Amadora",
+      "teamId": "cfestreladaamadora",
+      "season": "TEMP 13",
+      "webVisible": true,
+      "presupuestoAnterior": 800,
+      "gastosRenovaciones": 0,
+      "ingresos": {
+        "liga": {
+          "posicion": null,
+          "premio": 0,
+          "goleadores": 0,
+          "asistidores": 0
+        },
+        "copaEstelar": {
+          "fase": null,
+          "premio": 0,
+          "goleadorAsistidor": 0
+        },
+        "champions": {
+          "fase": null,
+          "premio": 0,
+          "goleadorAsistidor": 0
+        },
+        "pretemporada": 0,
+        "adicionales": 0
+      },
+      "balanceTemporada": 0,
+      "presupuestoFinal": 800
     }
   },
   "ruletaConfig": {
