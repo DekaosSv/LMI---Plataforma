@@ -16061,7 +16061,7 @@ var INITIAL_LMI_DATA = {
     },
     {
       "id": "p_1796864583777_10",
-      "name": "Malo Gusto",
+      "name": "Juan Cuadrado",
       "position": "LD",
       "teamId": "juventus",
       "goals": 0,
@@ -16269,8 +16269,8 @@ var INITIAL_LMI_DATA = {
     },
     {
       "id": "p_1796864583777_23",
-      "name": "Rodrygo",
-      "position": "ED",
+      "name": "Antonio Nusa",
+      "position": "EI",
       "teamId": "juventus",
       "goals": 0,
       "assists": 0,
