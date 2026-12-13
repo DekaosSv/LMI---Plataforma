@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Liga Master Internacional (LMI) - Temporada 13</title>
+  <title data-season-template="Liga Master Internacional (LMI) - {season}">Liga Master Internacional (LMI) - Temporada 13</title>
   <meta name="description"
     content="Plataforma oficial de la Liga Master Internacional (LMI) eFootball. Estadísticas de goleadores/asistidores, plantillas oficiales y mercado de fichajes.">
 
@@ -262,7 +262,9 @@
                 <span style="font-size: 0.88rem; font-weight: 900; color: #facc15; text-transform: uppercase; letter-spacing: 0.5px;" id="web-export-sub">DIVISIÓN ORO &bull; JORNADA 1</span>
               </div>
             </div>
-            <div style="text-align: right; color: #cbd5e1; font-size: 0.85rem; font-weight: 700;" id="web-export-season">
+            <div style="text-align: right; color: #cbd5e1; font-size: 0.85rem; font-weight: 700;" id="web-export-season" data-season-template="
+              {season} &bull; eFootball
+            ">
               Temporada 13 &bull; eFootball
             </div>
           </div>
@@ -438,7 +440,9 @@
                     <span id="champions-web-subtitle" style="font-size: 0.88rem; font-weight: 900; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.5px;">CUADRO OFICIAL DE ELIMINATORIAS (16 CLUBES)</span>
                   </div>
                 </div>
-                <div style="text-align: right; color: #cbd5e1; font-size: 0.85rem; font-weight: 700;">
+                <div style="text-align: right; color: #cbd5e1; font-size: 0.85rem; font-weight: 700;" data-season-template="
+                  {season} &bull; eFootball
+                ">
                   Temporada 13 &bull; eFootball
                 </div>
               </div>
@@ -527,7 +531,9 @@
                   <span id="copa-estelar-web-subtitle" style="font-size: 0.88rem; font-weight: 900; color: #c084fc; text-transform: uppercase; letter-spacing: 0.5px;">CUADRO OFICIAL DE ELIMINATORIAS (18 CLUBES)</span>
                 </div>
               </div>
-              <div style="text-align: right; color: #cbd5e1; font-size: 0.85rem; font-weight: 700;">
+              <div style="text-align: right; color: #cbd5e1; font-size: 0.85rem; font-weight: 700;" data-season-template="
+                {season} &bull; eFootball
+              ">
                 Temporada 13 &bull; eFootball
               </div>
             </div>
@@ -549,7 +555,7 @@
               Torneo:</label>
             <select id="stats-tournament-select" class="form-control" style="width: auto; font-weight: 700;"
               onchange="renderStats()">
-              <option value="liga">Liga Temporada 13</option>
+              <option value="liga" data-season-template="Liga {season}">Liga Temporada 13</option>
               <option value="copa">Copa Estelar</option>
               <option value="champions">Champions League</option>
             </select>
@@ -748,10 +754,12 @@
         <div class="hero-overlay"></div>
         <div class="hero-content">
           <span class="hero-tag"
-            style="background: rgba(255, 79, 0, 0.2); color: var(--lmi-red); border-color: var(--lmi-red);">Mercado
+            style="background: rgba(255, 79, 0, 0.2); color: var(--lmi-red); border-color: var(--lmi-red);" data-season-template="Mercado
+            {season}">Mercado
             Temporada 13</span>
-          <h1 class="hero-title" style="color: #ffffff;">MERCADO DE FICHAJES - T13</h1>
-          <p class="hero-desc" style="color: rgba(255,255,255,0.85); margin-bottom: 0;">Consulta las altas y bajas
+          <h1 class="hero-title" style="color: #ffffff;" data-season-template="MERCADO DE FICHAJES - {short}">MERCADO DE FICHAJES - T13</h1>
+          <p class="hero-desc" style="color: rgba(255,255,255,0.85); margin-bottom: 0;" data-season-template="Consulta las altas y bajas
+            oficiales de cada club, los préstamos activos y los traspasos más caros para la **{season}**.">Consulta las altas y bajas
             oficiales de cada club, los préstamos activos y los traspasos más caros para la **Temporada 13**.</p>
         </div>
       </div>
@@ -902,7 +910,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title"><i class="fa-solid fa-file-signature" style="color: var(--neon-green);"></i>
-              Calculadora de Renovaciones - Temporada 13</h2>
+              Calculadora de Renovaciones - <span data-season-template="{season}">Temporada 13</span></h2>
             <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.25rem;">Calcula el costo de renovación de tu plantilla con suma directa de los montos ingresados para cada jugador.</p>
           </div>
           <button class="btn-secondary" onclick="exportRenewalReport()"><i class="fa-solid fa-copy"></i> Copiar
@@ -1408,8 +1416,9 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="data.js?v=1797174473"></script>
-  <script src="app.js?v=20261206-presupuestos-clubes"></script>
+  <script src="season.js?v=20261213"></script>
+  <script src="data.js?v=1797197463"></script>
+  <script src="app.js?v=20261213-season"></script>
 </body>
 
 </html>

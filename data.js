@@ -22268,8 +22268,8 @@ var INITIAL_LMI_DATA = {
     },
     {
       "id": "bdo-1797174270064",
-      "season": "Temporada 14",
-      "temporada": "Temporada 14",
+      "season": "Temporada 13",
+      "temporada": "Temporada 13",
       "player": "Darwin Núñez",
       "jugador": "Darwin Núñez",
       "team": "Arsenal",

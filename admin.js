@@ -329,14 +329,14 @@ const AdminApp = {
       this.data.teamBudgets = INITIAL_LMI_DATA.teamBudgets;
     }
     // Sanitizar automáticamente: asegurar que ningún partido de feyenoord se guarde en fixtures ni history
-    if (this.data.fixtures) {
+    if (!this.data.seasonConfig && this.data.fixtures) {
       Object.keys(this.data.fixtures).forEach(div => {
         (this.data.fixtures[div] || []).forEach(r => {
           r.matches = (r.matches || []).filter(m => m.team1Id !== 'feyenoordrotterdam' && m.team2Id !== 'feyenoordrotterdam');
         });
       });
     }
-    if (this.data.matchHistory) {
+    if (!this.data.seasonConfig && this.data.matchHistory) {
       this.data.matchHistory = this.data.matchHistory.filter(m => m.team1Id !== 'feyenoordrotterdam' && m.team2Id !== 'feyenoordrotterdam');
     }
     // Sanitizar credenciales: NUNCA guardar tokens ni claves en data.js
@@ -358,10 +358,12 @@ const AdminApp = {
       this.updateDirtyIndicator();
       this.setStatus('Guardado en data.js', 'ready');
       if (!silent) this.showToast('¡Datos guardados con éxito en data.js y Registro Balón de Oro!', 'success');
+      return true;
     } catch (err) {
       console.error('Error guardando:', err);
       this.setStatus('Error al guardar', 'error');
       this.showToast(`Error al guardar: ${err.message}`, 'error');
+      return false;
     }
   },
 
@@ -427,7 +429,7 @@ const AdminApp = {
       'view-market': '<i class="fa-solid fa-arrow-right-arrow-left" style="color: #10b981;"></i> Mercado de Fichajes',
       'view-midseason-market': '<i class="fa-solid fa-people-arrows" style="color: #f59e0b;"></i> Mercado de Mitad de Temporada',
       'view-ruleta': '<i class="fa-solid fa-dharmachakra" style="color: #f59e0b;"></i> Ruleta de la Fortuna & Control de Tokens',
-      'view-budgets': '<i class="fa-solid fa-wallet" style="color: #10b981;"></i> Presupuestos & Finanzas (TEMP 13)',
+      'view-budgets': `<i class="fa-solid fa-wallet" style="color: #10b981;"></i> Presupuestos & Finanzas (${this.escape(LMISeason.title(this.data))})`,
       'view-trophies': '<i class="fa-solid fa-award" style="color: var(--lmi-gold);"></i> Trofeos, Premios & Ruleta',
       'view-web-control': '<i class="fa-solid fa-sliders" style="color: #38bdf8;"></i> Control Web & Administrador',
       'view-player-stats': '<i class="fa-solid fa-chart-simple" style="color: #facc15;"></i> Editar Estadísticas de Jugadores',
@@ -870,7 +872,7 @@ const AdminApp = {
 
     // Ordenar alfabéticamente los clubes activos
     const sortedTeams = [...this.data.teams]
-      .filter(t => !t.hidden && t.division !== 'inactivo' && t.id !== 'vascodagama')
+      .filter(t => !t.hidden && t.division !== 'inactivo' && (!!AdminApp.data.seasonConfig || t.id !== 'vascodagama'))
       .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
     sortedTeams.forEach(t => {
       const opt = document.createElement('option');
@@ -1407,6 +1409,7 @@ const AdminApp = {
       if (typeof html2canvas === 'undefined') {
         throw new Error('La librería html2canvas no está disponible.');
       }
+      LMISeason.bind(AdminApp.data, clone);
       const canvasPromise = html2canvas(clone, {
         backgroundColor: '#090e1a',
         scale: 2,
@@ -1426,7 +1429,7 @@ const AdminApp = {
       const dataUrl = canvas.toDataURL('image/png');
       const a = document.createElement('a');
       a.href = dataUrl;
-      a.download = `LMI_Jornada_${jornadaNum}_${comp.toUpperCase()}.png`;
+      a.download = `LMI_Jornada_${jornadaNum}_${comp.toUpperCase()}_${LMISeason.title(this.data).replace(/\s+/g, "_")}.png`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1681,6 +1684,7 @@ const AdminApp = {
         throw new Error('La librería html2canvas no está disponible.');
       }
 
+      LMISeason.bind(AdminApp.data, clone);
       const canvasPromise = html2canvas(clone, {
         backgroundColor: '#0c1220',
         scale: 2,
@@ -2026,6 +2030,7 @@ const AdminApp = {
         throw new Error('html2canvas no está disponible.');
       }
 
+      LMISeason.bind(AdminApp.data, clone);
       const canvas = await html2canvas(clone, {
         scale: 2,
         useCORS: true,
@@ -2065,7 +2070,7 @@ const AdminApp = {
     const divTeams = division === 'champions' 
       ? this.data.teams 
       : (division === 'plata'
-          ? this.data.teams.filter(t => (t.division || 'oro') === 'plata' && t.id !== 'vascodagama' && !t.hidden)
+          ? this.data.teams.filter(t => (t.division || 'oro') === 'plata' && (!!AdminApp.data.seasonConfig || t.id !== 'vascodagama') && !t.hidden)
           : this.data.teams.filter(t => (t.division || 'oro') === division && !t.hidden));
     const stats = {};
     divTeams.forEach(t => {
@@ -2143,6 +2148,7 @@ const AdminApp = {
   },
 
   switchAdminStandingsDivision(division) {
+    if (LMISeason.unified(this.data) && division === 'plata') division = 'oro';
     this.currentAdminStandingsDivision = division;
     const btnOro = document.getElementById('btn-admin-tab-oro');
     const btnPlata = document.getElementById('btn-admin-tab-plata');
@@ -2239,12 +2245,12 @@ const AdminApp = {
           posBadge = `<span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; font-weight:900; font-size:0.85rem; background:linear-gradient(135deg, #ffd700, #b8860b); color:#000; box-shadow:0 0 12px rgba(255,215,0,0.6);" title="1° Campeón">1</span>`;
           rowBorderLeft = '4px solid #ffd700';
           rowBg = 'rgba(255, 215, 0, 0.06)';
-        } else if (pos >= totalTeams - 1) {
+        } else if (!LMISeason.unified(this.data) && pos >= totalTeams - 1) {
           // Últimos 2: Descenso directo (Rojo)
           posBadge = `<span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; font-weight:800; font-size:0.85rem; background:rgba(239, 68, 68, 0.25); border:1px solid #ef4444; color:#f87171; box-shadow:0 0 8px rgba(239, 68, 68, 0.25);" title="Descenso Directo">${pos}</span>`;
           rowBorderLeft = '4px solid #ef4444';
           rowBg = 'rgba(239, 68, 68, 0.05)';
-        } else if (pos === totalTeams - 2) {
+        } else if (!LMISeason.unified(this.data) && pos === totalTeams - 2) {
           // Antepenúltimo: Repechaje (Naranja)
           posBadge = `<span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; font-weight:800; font-size:0.85rem; background:rgba(249, 115, 22, 0.25); border:1px solid #f97316; color:#fb923c; box-shadow:0 0 8px rgba(249, 115, 22, 0.25);" title="Repechaje de Permanencia">${pos}</span>`;
           rowBorderLeft = '4px solid #f97316';
@@ -2310,6 +2316,8 @@ const AdminApp = {
             </div>
           </div>
         `;
+      } else if (isOro && LMISeason.unified(this.data)) {
+        legendEl.textContent = '1° Campeón de Liga unificada';
       } else if (isOro) {
         legendEl.innerHTML = `
           <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.8rem; color: #94a3b8; padding-top: 0.5rem;">
@@ -2354,7 +2362,7 @@ const AdminApp = {
       return;
     }
 
-    let divName = 'Division_Oro';
+    let divName = LMISeason.unified(this.data) ? 'Liga_Unificada' : 'Division_Oro';
     if (div === 'plata') divName = 'Division_Plata';
     if (div === 'champions') divName = 'Champions_League_Grupos';
     const seasonTag = (this.data && this.data.season ? this.data.season.replace(/\s+/g, '_') : 'Temporada_12');
@@ -2440,6 +2448,7 @@ const AdminApp = {
         throw new Error('La librería html2canvas no está disponible.');
       }
 
+      LMISeason.bind(AdminApp.data, clone);
       const canvasPromise = html2canvas(clone, {
         backgroundColor: '#070d18',
         scale: 2,
@@ -2463,7 +2472,7 @@ const AdminApp = {
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      this.showToast(`¡Tabla oficial de ${isOro ? 'División Oro' : 'División Plata'} exportada en imagen (PNG) con éxito!`, 'success');
+      this.showToast(`¡Tabla oficial de ${LMISeason.division(this.data, div)} exportada en imagen (PNG) con éxito!`, 'success');
     } catch (err) {
       console.error('Error exportando tabla a imagen:', err);
       this.showToast(`Error al exportar tabla: ${err.message}`, 'error');
@@ -4012,8 +4021,23 @@ const AdminApp = {
     if (modal) {
       modal.style.display = 'flex';
       const input = document.getElementById('reset-modal-season-name');
-      if (input) input.value = 'Temporada 12';
+      if (input) input.value = `Temporada ${(parseInt(String(this.data.season).match(/\d+/)?.[0], 10) || 0) + 1}`;
+      document.getElementById('reset-season-format').value = this.data.seasonConfig?.format || 'divisions';
+      document.getElementById('reset-season-clubs').innerHTML = (this.data.teams || []).map(t => `<label style="display:flex;align-items:center;gap:12px;margin:8px 0;flex-wrap:wrap"><input type="checkbox" data-season-club="${this.escape(t.id)}" ${!t.hidden && t.division !== 'inactivo' ? 'checked' : ''}> <span style="flex:1">${this.escape(t.name)}</span><select class="form-control" style="width:120px" data-season-division="${this.escape(t.id)}"><option value="oro" ${t.division === 'oro' ? 'selected' : ''}>Oro</option><option value="plata" ${t.division === 'plata' ? 'selected' : ''}>Plata</option></select></label>`).join('');
+      this.updateSeasonResetSelection();
     }
+  },
+
+  selectSeasonClubs(checked) {
+    document.querySelectorAll('[data-season-club]').forEach(el => { el.checked = checked; });
+    this.updateSeasonResetSelection();
+  },
+
+  updateSeasonResetSelection() {
+    const unified = document.getElementById('reset-season-format').value === 'unified';
+    document.querySelectorAll('[data-season-division]').forEach(el => { el.disabled = unified; el.hidden = unified; });
+    const count = document.querySelectorAll('[data-season-club]:checked').length;
+    document.getElementById('reset-season-summary').textContent = `${count} clubes seleccionados · ${unified ? 'Liga unificada' : 'Dos divisiones'}`;
   },
 
   closeSeasonResetModal() {
@@ -4022,9 +4046,17 @@ const AdminApp = {
   },
 
   async executeSeasonReset() {
-    const targetSeason = (document.getElementById('reset-modal-season-name')?.value || 'Temporada 12').trim();
+    const targetSeason = (document.getElementById('reset-modal-season-name')?.value || '').trim();
     if (!targetSeason) {
       this.showToast('Ingresa un nombre para la nueva temporada', 'warning');
+      return;
+    }
+
+    const format = document.getElementById('reset-season-format').value;
+    const selected = [...document.querySelectorAll('[data-season-club]:checked')].map(el => el.dataset.seasonClub);
+    const assignments = Object.fromEntries([...document.querySelectorAll('[data-season-division]')].map(el => [el.dataset.seasonDivision, format === 'unified' ? 'oro' : el.value]));
+    if (selected.length < 2 || (format === 'divisions' && ['oro', 'plata'].some(div => selected.filter(id => assignments[id] === div).length < 2))) {
+      this.showToast('Selecciona al menos dos clubes por liga o división.', 'warning');
       return;
     }
 
@@ -4032,108 +4064,30 @@ const AdminApp = {
       return;
     }
 
-    // 1. Temporada
-    this.data.season = targetSeason;
-    this.ensureWebConfig();
-    this.data.webConfig.seasonTitle = targetSeason;
-
-    // 2. Reiniciar estadísticas individuales a 0 (totales y por club / división)
-    let playersCount = 0;
-    (this.data.players || []).forEach(p => {
-      p.goals = 0;
-      p.assists = 0;
-      p.goals_liga = 0;
-      p.assists_liga = 0;
-      p.goals_champions = 0;
-      p.assists_champions = 0;
-      p.goals_estelar = 0;
-      p.assists_estelar = 0;
-
-      // Limpiar desglose de estadísticas por club
-      if (p.statsByTeam && typeof p.statsByTeam === 'object') {
-        Object.values(p.statsByTeam).forEach(s => {
-          if (s && typeof s === 'object') {
-            s.goals = 0;
-            s.assists = 0;
-            s.goals_liga = 0;
-            s.assists_liga = 0;
-            s.goals_champions = 0;
-            s.assists_champions = 0;
-            s.goals_estelar = 0;
-            s.assists_estelar = 0;
-          }
-        });
+    const previous = this.data;
+    try {
+      const next = LMISeason.reset(previous, targetSeason, format, selected, assignments);
+      // Keep a local downloadable copy before applying a destructive reset.
+      const url = URL.createObjectURL(new Blob([JSON.stringify(previous, null, 2)], { type: 'application/json' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `respaldo_${previous.season.replace(/[^a-z0-9_-]/gi, '_')}.json`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      this.data = next;
+      if (await this.saveData(true) !== true) {
+        this.data = previous;
+        this.showToast('No se pudo guardar el reinicio. Los datos anteriores siguen activos.', 'error');
+        return;
       }
-      playersCount++;
-    });
-
-    // 3. Reiniciar estadísticas de los clubes (tabla de posiciones)
-    (this.data.teams || []).forEach(t => {
-      t.stats = {
-        played: 0,
-        won: 0,
-        drawn: 0,
-        lost: 0,
-        goalsFor: 0,
-        goalsAgainst: 0,
-        goalDiff: 0,
-        points: 0
-      };
-    });
-
-    // 4. Reiniciar torneos de la temporada
-    // Copa Estelar
-    (this.data.copaEstelarMatches || []).forEach(m => {
-      m.score1 = null;
-      m.score2 = null;
-      m.estado = 'Pendiente';
-      m.winner = null;
-      m.played = false;
-      m.events = [];
-    });
-
-    // Champions League - Eliminatorias limpias hasta terminar fase de grupos
-    this.data.championsLeagueMatches = [];
-
-    // Fixtures de Liga (Oro, Plata, Champions)
-    if (this.data.fixtures) {
-      ['oro', 'plata', 'champions'].forEach(comp => {
-        const rounds = this.data.fixtures[comp] || [];
-        rounds.forEach(r => {
-          (r.matches || []).forEach(m => {
-            m.played = false;
-            m.score1 = null;
-            m.score2 = null;
-            m.events = [];
-          });
-        });
-      });
+      this.closeSeasonResetModal();
+      this.renderAll();
+      LMISeason.bind(this.data);
+      this.showToast(`${targetSeason} iniciada. Configura los nuevos calendarios desde el generador.`, 'success');
+    } catch (error) {
+      this.data = previous;
+      this.showToast(error.message, 'error');
     }
-
-    // Limpiar historial de partidos de la temporada finalizada
-    this.data.matchHistory = [];
-
-    // 4. Actualizar interfaz y cerrar modal
-    this.closeSeasonResetModal();
-
-    const lblSeason = document.getElementById('lbl-season');
-    if (lblSeason) lblSeason.textContent = targetSeason.replace(/Temporada\s*/i, 'T');
-    const inputSeason = document.getElementById('web-config-season');
-    if (inputSeason) inputSeason.value = targetSeason;
-
-    this.renderDashboard();
-    this.renderTopScorers();
-    this.renderMatchHistory();
-    this.renderTeamsView();
-    this.renderWebControlView();
-    if (document.getElementById('match-jornada-select')) {
-      this.onJornadaChange();
-    }
-
-    // 5. Guardar inmediatamente
-    await this.saveData(true);
-
-    this.showToast(`¡${targetSeason} iniciada con éxito! Estadísticas de ${playersCount} jugadores y torneos reiniciados. Registro histórico 100% protegido.`, 'success');
   },
 
   // ==================== TEAMS & ROSTERS STUDIO ====================
@@ -5192,7 +5146,7 @@ const AdminApp = {
       setVal('bdo-modal-name', '');
       setVal('bdo-modal-club', '');
       setVal('bdo-modal-manager', '');
-      setVal('bdo-modal-season', 'Temporada 12');
+      setVal('bdo-modal-season', LMISeason.title(this.data));
       setVal('bdo-modal-goals', 0);
       setVal('bdo-modal-assists', 0);
       setVal('bdo-modal-image', 'Balon de oro/vardy_balon_oro_t12.jpg');
@@ -5825,7 +5779,7 @@ const AdminApp = {
 
     // Contadores de clubes para generadores de fechas
     const oroCount = (this.data.teams || []).filter(t => (t.division || '').toLowerCase() === 'oro').length;
-    const plataCount = (this.data.teams || []).filter(t => (t.division || '').toLowerCase() === 'plata' && t.id !== 'vascodagama' && !t.hidden).length;
+    const plataCount = (this.data.teams || []).filter(t => (t.division || '').toLowerCase() === 'plata' && (!!AdminApp.data.seasonConfig || t.id !== 'vascodagama') && !t.hidden).length;
     const elOro = document.getElementById('gen-oro-count');
     if (elOro) elOro.textContent = oroCount;
     const elPlata = document.getElementById('gen-plata-count');
@@ -5921,6 +5875,7 @@ const AdminApp = {
     if (seasonInput) {
       this.data.webConfig.seasonTitle = seasonInput.value.trim();
       this.data.season = seasonInput.value.trim();
+      LMISeason.bind(this.data);
     }
 
     const subtitleInput = document.getElementById('web-config-subtitle');
@@ -6445,15 +6400,16 @@ const AdminApp = {
   },
 
   async generateDivisionFixture(divisionKey, twoLegs = false) {
+    if (LMISeason.unified(this.data) && divisionKey === 'plata') divisionKey = 'oro';
     if (!this.data || !this.data.teams) return;
-    const divName = divisionKey === 'oro' ? 'División Oro' : 'División Plata';
+    const divName = LMISeason.division(this.data, divisionKey);
     const legText = twoLegs ? 'Ida y Vuelta' : 'Solo Ida';
 
     if (!confirm(`¿Deseas generar el calendario oficial de ${divName} (${legText})?\n\nEsto creará las fechas oficiales round-robin para todos los clubes de esta división y guardará los cambios.`)) {
       return;
     }
 
-    const eligible = this.data.teams.filter(t => (t.division || '').toLowerCase() === divisionKey.toLowerCase() && !t.hidden && t.id !== 'vascodagama');
+    const eligible = this.data.teams.filter(t => (t.division || '').toLowerCase() === divisionKey.toLowerCase() && !t.hidden && (!!AdminApp.data.seasonConfig || t.id !== 'vascodagama'));
     if (eligible.length < 2) {
       this.showToast(`No hay suficientes clubes en ${divName} para generar calendario`, 'error');
       return;
@@ -6500,7 +6456,7 @@ const AdminApp = {
       !t.hidden && 
       t.id !== 'carabobofutbolclub' && 
       t.id !== 'rangersfootballclub' &&
-      t.id !== 'vascodagama'
+      (!!AdminApp.data.seasonConfig || t.id !== 'vascodagama')
     ).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
 
     const prevVal = seriesSel.value;
@@ -9386,7 +9342,7 @@ const AdminApp = {
       b = {
         excelName: team.name,
         teamId: team.id,
-        season: 'TEMP 13',
+        season: LMISeason.title(this.data),
         presupuestoAnterior: 500,
         gastosRenovaciones: 0,
         ingresos: {
@@ -9485,7 +9441,7 @@ const AdminApp = {
     const updated = {
       excelName: team.name,
       teamId: team.id,
-      season: 'TEMP 13',
+      season: LMISeason.title(this.data),
       webVisible: document.getElementById('modal-b-web-visible').checked,
       presupuestoAnterior: c.ant,
       gastosRenovaciones: c.renov,
@@ -10163,7 +10119,7 @@ const AdminApp = {
       const prev = teamSel.value || 'all';
       teamSel.innerHTML = '<option value="all">-- Todos los Clubes --</option>';
       const sortedTeams = [...this.data.teams]
-        .filter(t => !t.hidden && t.division !== 'inactivo' && t.id !== 'vascodagama')
+        .filter(t => !t.hidden && t.division !== 'inactivo' && (!!AdminApp.data.seasonConfig || t.id !== 'vascodagama'))
         .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
       sortedTeams.forEach(t => {
         const opt = document.createElement('option');
@@ -10462,7 +10418,7 @@ const AdminApp = {
 
   getActiveSelectableTeams() {
     if (!this.data || !Array.isArray(this.data.teams)) return [];
-    return this.data.teams.filter(t => !t.hidden && t.id !== 'vascodagama');
+    return this.data.teams.filter(t => !t.hidden && (!!AdminApp.data.seasonConfig || t.id !== 'vascodagama'));
   },
 
   initTournamentGeneratorView() {
@@ -11879,3 +11835,5 @@ const AdminApp = {
 document.addEventListener('DOMContentLoaded', () => {
   AdminApp.init();
 });
+
+document.addEventListener("DOMContentLoaded", () => LMISeason.install(() => AdminApp.data));

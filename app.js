@@ -8,6 +8,7 @@ var currentNav = 'dashboard';
 document.addEventListener('DOMContentLoaded', () => {
   loadDataFromStorage();
   initUI();
+  applySeasonLeagueFormat();
   syncLatestDataAsync();
 });
 
@@ -52,6 +53,7 @@ async function syncLatestDataAsync() {
     if (freshData) {
       lmiData = freshData;
       initUI();
+  applySeasonLeagueFormat();
       if (currentNav === 'posiciones') {
         renderWebPosiciones();
       }
@@ -277,6 +279,7 @@ function switchNav(navId) {
 let currentStatsDivision = 'oro';
 
 function switchStatsDivision(div) {
+  if (LMISeason.unified(lmiData) && div === 'plata') div = 'oro';
   if (div !== 'oro' && div !== 'plata') {
     div = 'oro';
   }
@@ -1739,7 +1742,8 @@ async function exportChampionsImage() {
       return;
     }
 
-    const canvas = await html2canvas(clone, {
+    LMISeason.bind(lmiData, clone);
+      const canvas = await html2canvas(clone, {
       scale: 2,
       useCORS: true,
       allowTaint: true,
@@ -1888,7 +1892,8 @@ async function exportCopaEstelarImage() {
       throw new Error('La librería html2canvas no está disponible.');
     }
 
-    const canvasPromise = html2canvas(clone, {
+    LMISeason.bind(lmiData, clone);
+      const canvasPromise = html2canvas(clone, {
       backgroundColor: '#0c1220',
       scale: 2,
       useCORS: true,
@@ -2310,7 +2315,7 @@ function renderTeamBudgetBox(team) {
           <i class="fa-solid fa-wallet" style="color: #0284c7;"></i> Presupuesto & Balance
         </h3>
         <span style="font-size: 0.7rem; font-weight: 800; background: #eff6ff; color: #1d4ed8; padding: 0.2rem 0.55rem; border-radius: 4px; border: 1px solid #bfdbfe; letter-spacing: 0.5px;">
-          PREMIOS TEMP 13
+          PREMIOS ${escapeHTML(LMISeason.title(lmiData))}
         </span>
       </div>
 
@@ -2319,7 +2324,7 @@ function renderTeamBudgetBox(team) {
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
           <span style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #93c5fd; letter-spacing: 0.5px;">Presupuesto Final Disponible</span>
           <span style="font-size: 0.72rem; font-weight: 700; color: ${b.balanceTemporada >= 0 ? '#34d399' : '#f87171'};">
-            ${balanceSign}$${b.balanceTemporada}M en TEMP 13
+            ${balanceSign}$${b.balanceTemporada}M en ${escapeHTML(LMISeason.title(lmiData))}
           </span>
         </div>
         <div style="display: flex; align-items: baseline; gap: 0.4rem;">
@@ -3538,8 +3543,8 @@ var currentWebDivision = 'oro';
 function updateDynamicClubsCounts() {
   if (!lmiData || !lmiData.teams) return;
   const oroCount = lmiData.teams.filter(t => (t.division || 'oro') === 'oro' && !t.hidden).length;
-  const plataCount = lmiData.teams.filter(t => t.division === 'plata' && !t.hidden && t.id !== 'vascodagama').length;
-  const championsCount = lmiData.teams.filter(t => !t.hidden && t.division !== 'inactivo' && t.id !== 'vascodagama').length;
+  const plataCount = lmiData.teams.filter(t => t.division === 'plata' && !t.hidden && (!!lmiData.seasonConfig || t.id !== 'vascodagama')).length;
+  const championsCount = lmiData.teams.filter(t => !t.hidden && t.division !== 'inactivo' && (!!lmiData.seasonConfig || t.id !== 'vascodagama')).length;
   const estelarCount = championsCount;
   const totalCount = championsCount;
 
@@ -3596,6 +3601,7 @@ function renderWebPosiciones() {
 }
 
 function switchWebDivision(div) {
+  if (LMISeason.unified(lmiData) && div === 'plata') div = 'oro';
   currentWebDivision = div;
 
   const tabOro = document.getElementById('tab-web-oro');
@@ -3611,7 +3617,7 @@ function switchWebDivision(div) {
   const estelarContainer = document.getElementById('web-copa-estelar-container');
 
   const oroCount = (lmiData && lmiData.teams) ? lmiData.teams.filter(t => (t.division || 'oro') === 'oro' && !t.hidden).length : 11;
-  const plataCount = (lmiData && lmiData.teams) ? lmiData.teams.filter(t => t.division === 'plata' && !t.hidden && t.id !== 'vascodagama').length : 13;
+  const plataCount = (lmiData && lmiData.teams) ? lmiData.teams.filter(t => t.division === 'plata' && !t.hidden && (!!lmiData.seasonConfig || t.id !== 'vascodagama')).length : 13;
   const championsCount = 26;
 
   const tabsConfig = [
@@ -3706,9 +3712,9 @@ function calculateStandings(division) {
 
   let divTeams = [];
   if (division === 'champions') {
-    divTeams = lmiData.teams.filter(t => !t.hidden && t.division !== 'inactivo' && t.id !== 'vascodagama');
+    divTeams = lmiData.teams.filter(t => !t.hidden && t.division !== 'inactivo' && (!!lmiData.seasonConfig || t.id !== 'vascodagama'));
   } else if (division === 'plata') {
-    divTeams = lmiData.teams.filter(t => (t.division || 'oro') === 'plata' && !t.hidden && t.id !== 'vascodagama');
+    divTeams = lmiData.teams.filter(t => (t.division || 'oro') === 'plata' && !t.hidden && (!!lmiData.seasonConfig || t.id !== 'vascodagama'));
   } else {
     divTeams = lmiData.teams.filter(t => (t.division || 'oro') === division && !t.hidden);
   }
@@ -3835,12 +3841,12 @@ function renderWebStandings() {
         posBadge = `<span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; font-weight:900; font-size:0.85rem; background:linear-gradient(135deg, #ffd700, #b8860b); color:#000; box-shadow:0 0 12px rgba(255,215,0,0.6);" title="🏆 Campeón de División Oro">1</span>`;
         rowBorderLeft = '4px solid #ffd700';
         rowBg = 'rgba(255, 215, 0, 0.04)';
-      } else if (pos >= totalTeams - 1) {
+      } else if (!LMISeason.unified(lmiData) && pos >= totalTeams - 1) {
         // Últimos 2: Descenso directo (Rojo)
         posBadge = `<span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; font-weight:800; font-size:0.85rem; background:rgba(239, 68, 68, 0.25); border:1px solid #ef4444; color:#f87171; box-shadow:0 0 8px rgba(239, 68, 68, 0.25);" title="Descenso Directo">${pos}</span>`;
         rowBorderLeft = '4px solid #ef4444';
         rowBg = 'rgba(239, 68, 68, 0.04)';
-      } else if (pos === totalTeams - 2) {
+      } else if (!LMISeason.unified(lmiData) && pos === totalTeams - 2) {
         // 3er último (antepenúltimo): Repechaje de permanencia (Naranja)
         posBadge = `<span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; font-weight:800; font-size:0.85rem; background:rgba(249, 115, 22, 0.25); border:1px solid #f97316; color:#fb923c; box-shadow:0 0 8px rgba(249, 115, 22, 0.25);" title="Repechaje de Permanencia">${pos}</span>`;
         rowBorderLeft = '4px solid #f97316';
@@ -3908,6 +3914,8 @@ function renderWebStandings() {
           </span>
         </div>
       `;
+    } else if (isOro && LMISeason.unified(lmiData)) {
+      legendEl.textContent = '1° Campeón de Liga unificada';
     } else if (isOro) {
       legendEl.innerHTML = `
         <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; font-size: 0.82rem; font-weight: 700; color: #94a3b8; padding: 0.4rem 0.5rem;">
@@ -4828,3 +4836,23 @@ const RuletaApp = {
     if (statusMsg) statusMsg.innerHTML = '<i class="fa-solid fa-circle-info"></i> El costo de inscripción será descontado automáticamente del presupuesto del club.';
   }
 };
+
+// Presentación de la liga configurada para la temporada actual.
+function applySeasonLeagueFormat() {
+  LMISeason.bind(lmiData);
+  const unified = lmiData?.seasonConfig?.format === 'unified';
+  ['tab-web-plata', 'tab-stats-plata'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.hidden = unified;
+    if (el) el.style.display = unified ? 'none' : '';
+  });
+  ['tab-web-oro', 'tab-stats-oro'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let node;
+    while (node = walker.nextNode()) node.textContent = unified ? node.textContent.replace('División Oro', 'Liga unificada') : node.textContent.replace('Liga unificada', 'División Oro');
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => LMISeason.install(() => lmiData));

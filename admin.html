@@ -103,7 +103,7 @@
     <div class="sidebar-footer">
       <div class="version-tag">
         <span>Liga Máster Internacional</span>
-        <span class="badge" id="lbl-season">T13</span>
+        <span class="badge" id="lbl-season" data-season-template="{short}">T13</span>
       </div>
       <div class="version-tag">
         <span>Admin Hub</span>
@@ -620,7 +620,9 @@
                   <span style="font-size: 0.85rem; font-weight: 800; color: var(--lmi-gold); text-transform: uppercase;" id="export-division-title">DIVISIÓN ORO &bull; JORNADA 1</span>
                 </div>
               </div>
-              <div style="text-align: right; color: var(--text-muted); font-size: 0.82rem; font-weight: 700;" id="export-season-badge">
+              <div style="text-align: right; color: var(--text-muted); font-size: 0.82rem; font-weight: 700;" id="export-season-badge" data-season-template="
+                {season} &bull; eFootball
+              ">
                 Temporada 13 &bull; eFootball
               </div>
             </div>
@@ -669,7 +671,9 @@
                   <span id="copa-estelar-admin-subtitle" style="font-size: 0.85rem; font-weight: 800; color: #c084fc; text-transform: uppercase;">CUADRO OFICIAL DE ELIMINATORIAS (18 CLUBES)</span>
                 </div>
               </div>
-              <div style="text-align: right; color: var(--text-muted); font-size: 0.82rem; font-weight: 700;">
+              <div style="text-align: right; color: var(--text-muted); font-size: 0.82rem; font-weight: 700;" data-season-template="
+                {season} &bull; eFootball
+              ">
                 Temporada 13 &bull; eFootball
               </div>
             </div>
@@ -714,7 +718,9 @@
                   <span id="champions-admin-subtitle" style="font-size: 0.85rem; font-weight: 800; color: #38bdf8; text-transform: uppercase;">CUADRO OFICIAL DE ELIMINATORIAS (16 CLUBES)</span>
                 </div>
               </div>
-              <div style="text-align: right; color: var(--text-muted); font-size: 0.82rem; font-weight: 700;">
+              <div style="text-align: right; color: var(--text-muted); font-size: 0.82rem; font-weight: 700;" data-season-template="
+                {season} &bull; eFootball
+              ">
                 Temporada 13 &bull; eFootball
               </div>
             </div>
@@ -764,7 +770,9 @@
                 <span class="badge" id="admin-standings-badge" style="background: rgba(217, 119, 6, 0.2); border: 1.5px solid #d97706; color: #fde047; font-weight: 800; padding: 0.35rem 0.85rem; border-radius: 99px;">
                   11 CLUBES
                 </span>
-                <div style="text-align: right; color: #cbd5e1; font-size: 0.85rem; font-weight: 700;">
+                <div style="text-align: right; color: #cbd5e1; font-size: 0.85rem; font-weight: 700;" data-season-template="
+                  {season} &bull; eFootball
+                ">
                   Temporada 13 &bull; eFootball
                 </div>
               </div>
@@ -1862,7 +1870,7 @@
             <div>
               <h2 class="card-title" style="display: flex; align-items: center; gap: 0.6rem;">
                 <i class="fa-solid fa-wallet" style="color: #10b981;"></i>
-                Gestión Financiera & Presupuestos (TEMP 13)
+                Gestión Financiera & Presupuestos (<span data-season-template="{season}">TEMP 13</span>)
               </h2>
               <p class="card-desc">
                 Consulta y edita en vivo los presupuestos, premios de liga, copa, goleadores/asistidores y deducciones de cada club. Se refleja instantáneamente en la web pública.
@@ -3739,7 +3747,7 @@
 
   <!-- ==================== MODAL: REINICIAR TEMPORADA ==================== -->
   <div class="modal-overlay" id="modal-season-reset" style="display: none;">
-    <div class="modal-dialog" style="max-width: 580px;">
+    <div class="modal-dialog" style="max-width: 680px; width: calc(100% - 24px); max-height: 92vh; overflow-y: auto;">
       <div class="modal-header" style="border-bottom: 1px solid rgba(239, 68, 68, 0.3);">
         <h2 class="modal-title" style="color: #f87171;">
           <i class="fa-solid fa-triangle-exclamation" style="color: #ef4444;"></i> Reiniciar Estadísticas de Temporada
@@ -3749,23 +3757,27 @@
 
       <div style="margin: 1.25rem 0;">
         <p style="color: #e2e8f0; font-size: 0.95rem; line-height: 1.5; margin-bottom: 1rem;">
-          Esta herramienta prepara la base de datos para comenzar la <strong>Temporada 12</strong>, restableciendo únicamente las estadísticas y torneos de la temporada 11.
+          Selecciona el formato y los clubes participantes. Se reinician estadísticas y calendarios; se conservan plantillas, presupuestos, mercado, renovaciones, palmarés y Balón de Oro.
         </p>
 
         <div class="form-group" style="margin-bottom: 1rem;">
           <label style="font-weight: 600; color: #f87171;">Título de la Nueva Temporada:</label>
-          <input type="text" class="form-control" id="reset-modal-season-name" value="Temporada 12" style="font-weight: bold; font-size: 1rem;">
+          <input type="text" class="form-control" id="reset-modal-season-name" value="" style="font-weight: bold; font-size: 1rem;">
         </div>
 
+        <div class="form-group"><label>Formato de liga</label><select id="reset-season-format" class="form-control" onchange="AdminApp.updateSeasonResetSelection()"><option value="divisions">Dos divisiones: Oro y Plata</option><option value="unified">Liga unificada (todos en una tabla)</option></select></div>
+        <p>Marca los clubes participantes. En liga unificada se ignora la división elegida.</p>
+        <p id="reset-season-summary" role="status"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-secondary" onclick="AdminApp.selectSeasonClubs(true)">Seleccionar todos</button><button type="button" class="btn btn-secondary" onclick="AdminApp.selectSeasonClubs(false)">Quitar selección</button></div>
+        <div onchange="AdminApp.updateSeasonResetSelection()" id="reset-season-clubs" style="max-height:240px;overflow:auto;padding:8px"></div>
         <!-- Lo que se reinicia -->
         <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; padding: 0.85rem 1rem; margin-bottom: 1rem;">
           <div style="font-weight: 700; color: #fca5a5; font-size: 0.88rem; margin-bottom: 0.5rem;">
             <i class="fa-solid fa-trash-can"></i> Lo que se REINICIA para la nueva temporada:
           </div>
           <ul style="margin: 0 0 0 1.25rem; font-size: 0.82rem; color: #cbd5e1; line-height: 1.6;">
-            <li><strong>Goles y Asistencias:</strong> Se restablecen a CERO (0) en todos los jugadores de los 24 clubes (Liga, Champions y Copa Estelar).</li>
+            <li><strong>Goles y Asistencias:</strong> Se restablecen a CERO (0) en todos los jugadores de todos los clubes (Liga, Champions y Copa Estelar).</li>
             <li><strong>Torneos y Fixtures:</strong> Marcadores, eventos y estados de partidos de liga y copas se limpian para la nueva temporada.</li>
-            <li><strong>Historial de Partidos:</strong> Se reinicia para registrar únicamente los juegos oficiales de la Temporada 12.</li>
+            <li><strong>Historial de Partidos:</strong> Se reinicia para registrar únicamente los juegos oficiales de la nueva temporada.</li>
           </ul>
         </div>
 
@@ -3775,9 +3787,9 @@
             <i class="fa-solid fa-shield-halved"></i> REGISTRO HISTÓRICO PROTEGIDO (NO SE TOCA):
           </div>
           <ul style="margin: 0 0 0 1.25rem; font-size: 0.82rem; color: #cbd5e1; line-height: 1.6;">
-            <li><strong>Sala de Campeones:</strong> Todos los campeones históricos (T1 a T11) se mantienen 100% intactos.</li>
+            <li><strong>Sala de Campeones:</strong> Todos los campeones históricos se mantienen 100% intactos.</li>
             <li><strong>Historial Balón de Oro:</strong> Todos los ganadores de temporadas anteriores se mantienen 100% intactos.</li>
-            <li><strong>Clubes y Plantillas:</strong> Los 24 clubes con sus 23 jugadores, posiciones, presupuestos y notas permanecen intactos.</li>
+            <li><strong>Clubes y Plantillas:</strong> Los clubes con sus jugadores, posiciones, presupuestos y notas permanecen intactos.</li>
           </ul>
         </div>
       </div>
@@ -3785,7 +3797,7 @@
       <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
         <button class="btn btn-secondary" onclick="AdminApp.closeSeasonResetModal()">Cancelar</button>
         <button class="btn btn-danger" id="btn-execute-season-reset" style="background: #dc2626; border-color: #ef4444; color: #fff; font-weight: 700;" onclick="AdminApp.executeSeasonReset()">
-          <i class="fa-solid fa-arrows-rotate"></i> Confirmar e Iniciar Temporada 12
+          <i class="fa-solid fa-arrows-rotate"></i> Confirmar e iniciar temporada
         </button>
       </div>
     </div>
@@ -3898,9 +3910,10 @@
   <div class="toast-box" id="toast-box"></div>
 
   <!-- Application Logic with cache-busting -->
-  <script src="data.js?v=1797174473"></script>
+  <script src="season.js?v=20261213"></script>
+  <script src="data.js?v=1797197463"></script>
   <script src="config.local.js"></script>
   <script src="src/data-provider.js"></script>
-  <script src="admin.js?v=1797174473"></script>
+  <script src="admin.js?v=1797197463"></script>
 </body>
 </html>
