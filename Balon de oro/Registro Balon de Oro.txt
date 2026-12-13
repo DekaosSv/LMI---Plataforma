@@ -27,3 +27,13 @@ Goles: 28
 Asistencias: 0
 Titulos: Campeon de Division Oro y Champions League siendo figura en las eliminatorias y la final
 Descripcion: El delantero argentino Lautaro Martínez fue una pieza fundamental para que el Bayern Leverkusen consiguiera el doblete. Además, a nivel individual, cerró una temporada espectacular sumando un total de 28 goles, consolidándose como un verdadero killer del área.
+
+Temporada: Temporada 14
+Jugador: Darwin Núñez
+Club: Arsenal
+DT: Ronald Acosta
+Imagen: darwin_balon_oro_14.jpeg
+Goles: 36
+Asistencias: 11
+Titulos: Campeón de División Plata & Máximo goleador de División Plata & Maximo goleador de UEFA CHAMPIONS LEAGUE
+Descripcion: Tras una temporada espectacular, Darwin Núñez recibe el máximo reconocimiento individual de la LMI, destacando por su capacidad goleadora, su talento y su protagonismo dentro del terreno de juego llevando al Arsenal a la division oro y siendo el mejor goleador de la liga.

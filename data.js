@@ -22145,7 +22145,7 @@ var INITIAL_LMI_DATA = {
     {
       "torneo": "Liga LMI",
       "ganador": "Jose Encinas",
-      "cantidad": 6
+      "cantidad": 7
     },
     {
       "torneo": "Champions League",
@@ -22160,7 +22160,7 @@ var INITIAL_LMI_DATA = {
     {
       "torneo": "Champions League",
       "ganador": "Jose Encinas",
-      "cantidad": 3
+      "cantidad": 4
     },
     {
       "torneo": "Champions League",
@@ -22195,6 +22195,16 @@ var INITIAL_LMI_DATA = {
     {
       "torneo": "Liga LMI",
       "ganador": "Daniel Herrera",
+      "cantidad": 1
+    },
+    {
+      "torneo": "Liga LMI",
+      "ganador": "Ronald Acosta",
+      "cantidad": 1
+    },
+    {
+      "torneo": "Copa Estelar",
+      "ganador": "Axel Mandiola",
       "cantidad": 1
     }
   ],
@@ -22255,6 +22265,28 @@ var INITIAL_LMI_DATA = {
       "titulos": "Campeon de Division Oro y Champions League siendo figura en las eliminatorias y la final",
       "description": "El delantero argentino Lautaro Martínez fue una pieza fundamental para que el Bayern Leverkusen consiguiera el doblete. Además, a nivel individual, cerró una temporada espectacular sumando un total de 28 goles, consolidándose como un verdadero killer del área.",
       "descripcion": "El delantero argentino Lautaro Martínez fue una pieza fundamental para que el Bayern Leverkusen consiguiera el doblete. Además, a nivel individual, cerró una temporada espectacular sumando un total de 28 goles, consolidándose como un verdadero killer del área."
+    },
+    {
+      "id": "bdo-1797174270064",
+      "season": "Temporada 14",
+      "temporada": "Temporada 14",
+      "player": "Darwin Núñez",
+      "jugador": "Darwin Núñez",
+      "team": "Arsenal",
+      "club": "Arsenal",
+      "teamLogo": "Logos Equipos/arsenal.png",
+      "manager": "Ronald Acosta",
+      "dt": "Ronald Acosta",
+      "image": "Balon de oro/darwin_balon_oro_14.jpeg",
+      "imagen": "Balon de oro/darwin_balon_oro_14.jpeg",
+      "goals": 36,
+      "goles": 36,
+      "assists": 11,
+      "asistencias": 11,
+      "trophies": "Campeón de División Plata & Máximo goleador de División Plata & Maximo goleador de UEFA CHAMPIONS LEAGUE",
+      "titulos": "Campeón de División Plata & Máximo goleador de División Plata & Maximo goleador de UEFA CHAMPIONS LEAGUE",
+      "description": "Tras una temporada espectacular, Darwin Núñez recibe el máximo reconocimiento individual de la LMI, destacando por su capacidad goleadora, su talento y su protagonismo dentro del terreno de juego llevando al Arsenal a la division oro y siendo el mejor goleador de la liga.",
+      "descripcion": "Tras una temporada espectacular, Darwin Núñez recibe el máximo reconocimiento individual de la LMI, destacando por su capacidad goleadora, su talento y su protagonismo dentro del terreno de juego llevando al Arsenal a la division oro y siendo el mejor goleador de la liga."
     }
   ],
   "fixtures": {
