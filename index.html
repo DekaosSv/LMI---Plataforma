@@ -31,7 +31,7 @@
         <li><button class="nav-link active" onclick="switchNav('dashboard')"><i class="fa-solid fa-house"></i>
             Inicio</button></li>
         <li><button class="nav-link" onclick="switchNav('posiciones')"><i class="fa-solid fa-trophy"></i>
-            Tabla y Partidos</button></li>
+            Torneos</button></li>
         <li><button class="nav-link" onclick="switchNav('stats')"><i class="fa-solid fa-chart-line"></i>
             Estadísticas</button></li>
         <li><button class="nav-link" onclick="switchNav('teams')"><i class="fa-solid fa-shield-halved"></i>
@@ -114,7 +114,7 @@
             <i class="fa-solid fa-trophy"></i>
           </div>
           <div class="quick-card-content">
-            <h3 class="quick-card-title">Tabla y Partidos</h3>
+            <h3 class="quick-card-title">Torneos</h3>
             <p class="quick-card-desc">Posiciones de liga, calendario y resultados oficiales.</p>
           </div>
           <div class="quick-card-arrow">
@@ -178,9 +178,9 @@
       <!-- Selector de Divisiones (Tabs) -->
       <div style="display: flex; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
         <button class="btn-tab active" id="tab-web-oro" onclick="switchWebDivision('oro')" style="padding: 0.75rem 1.5rem; font-size: 1rem; font-weight: 800; border-radius: var(--radius-md); cursor: pointer; border: 1.5px solid #d97706; background: #fef3c7; color: #92400e; display: flex; align-items: center; gap: 0.5rem; box-shadow: 0 2px 8px rgba(217, 119, 6, 0.2); transition: all 0.2s;">
-          <i class="fa-solid fa-trophy" style="color: #b45309;"></i> <span>División Oro (<span id="lbl-tab-count-oro">11</span> Clubes)</span>
+          <i class="fa-solid fa-trophy" style="color: #b45309;"></i> <span><span data-league-label="oro">División Oro</span> (<span id="lbl-tab-count-oro">11</span> Clubes)</span>
         </button>
-        <button class="btn-tab" id="tab-web-plata" onclick="switchWebDivision('plata')" style="padding: 0.75rem 1.5rem; font-size: 1rem; font-weight: 800; border-radius: var(--radius-md); cursor: pointer; border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155; display: flex; align-items: center; gap: 0.5rem; box-shadow: none; transition: all 0.2s;">
+        <button class="btn-tab" id="tab-web-plata" data-two-divisions onclick="switchWebDivision('plata')" style="padding: 0.75rem 1.5rem; font-size: 1rem; font-weight: 800; border-radius: var(--radius-md); cursor: pointer; border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155; display: flex; align-items: center; gap: 0.5rem; box-shadow: none; transition: all 0.2s;">
           <i class="fa-solid fa-medal" style="color: #64748b;"></i> <span>División Plata (<span id="lbl-tab-count-plata">13</span> Clubes)</span>
         </button>
         <button class="btn-tab" id="tab-web-champions" onclick="switchWebDivision('champions')" style="padding: 0.75rem 1.5rem; font-size: 1rem; font-weight: 800; border-radius: var(--radius-md); cursor: pointer; border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155; display: flex; align-items: center; gap: 0.5rem; box-shadow: none; transition: all 0.2s;">
@@ -1417,8 +1417,8 @@
 
   <!-- Scripts -->
   <script src="season.js?v=20261213"></script>
-  <script src="data.js?v=1797205054"></script>
-  <script src="app.js?v=20261213-season"></script>
+  <script src="data.js?v=1797208725"></script>
+  <script src="app.js?v=20261213-torneos-v2"></script>
 </body>
 
 </html>

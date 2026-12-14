@@ -151,7 +151,7 @@ function renderMainNavMenu() {
         return `
           <li>
             <button class="nav-link ${isActive ? 'active' : ''}" onclick="switchNav('${tab.id}')">
-              <i class="fa-solid ${tab.icon || 'fa-circle'}"></i> ${tab.label}
+              <i class="fa-solid ${tab.icon || 'fa-circle'}"></i> ${tab.id === 'posiciones' ? 'Torneos' : escapeHTML(tab.label)}
             </button>
           </li>
         `;
@@ -3566,7 +3566,7 @@ function updateDynamicClubsCounts() {
   if (lblTabPlata) lblTabPlata.textContent = plataCount;
 
   const lblTabChampions = document.getElementById('lbl-tab-count-champions');
-  if (lblTabChampions) lblTabChampions.textContent = 26;
+  if (lblTabChampions) lblTabChampions.textContent = championsCount;
 
   const lblTabEstelar = document.getElementById('lbl-tab-count-estelar');
   if (lblTabEstelar) lblTabEstelar.textContent = estelarCount;
@@ -3576,7 +3576,7 @@ function updateDynamicClubsCounts() {
   if (badgeEl) {
     let currentCount = oroCount;
     if (currentWebDivision === 'plata') currentCount = plataCount;
-    else if (currentWebDivision === 'champions') currentCount = 26;
+    else if (currentWebDivision === 'champions') currentCount = championsCount;
     else if (currentWebDivision === 'estelar') currentCount = estelarCount;
     badgeEl.textContent = `${currentCount} CLUBES`;
   }
@@ -3608,6 +3608,7 @@ function switchWebDivision(div) {
   const tabPlata = document.getElementById('tab-web-plata');
   const tabChampions = document.getElementById('tab-web-champions');
   const tabEstelar = document.getElementById('tab-web-estelar');
+  if (tabPlata) tabPlata.style.display = LMISeason.unified(lmiData) ? 'none' : '';
 
   const titleEl = document.getElementById('web-standings-card-title');
   const badgeEl = document.getElementById('lbl-web-division-badge');
@@ -3618,7 +3619,7 @@ function switchWebDivision(div) {
 
   const oroCount = (lmiData && lmiData.teams) ? lmiData.teams.filter(t => (t.division || 'oro') === 'oro' && !t.hidden).length : 11;
   const plataCount = (lmiData && lmiData.teams) ? lmiData.teams.filter(t => t.division === 'plata' && !t.hidden && (!!lmiData.seasonConfig || t.id !== 'vascodagama')).length : 13;
-  const championsCount = 26;
+  const championsCount = (lmiData?.teams || []).filter(t => !t.hidden && t.division !== 'inactivo').length;
 
   const tabsConfig = [
     { el: tabOro, id: 'oro', bg: '#fef3c7', border: '#d97706', color: '#92400e', shadow: '0 2px 8px rgba(217, 119, 6, 0.2)' },
@@ -3675,7 +3676,7 @@ function switchWebDivision(div) {
 
   if (titleEl) {
     if (div === 'oro') {
-      titleEl.innerHTML = `<i class="fa-solid fa-table-list" style="color: #b45309;"></i> Tabla de Posiciones Tradicional &bull; División Oro`;
+      titleEl.innerHTML = `<i class="fa-solid fa-table-list" style="color: #b45309;"></i> Tabla de Posiciones Tradicional &bull; ${LMISeason.division(lmiData, 'oro')}`;
     } else if (div === 'plata') {
       titleEl.innerHTML = `<i class="fa-solid fa-table-list" style="color: #475569;"></i> Tabla de Posiciones Tradicional &bull; División Plata`;
     } else if (div === 'champions') {
@@ -3806,7 +3807,7 @@ function renderWebStandings() {
 
   const standings = calculateStandings(currentWebDivision);
   if (standings.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="10" style="text-align: center; padding: 2rem; color: var(--text-muted);">No hay equipos configurados en esta división.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="10" style="text-align: center; padding: 2rem; color: var(--text-muted);">No hay clubes participantes configurados.</td></tr>`;
     if (legendEl) legendEl.innerHTML = '';
     return;
   }
@@ -3998,7 +3999,7 @@ function onWebJornadaSelectChange() {
   const round = rounds.find(r => r.jornada === jornadaNum);
   const matches = round ? (round.matches || []) : [];
 
-  const compTitle = currentWebDivision === 'champions' ? 'UEFA CHAMPIONS LEAGUE' : `DIVISIÓN ${currentWebDivision.toUpperCase()}`;
+  const compTitle = currentWebDivision === 'champions' ? 'UEFA CHAMPIONS LEAGUE' : LMISeason.division(lmiData, currentWebDivision).toUpperCase();
   const roundLabel = (round && round.type === 'vuelta') ? 'VUELTA' : (currentWebDivision === 'champions' ? 'FECHA ' + jornadaNum : 'IDA');
   if (subTitle) {
     subTitle.innerHTML = `${compTitle} &bull; JORNADA ${jornadaNum} (${roundLabel})`;
