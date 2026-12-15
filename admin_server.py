@@ -18,6 +18,8 @@ import webbrowser
 import shutil
 import tempfile
 from market_workflow import confirm_club_market
+from actividad_servicio import procesar, identidad, lectura, validar_guardado, LOCK as ACTIVIDAD_LOCK
+
 
 try:
     if hasattr(sys.stdout, 'reconfigure'):
@@ -246,10 +248,19 @@ class AdminRequestHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
         self.end_headers()
 
+    def translate_path(self,path):
+        target=super().translate_path(path)
+        if os.path.basename(target).startswith('.actividad'):
+            return os.path.join(BASE_DIR,'__archivo_privado_no_publico__')
+        return target
+
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
         
+        if urllib.parse.unquote(path).startswith('/.actividad'):
+            self.send_error(403)
+            return
         if path == "/":
             self.send_response(302)
             self.send_header("Location", "/admin.html")
@@ -281,6 +292,24 @@ class AdminRequestHandler(http.server.SimpleHTTPRequestHandler):
         
         content_length = int(self.headers.get('Content-Length', 0))
         body = self.rfile.read(content_length).decode('utf-8') if content_length > 0 else ""
+
+        if path == '/api/actividad':
+            cookie=None
+            try:
+                result,cookie=procesar(self,BASE_DIR,json.loads(body),read_data_js,write_data_js)
+                status=200
+            except PermissionError as e:
+                result={'error':str(e)};status=403
+            except (ValueError,KeyError,TypeError) as e:
+                result={'error':str(e)};status=400
+            except Exception:
+                result={'error':'No se pudo guardar. Los datos anteriores se conservaron; revisa el servidor.'};status=500
+            self.send_response(status)
+            self.send_header('Content-Type','application/json; charset=utf-8')
+            if cookie:self.send_header('Set-Cookie',cookie)
+            self.end_headers()
+            self.wfile.write(json.dumps(result,ensure_ascii=False).encode('utf-8'))
+            return
 
         if path == "/api/market/draft":
             try:
@@ -369,11 +398,15 @@ class AdminRequestHandler(http.server.SimpleHTTPRequestHandler):
 
         if path == "/api/save":
             try:
-                payload = json.loads(body)
-                current = read_data_js()
-                if isinstance(current.get("midseasonMarketState"), dict):
-                    payload["midseasonMarketState"] = current["midseasonMarketState"]
-                write_data_js(payload)
+                with ACTIVIDAD_LOCK:
+                    payload = json.loads(body)
+                    current = read_data_js()
+                    role,_=identidad(self,lectura(BASE_DIR),{})
+                    if role!='admin':raise PermissionError('Usa el panel auxiliar para registrar resultados')
+                    validar_guardado(current,payload)
+                    if isinstance(current.get("midseasonMarketState"), dict):
+                        payload["midseasonMarketState"] = current["midseasonMarketState"]
+                    write_data_js(payload)
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
                 self.send_header("Access-Control-Allow-Origin", "*")

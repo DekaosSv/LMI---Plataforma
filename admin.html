@@ -19,6 +19,7 @@
         }).catch(() => {});
     }
   </script>
+  <link rel="stylesheet" href="actividad.css?v=20261213-completo">
 </head>
 <body>
 
@@ -48,6 +49,7 @@
         <i class="fa-solid fa-wand-magic-sparkles" style="color: #c084fc;"></i>
         <span>Generador de Torneos</span>
       </button>
+      <button class="nav-btn" data-view="view-actividad"><i class="fa-solid fa-handshake"></i><span>Actividad y compromiso</span></button>
       <button class="nav-btn" data-view="view-club-performance" style="border-left: 3px solid #10b981;">
         <i class="fa-solid fa-ranking-star" style="color: #34d399;"></i>
         <span>Rendimiento de Clubes</span>
@@ -3141,6 +3143,7 @@
         </div>
       </section>
 
+      <section class="module-view" id="view-actividad"><div id="actividad-admin"></div></section>
     </div>
   </main>
 
@@ -3910,10 +3913,13 @@
   <div class="toast-box" id="toast-box"></div>
 
   <!-- Application Logic with cache-busting -->
-  <script src="season.js?v=20261213"></script>
-  <script src="data.js?v=1797213916"></script>
+  <script src="season.js?v=20261213-archivo"></script>
+  <script src="actividad.js?v=20261214-plazo-fijo"></script>
+  <script src="actividad_ui.js?v=20261214-plazo-fijo"></script>
+  <script src="actividad_admin.js?v=20261213-actividad-completo"></script>
+  <script src="data.js?v=1797305841"></script>
   <script src="config.local.js"></script>
   <script src="src/data-provider.js"></script>
-  <script src="admin.js?v=1797213916"></script>
+  <script src="admin.js?v=1797305841"></script>
 </body>
 </html>

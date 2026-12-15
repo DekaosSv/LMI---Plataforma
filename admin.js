@@ -285,6 +285,7 @@ const AdminApp = {
 
       this.isDirty = false;
       this.updateDirtyIndicator();
+      window.dispatchEvent(new Event('lmi:actividad-actualizar'));
       this.setStatus(this.providerMode === 'supabase' ? 'Supabase LOCAL · Solo lectura' : 'Sincronizado', this.providerMode === 'supabase' ? 'warning' : 'ready');
       this.renderAll();
       this.updateDataProviderUi();
@@ -421,6 +422,7 @@ const AdminApp = {
 
     // Actualizar título en topbar
     const titleMap = {
+      'view-actividad': '<i class="fa-solid fa-handshake"></i> Actividad y compromiso',
       'view-dashboard': '<i class="fa-solid fa-chart-pie"></i> Resumen General',
       'view-matches': '<i class="fa-solid fa-futbol" style="color: var(--lmi-gold);"></i> Centro de Partidos y Resultados',
       'view-tournament-generator': '<i class="fa-solid fa-sitemap" style="color: #38bdf8;"></i> Generador de Torneos, Grupos y Eliminatorias',
@@ -482,6 +484,7 @@ const AdminApp = {
   },
 
   renderAll() {
+    window.dispatchEvent(new Event('lmi:actividad-actualizar'));
     this.renderDashboard();
     this.populateTeamDropdowns();
     this.renderTopScorers();
@@ -3438,6 +3441,7 @@ const AdminApp = {
           targetMatch.score2 = String(score2);
           targetMatch.estado = 'Finalizado';
           targetMatch.annulled = false;
+          targetMatch.tipoResolucion = 'disputado';
           targetMatch.events = serializedEvents;
         } else {
           matchArray.push({
@@ -3572,6 +3576,9 @@ const AdminApp = {
       fixtureMatchId = fMatch.id;
       fMatch.played = true;
       fMatch.annulled = false;
+      fMatch.tipoResolucion = 'disputado';
+      fMatch.motivoResolucion = '';
+      fMatch.updatedAt = new Date().toISOString();
       fMatch.score1 = score1;
       fMatch.score2 = score2;
       fMatch.events = serializedEvents;
@@ -3601,6 +3608,7 @@ const AdminApp = {
       registeredAt: new Date().toISOString()
     };
     if (!this.data.matchHistory) this.data.matchHistory = [];
+    if (fixtureMatchId) this.data.matchHistory = this.data.matchHistory.filter(h => !(h.competition === comp && h.fixtureMatchId === fixtureMatchId));
     this.data.matchHistory.unshift(matchRecord);
 
     this.renderTopScorers();
@@ -3679,6 +3687,7 @@ const AdminApp = {
         }
         fMatch.played = true;
         fMatch.annulled = true;
+      fMatch.tipoResolucion = 'doble_derrota';
         fMatch.score1 = 0;
         fMatch.score2 = 0;
         fMatch.events = [];
@@ -3954,6 +3963,7 @@ const AdminApp = {
         if (fm) {
           fm.played = false;
           fm.annulled = false;
+          fm.tipoResolucion = 'pendiente';
           fm.score1 = null;
           fm.score2 = null;
           fm.events = [];
