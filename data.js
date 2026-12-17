@@ -8184,9 +8184,9 @@ var INITIAL_LMI_DATA = {
       "name": "Ronaldinho Gaúcho",
       "position": "MP",
       "teamId": "manchesterunited",
-      "goals": 1,
+      "goals": 2,
       "assists": 1,
-      "goals_liga": 1,
+      "goals_liga": 2,
       "assists_liga": 1,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -8198,9 +8198,9 @@ var INITIAL_LMI_DATA = {
         "manchesterunited": {
           "teamId": "manchesterunited",
           "teamName": "Manchester United",
-          "goals": 1,
+          "goals": 2,
           "assists": 1,
-          "goals_liga": 1,
+          "goals_liga": 2,
           "assists_liga": 1,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -8215,9 +8215,9 @@ var INITIAL_LMI_DATA = {
       "position": "DC",
       "teamId": "manchesterunited",
       "goals": 3,
-      "assists": 0,
+      "assists": 2,
       "goals_liga": 3,
-      "assists_liga": 0,
+      "assists_liga": 2,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -8229,9 +8229,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "manchesterunited",
           "teamName": "Manchester United",
           "goals": 3,
-          "assists": 0,
+          "assists": 2,
           "goals_liga": 3,
-          "assists_liga": 0,
+          "assists_liga": 2,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -8244,9 +8244,9 @@ var INITIAL_LMI_DATA = {
       "name": "Diego Forlán",
       "position": "DC",
       "teamId": "manchesterunited",
-      "goals": 1,
+      "goals": 2,
       "assists": 3,
-      "goals_liga": 1,
+      "goals_liga": 2,
       "assists_liga": 3,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -8258,9 +8258,9 @@ var INITIAL_LMI_DATA = {
         "manchesterunited": {
           "teamId": "manchesterunited",
           "teamName": "Manchester United",
-          "goals": 1,
+          "goals": 2,
           "assists": 3,
-          "goals_liga": 1,
+          "goals_liga": 2,
           "assists_liga": 3,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -12766,10 +12766,10 @@ var INITIAL_LMI_DATA = {
       "name": "Eric Cantona",
       "position": "DC",
       "teamId": "liverpool",
-      "goals": 1,
-      "assists": 2,
-      "goals_liga": 1,
-      "assists_liga": 2,
+      "goals": 3,
+      "assists": 3,
+      "goals_liga": 3,
+      "assists_liga": 3,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -12780,10 +12780,10 @@ var INITIAL_LMI_DATA = {
         "liverpool": {
           "teamId": "liverpool",
           "teamName": "Liverpool",
-          "goals": 1,
-          "assists": 2,
-          "goals_liga": 1,
-          "assists_liga": 2,
+          "goals": 3,
+          "assists": 3,
+          "goals_liga": 3,
+          "assists_liga": 3,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -12890,25 +12890,9 @@ var INITIAL_LMI_DATA = {
       "name": "Fabio Miretti",
       "position": "MC",
       "teamId": "liverpool",
-      "goals": 0,
+      "goals": 1,
       "assists": 0,
-      "goals_liga": 0,
-      "assists_liga": 0,
-      "goals_champions": 0,
-      "assists_champions": 0,
-      "goals_estelar": 0,
-      "assists_estelar": 0,
-      "cardType": "Normal",
-      "isLegend": false
-    },
-    {
-      "id": "p_1797213735200_18",
-      "name": "Aleix García",
-      "position": "MC",
-      "teamId": "liverpool",
-      "goals": 2,
-      "assists": 0,
-      "goals_liga": 2,
+      "goals_liga": 1,
       "assists_liga": 0,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -12920,10 +12904,40 @@ var INITIAL_LMI_DATA = {
         "liverpool": {
           "teamId": "liverpool",
           "teamName": "Liverpool",
-          "goals": 2,
+          "goals": 1,
           "assists": 0,
-          "goals_liga": 2,
+          "goals_liga": 1,
           "assists_liga": 0,
+          "goals_champions": 0,
+          "assists_champions": 0,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
+    },
+    {
+      "id": "p_1797213735200_18",
+      "name": "Aleix García",
+      "position": "MC",
+      "teamId": "liverpool",
+      "goals": 3,
+      "assists": 2,
+      "goals_liga": 3,
+      "assists_liga": 2,
+      "goals_champions": 0,
+      "assists_champions": 0,
+      "goals_estelar": 0,
+      "assists_estelar": 0,
+      "cardType": "Normal",
+      "isLegend": false,
+      "statsByTeam": {
+        "liverpool": {
+          "teamId": "liverpool",
+          "teamName": "Liverpool",
+          "goals": 3,
+          "assists": 2,
+          "goals_liga": 3,
+          "assists_liga": 2,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -12953,9 +12967,9 @@ var INITIAL_LMI_DATA = {
       "position": "EI",
       "teamId": "liverpool",
       "goals": 2,
-      "assists": 2,
+      "assists": 3,
       "goals_liga": 2,
-      "assists_liga": 2,
+      "assists_liga": 3,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -12967,9 +12981,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "liverpool",
           "teamName": "Liverpool",
           "goals": 2,
-          "assists": 2,
+          "assists": 3,
           "goals_liga": 2,
-          "assists_liga": 2,
+          "assists_liga": 3,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -18254,7 +18268,13 @@ var INITIAL_LMI_DATA = {
             "score1": null,
             "score2": null,
             "played": false,
-            "events": []
+            "events": [],
+            "annulled": false,
+            "tipoResolucion": "pendiente",
+            "motivoResolucion": "",
+            "updatedAt": "2026-12-17T03:49:48.733Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2026-12-17T03:49:48.733Z"
           },
           {
             "id": "oro_j7_m10",
@@ -19469,10 +19489,80 @@ var INITIAL_LMI_DATA = {
             "jornada": 14,
             "team1Id": "liverpool",
             "team2Id": "manchesterunited",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 4,
+            "score2": 2,
+            "played": true,
+            "events": [
+              {
+                "playerId": "p_1797213735200_18",
+                "playerName": "Aleix García",
+                "teamId": "liverpool",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797213735200_20",
+                "playerName": "Anthony Gordon",
+                "teamId": "liverpool",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797213735200_17",
+                "playerName": "Fabio Miretti",
+                "teamId": "liverpool",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797213735200_11",
+                "playerName": "Eric Cantona",
+                "teamId": "liverpool",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209904024_11",
+                "playerName": "Diego Forlán",
+                "teamId": "manchesterunited",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209904024_10",
+                "playerName": "Nicolas Jackson",
+                "teamId": "manchesterunited",
+                "type": "asistencia",
+                "count": 2
+              },
+              {
+                "playerId": "p_1797213735200_11",
+                "playerName": "Eric Cantona",
+                "teamId": "liverpool",
+                "type": "gol",
+                "count": 2
+              },
+              {
+                "playerId": "p_1797213735200_18",
+                "playerName": "Aleix García",
+                "teamId": "liverpool",
+                "type": "asistencia",
+                "count": 2
+              },
+              {
+                "playerId": "p_1797209904024_9",
+                "playerName": "Ronaldinho Gaúcho",
+                "teamId": "manchesterunited",
+                "type": "gol",
+                "count": 1
+              }
+            ],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2026-12-17T03:52:11.556Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2026-12-17T03:52:11.556Z"
           },
           {
             "id": "oro_j14_m10",
@@ -21096,6 +21186,90 @@ var INITIAL_LMI_DATA = {
     "estelar": []
   },
   "matchHistory": [
+    {
+      "id": "match_1797479531556",
+      "timestamp": 1797479531556,
+      "date": "16 dic 2026, 09:52 p.m.",
+      "competition": "oro",
+      "jornada": 14,
+      "fixtureMatchId": "oro_j14_m9",
+      "phase": "Jornada 14",
+      "team1Id": "liverpool",
+      "team1Name": "Liverpool",
+      "team1Logo": "Logos Equipos/liverpool.png",
+      "score1": 4,
+      "team2Id": "manchesterunited",
+      "team2Name": "Manchester United",
+      "team2Logo": "Logos Equipos/manchesterunited.png",
+      "score2": 2,
+      "events": [
+        {
+          "playerId": "p_1797213735200_18",
+          "playerName": "Aleix García",
+          "teamId": "liverpool",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797213735200_20",
+          "playerName": "Anthony Gordon",
+          "teamId": "liverpool",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797213735200_17",
+          "playerName": "Fabio Miretti",
+          "teamId": "liverpool",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797213735200_11",
+          "playerName": "Eric Cantona",
+          "teamId": "liverpool",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209904024_11",
+          "playerName": "Diego Forlán",
+          "teamId": "manchesterunited",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209904024_10",
+          "playerName": "Nicolas Jackson",
+          "teamId": "manchesterunited",
+          "type": "asistencia",
+          "count": 2
+        },
+        {
+          "playerId": "p_1797213735200_11",
+          "playerName": "Eric Cantona",
+          "teamId": "liverpool",
+          "type": "gol",
+          "count": 2
+        },
+        {
+          "playerId": "p_1797213735200_18",
+          "playerName": "Aleix García",
+          "teamId": "liverpool",
+          "type": "asistencia",
+          "count": 2
+        },
+        {
+          "playerId": "p_1797209904024_9",
+          "playerName": "Ronaldinho Gaúcho",
+          "teamId": "manchesterunited",
+          "type": "gol",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-17T03:52:11.557Z"
+    },
     {
       "id": "match_1797476455275",
       "timestamp": 1797476455275,
