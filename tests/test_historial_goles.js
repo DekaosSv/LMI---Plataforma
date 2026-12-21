@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm');
+const {detalle}=require('../historial_goles.js');
+const base=()=>({season:'Temporada 14',teams:[{id:'a',name:'Club A'},{id:'b',name:'Club B'}],fixtures:{oro:[{jornada:2,matches:[{id:'m',team1Id:'a',team2Id:'b',played:true,score1:3,score2:0,registeredAt:'2026-12-14T12:00:00Z',events:[{playerId:'p',teamId:'a',type:'gol',count:3}]}]}]},matchHistory:[]});
+let d=base();d.matchHistory=[{...d.fixtures.oro[0].matches[0],id:'hist',fixtureMatchId:'m',competition:'oro',jornada:2}];let r=detalle(d,'p','a','goals_liga',3);assert.equal(r.partidos.length,1);assert(r.coincide);assert.equal(r.partidos[0].rival,'Club B');assert.equal(r.partidos[0].tipoFecha,'Registro');
+d.fixtures.oro[0].matches[0].annulled=true;assert.equal(detalle(d,'p','a','goals_liga',0).totalDetalle,0);
+d=base();d.fixtures.oro[0].matches[0].tipoResolucion='mesa_local';assert.equal(detalle(d,'p','a','goals_liga',0).totalDetalle,0);
+d=base();assert.equal(detalle(d,'p','b','goals_liga',0).totalDetalle,0);assert.equal(detalle(d,'p','a','goals_champions',0).totalDetalle,0);assert.equal(detalle(d,'p','a','goals_liga',5).diferencia,2);
+d=base();d.fixtures.oro[0].matches[0].fechaPartido='2026-12-12';assert.equal(detalle(d,'p','a','goals_liga',3).partidos[0].tipoFecha,'Partido');
+d=base();d.fixtures.oro[0].matches[0].registeredAt=null;assert.equal(detalle(d,'p','a','goals_liga',3).partidos[0].fecha,'');
+d=base();d.fixtures={};d.copaEstelarMatches=[{fase:'Final',team1:'Club A',team2:'Club B',score1:3,score2:0,estado:'Finalizado',events:[{playerId:'p',teamId:'a',type:'gol',count:3}]}];d.matchHistory=[{id:'hist',competition:'estelar',phase:'Final',team1Id:'a',team2Id:'b',events:d.copaEstelarMatches[0].events}];assert.equal(detalle(d,'p','a','goals_estelar',3).partidos.length,1);
+const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync('data.js','utf8'),ctx);const data=ctx.INITIAL_LMI_DATA;const player=data.players.find(p=>p.name.includes('Sergio Ag'));assert(player);const actual=detalle(data,player.id,player.teamId,'goals_liga',player.statsByTeam?.[player.teamId]?.goals_liga||player.goals_liga);assert(actual.coincide,`Desglose real: ${actual.totalDetalle}, total: ${actual.total}`);console.log(`PASS: duplicados, mesas, anulaciones, torneo, club, fechas, diferencias y ${actual.total} goles reales en ${actual.partidos.length} partidos`);
