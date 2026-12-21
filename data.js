@@ -4619,15 +4619,29 @@ var INITIAL_LMI_DATA = {
       "position": "MC",
       "teamId": "adodenhaag",
       "goals": 0,
-      "assists": 0,
+      "assists": 1,
       "goals_liga": 0,
-      "assists_liga": 0,
+      "assists_liga": 1,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
-      "isLegend": false
+      "isLegend": false,
+      "statsByTeam": {
+        "adodenhaag": {
+          "teamId": "adodenhaag",
+          "teamName": "ADO Den Haag",
+          "goals": 0,
+          "assists": 1,
+          "goals_liga": 0,
+          "assists_liga": 1,
+          "goals_champions": 0,
+          "assists_champions": 0,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
     },
     {
       "id": "p_1797209374087_7",
@@ -4711,9 +4725,9 @@ var INITIAL_LMI_DATA = {
       "position": "SD",
       "teamId": "adodenhaag",
       "goals": 1,
-      "assists": 3,
+      "assists": 4,
       "goals_liga": 1,
-      "assists_liga": 3,
+      "assists_liga": 4,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -4725,9 +4739,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "adodenhaag",
           "teamName": "ADO Den Haag",
           "goals": 1,
-          "assists": 3,
+          "assists": 4,
           "goals_liga": 1,
-          "assists_liga": 3,
+          "assists_liga": 4,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -4740,9 +4754,9 @@ var INITIAL_LMI_DATA = {
       "name": "El-Hadji Diouf",
       "position": "DC",
       "teamId": "adodenhaag",
-      "goals": 2,
+      "goals": 5,
       "assists": 0,
-      "goals_liga": 2,
+      "goals_liga": 5,
       "assists_liga": 0,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -4754,9 +4768,9 @@ var INITIAL_LMI_DATA = {
         "adodenhaag": {
           "teamId": "adodenhaag",
           "teamName": "ADO Den Haag",
-          "goals": 2,
+          "goals": 5,
           "assists": 0,
-          "goals_liga": 2,
+          "goals_liga": 5,
           "assists_liga": 0,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -4957,9 +4971,9 @@ var INITIAL_LMI_DATA = {
       "position": "EI",
       "teamId": "adodenhaag",
       "goals": 1,
-      "assists": 0,
+      "assists": 1,
       "goals_liga": 1,
-      "assists_liga": 0,
+      "assists_liga": 1,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -4971,9 +4985,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "adodenhaag",
           "teamName": "ADO Den Haag",
           "goals": 1,
-          "assists": 0,
+          "assists": 1,
           "goals_liga": 1,
-          "assists_liga": 0,
+          "assists_liga": 1,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -5016,16 +5030,30 @@ var INITIAL_LMI_DATA = {
       "name": "Nick Woltemade",
       "position": "DC",
       "teamId": "adodenhaag",
-      "goals": 0,
-      "assists": 0,
-      "goals_liga": 0,
-      "assists_liga": 0,
+      "goals": 3,
+      "assists": 1,
+      "goals_liga": 3,
+      "assists_liga": 1,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
-      "isLegend": false
+      "isLegend": false,
+      "statsByTeam": {
+        "adodenhaag": {
+          "teamId": "adodenhaag",
+          "teamName": "ADO Den Haag",
+          "goals": 3,
+          "assists": 1,
+          "goals_liga": 3,
+          "assists_liga": 1,
+          "goals_champions": 0,
+          "assists_champions": 0,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
     },
     {
       "id": "p_1797209405589_1",
@@ -5203,9 +5231,9 @@ var INITIAL_LMI_DATA = {
       "position": "EI",
       "teamId": "cfestreladaamadora",
       "goals": 1,
-      "assists": 3,
+      "assists": 4,
       "goals_liga": 1,
-      "assists_liga": 3,
+      "assists_liga": 4,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -5217,9 +5245,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "cfestreladaamadora",
           "teamName": "CF Estrela da Amadora",
           "goals": 1,
-          "assists": 3,
+          "assists": 4,
           "goals_liga": 1,
-          "assists_liga": 3,
+          "assists_liga": 4,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -5262,9 +5290,9 @@ var INITIAL_LMI_DATA = {
       "name": "Romário",
       "position": "DC",
       "teamId": "cfestreladaamadora",
-      "goals": 14,
+      "goals": 16,
       "assists": 0,
-      "goals_liga": 14,
+      "goals_liga": 16,
       "assists_liga": 0,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -5276,9 +5304,9 @@ var INITIAL_LMI_DATA = {
         "cfestreladaamadora": {
           "teamId": "cfestreladaamadora",
           "teamName": "CF Estrela da Amadora",
-          "goals": 14,
+          "goals": 16,
           "assists": 0,
-          "goals_liga": 14,
+          "goals_liga": 16,
           "assists_liga": 0,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -5371,15 +5399,29 @@ var INITIAL_LMI_DATA = {
       "position": "LD",
       "teamId": "cfestreladaamadora",
       "goals": 0,
-      "assists": 0,
+      "assists": 1,
       "goals_liga": 0,
-      "assists_liga": 0,
+      "assists_liga": 1,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
-      "isLegend": false
+      "isLegend": false,
+      "statsByTeam": {
+        "cfestreladaamadora": {
+          "teamId": "cfestreladaamadora",
+          "teamName": "CF Estrela da Amadora",
+          "goals": 0,
+          "assists": 1,
+          "goals_liga": 0,
+          "assists_liga": 1,
+          "goals_champions": 0,
+          "assists_champions": 0,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
     },
     {
       "id": "p_1797209405589_17",
@@ -6123,9 +6165,9 @@ var INITIAL_LMI_DATA = {
       "position": "ED",
       "teamId": "intermilan",
       "goals": 3,
-      "assists": 1,
+      "assists": 2,
       "goals_liga": 3,
-      "assists_liga": 1,
+      "assists_liga": 2,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -6137,9 +6179,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "intermilan",
           "teamName": "Inter Milan",
           "goals": 3,
-          "assists": 1,
+          "assists": 2,
           "goals_liga": 3,
-          "assists_liga": 1,
+          "assists_liga": 2,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -6152,9 +6194,9 @@ var INITIAL_LMI_DATA = {
       "name": "Lautaro Martínez",
       "position": "DC",
       "teamId": "intermilan",
-      "goals": 3,
+      "goals": 4,
       "assists": 0,
-      "goals_liga": 3,
+      "goals_liga": 4,
       "assists_liga": 0,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -6166,9 +6208,9 @@ var INITIAL_LMI_DATA = {
         "intermilan": {
           "teamId": "intermilan",
           "teamName": "Inter Milan",
-          "goals": 3,
+          "goals": 4,
           "assists": 0,
-          "goals_liga": 3,
+          "goals_liga": 4,
           "assists_liga": 0,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -7643,9 +7685,9 @@ var INITIAL_LMI_DATA = {
       "position": "ID",
       "teamId": "chelseafc",
       "goals": 1,
-      "assists": 0,
+      "assists": 3,
       "goals_liga": 1,
-      "assists_liga": 0,
+      "assists_liga": 3,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -7657,9 +7699,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "chelseafc",
           "teamName": "Chelsea FC",
           "goals": 1,
-          "assists": 0,
+          "assists": 3,
           "goals_liga": 1,
-          "assists_liga": 0,
+          "assists_liga": 3,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -7702,10 +7744,10 @@ var INITIAL_LMI_DATA = {
       "name": "Alessandro Del Piero",
       "position": "SD",
       "teamId": "chelseafc",
-      "goals": 3,
-      "assists": 2,
-      "goals_liga": 3,
-      "assists_liga": 2,
+      "goals": 6,
+      "assists": 3,
+      "goals_liga": 6,
+      "assists_liga": 3,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -7716,10 +7758,10 @@ var INITIAL_LMI_DATA = {
         "chelseafc": {
           "teamId": "chelseafc",
           "teamName": "Chelsea FC",
-          "goals": 3,
-          "assists": 2,
-          "goals_liga": 3,
-          "assists_liga": 2,
+          "goals": 6,
+          "assists": 3,
+          "goals_liga": 6,
+          "assists_liga": 3,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -7732,10 +7774,10 @@ var INITIAL_LMI_DATA = {
       "name": "Sheraldo Becker",
       "position": "DC",
       "teamId": "chelseafc",
-      "goals": 2,
-      "assists": 0,
-      "goals_liga": 2,
-      "assists_liga": 0,
+      "goals": 3,
+      "assists": 1,
+      "goals_liga": 3,
+      "assists_liga": 1,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -7746,10 +7788,10 @@ var INITIAL_LMI_DATA = {
         "chelseafc": {
           "teamId": "chelseafc",
           "teamName": "Chelsea FC",
-          "goals": 2,
-          "assists": 0,
-          "goals_liga": 2,
-          "assists_liga": 0,
+          "goals": 3,
+          "assists": 1,
+          "goals_liga": 3,
+          "assists_liga": 1,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -7948,16 +7990,30 @@ var INITIAL_LMI_DATA = {
       "name": "Javi Guerra",
       "position": "MC",
       "teamId": "chelseafc",
-      "goals": 0,
+      "goals": 1,
       "assists": 0,
-      "goals_liga": 0,
+      "goals_liga": 1,
       "assists_liga": 0,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
-      "isLegend": false
+      "isLegend": false,
+      "statsByTeam": {
+        "chelseafc": {
+          "teamId": "chelseafc",
+          "teamName": "Chelsea FC",
+          "goals": 1,
+          "assists": 0,
+          "goals_liga": 1,
+          "assists_liga": 0,
+          "goals_champions": 0,
+          "assists_champions": 0,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
     },
     {
       "id": "p_1797209549169_22",
@@ -8167,24 +8223,38 @@ var INITIAL_LMI_DATA = {
       "position": "ID",
       "teamId": "galatasaray",
       "goals": 0,
-      "assists": 0,
+      "assists": 1,
       "goals_liga": 0,
-      "assists_liga": 0,
+      "assists_liga": 1,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
-      "isLegend": false
+      "isLegend": false,
+      "statsByTeam": {
+        "galatasaray": {
+          "teamId": "galatasaray",
+          "teamName": "Galatasaray",
+          "goals": 0,
+          "assists": 1,
+          "goals_liga": 0,
+          "assists_liga": 1,
+          "goals_champions": 0,
+          "assists_champions": 0,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
     },
     {
       "id": "p_1797209876582_10",
       "name": "Semih Kılıçsoy",
       "position": "DC",
       "teamId": "galatasaray",
-      "goals": 2,
+      "goals": 3,
       "assists": 2,
-      "goals_liga": 2,
+      "goals_liga": 3,
       "assists_liga": 2,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -8196,9 +8266,9 @@ var INITIAL_LMI_DATA = {
         "galatasaray": {
           "teamId": "galatasaray",
           "teamName": "Galatasaray",
-          "goals": 2,
+          "goals": 3,
           "assists": 2,
-          "goals_liga": 2,
+          "goals_liga": 3,
           "assists_liga": 2,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -8212,9 +8282,9 @@ var INITIAL_LMI_DATA = {
       "name": "Alexander Isak",
       "position": "DC",
       "teamId": "galatasaray",
-      "goals": 2,
+      "goals": 3,
       "assists": 2,
-      "goals_liga": 2,
+      "goals_liga": 3,
       "assists_liga": 2,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -8226,9 +8296,9 @@ var INITIAL_LMI_DATA = {
         "galatasaray": {
           "teamId": "galatasaray",
           "teamName": "Galatasaray",
-          "goals": 2,
+          "goals": 3,
           "assists": 2,
-          "goals_liga": 2,
+          "goals_liga": 3,
           "assists_liga": 2,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -8275,9 +8345,9 @@ var INITIAL_LMI_DATA = {
       "position": "ED",
       "teamId": "galatasaray",
       "goals": 1,
-      "assists": 2,
+      "assists": 3,
       "goals_liga": 1,
-      "assists_liga": 2,
+      "assists_liga": 3,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -8289,9 +8359,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "galatasaray",
           "teamName": "Galatasaray",
           "goals": 1,
-          "assists": 2,
+          "assists": 3,
           "goals_liga": 1,
-          "assists_liga": 2,
+          "assists_liga": 3,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -9051,9 +9121,9 @@ var INITIAL_LMI_DATA = {
       "position": "ID",
       "teamId": "psg",
       "goals": 0,
-      "assists": 2,
+      "assists": 3,
       "goals_liga": 0,
-      "assists_liga": 2,
+      "assists_liga": 3,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -9065,9 +9135,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "psg",
           "teamName": "PSG",
           "goals": 0,
-          "assists": 2,
+          "assists": 3,
           "goals_liga": 0,
-          "assists_liga": 2,
+          "assists_liga": 3,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -9172,9 +9242,9 @@ var INITIAL_LMI_DATA = {
       "name": "Diego Costa",
       "position": "DC",
       "teamId": "psg",
-      "goals": 7,
+      "goals": 8,
       "assists": 0,
-      "goals_liga": 7,
+      "goals_liga": 8,
       "assists_liga": 0,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -9186,9 +9256,9 @@ var INITIAL_LMI_DATA = {
         "psg": {
           "teamId": "psg",
           "teamName": "PSG",
-          "goals": 7,
+          "goals": 8,
           "assists": 0,
-          "goals_liga": 7,
+          "goals_liga": 8,
           "assists_liga": 0,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -9251,15 +9321,29 @@ var INITIAL_LMI_DATA = {
       "position": "LI",
       "teamId": "psg",
       "goals": 0,
-      "assists": 0,
+      "assists": 1,
       "goals_liga": 0,
-      "assists_liga": 0,
+      "assists_liga": 1,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
-      "isLegend": false
+      "isLegend": false,
+      "statsByTeam": {
+        "psg": {
+          "teamId": "psg",
+          "teamName": "PSG",
+          "goals": 0,
+          "assists": 1,
+          "goals_liga": 0,
+          "assists_liga": 1,
+          "goals_champions": 0,
+          "assists_champions": 0,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
     },
     {
       "id": "p_1797209929166_16",
@@ -9330,16 +9414,30 @@ var INITIAL_LMI_DATA = {
       "name": "Marcus Rashford",
       "position": "EI",
       "teamId": "psg",
-      "goals": 0,
+      "goals": 1,
       "assists": 0,
-      "goals_liga": 0,
+      "goals_liga": 1,
       "assists_liga": 0,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
-      "isLegend": false
+      "isLegend": false,
+      "statsByTeam": {
+        "psg": {
+          "teamId": "psg",
+          "teamName": "PSG",
+          "goals": 1,
+          "assists": 0,
+          "goals_liga": 1,
+          "assists_liga": 0,
+          "goals_champions": 0,
+          "assists_champions": 0,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
     },
     {
       "id": "p_1797209929166_21",
@@ -9521,9 +9619,9 @@ var INITIAL_LMI_DATA = {
       "position": "MP",
       "teamId": "fcbarcelona",
       "goals": 1,
-      "assists": 0,
+      "assists": 1,
       "goals_liga": 1,
-      "assists_liga": 0,
+      "assists_liga": 1,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -9535,9 +9633,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "fcbarcelona",
           "teamName": "FC Barcelona",
           "goals": 1,
-          "assists": 0,
+          "assists": 1,
           "goals_liga": 1,
-          "assists_liga": 0,
+          "assists_liga": 1,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -9580,9 +9678,9 @@ var INITIAL_LMI_DATA = {
       "name": "Kai Havertz",
       "position": "DC",
       "teamId": "fcbarcelona",
-      "goals": 0,
+      "goals": 2,
       "assists": 1,
-      "goals_liga": 0,
+      "goals_liga": 2,
       "assists_liga": 1,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -9594,9 +9692,9 @@ var INITIAL_LMI_DATA = {
         "fcbarcelona": {
           "teamId": "fcbarcelona",
           "teamName": "FC Barcelona",
-          "goals": 0,
+          "goals": 2,
           "assists": 1,
-          "goals_liga": 0,
+          "goals_liga": 2,
           "assists_liga": 1,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -9610,9 +9708,9 @@ var INITIAL_LMI_DATA = {
       "name": "Samuel Eto'o",
       "position": "DC",
       "teamId": "fcbarcelona",
-      "goals": 3,
+      "goals": 5,
       "assists": 2,
-      "goals_liga": 3,
+      "goals_liga": 5,
       "assists_liga": 2,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -9624,9 +9722,9 @@ var INITIAL_LMI_DATA = {
         "fcbarcelona": {
           "teamId": "fcbarcelona",
           "teamName": "FC Barcelona",
-          "goals": 3,
+          "goals": 5,
           "assists": 2,
-          "goals_liga": 3,
+          "goals_liga": 5,
           "assists_liga": 2,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -9769,9 +9867,9 @@ var INITIAL_LMI_DATA = {
       "position": "MC",
       "teamId": "fcbarcelona",
       "goals": 1,
-      "assists": 1,
+      "assists": 2,
       "goals_liga": 1,
-      "assists_liga": 1,
+      "assists_liga": 2,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -9783,9 +9881,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "fcbarcelona",
           "teamName": "FC Barcelona",
           "goals": 1,
-          "assists": 1,
+          "assists": 2,
           "goals_liga": 1,
-          "assists_liga": 1,
+          "assists_liga": 2,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -9799,9 +9897,9 @@ var INITIAL_LMI_DATA = {
       "position": "MP",
       "teamId": "fcbarcelona",
       "goals": 2,
-      "assists": 1,
+      "assists": 2,
       "goals_liga": 2,
-      "assists_liga": 1,
+      "assists_liga": 2,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -9813,9 +9911,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "fcbarcelona",
           "teamName": "FC Barcelona",
           "goals": 2,
-          "assists": 1,
+          "assists": 2,
           "goals_liga": 2,
-          "assists_liga": 1,
+          "assists_liga": 2,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -10088,9 +10186,9 @@ var INITIAL_LMI_DATA = {
       "name": "Darwin Núñez",
       "position": "DC",
       "teamId": "arsenal",
-      "goals": 9,
+      "goals": 10,
       "assists": 1,
-      "goals_liga": 9,
+      "goals_liga": 10,
       "assists_liga": 1,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -10102,9 +10200,9 @@ var INITIAL_LMI_DATA = {
         "arsenal": {
           "teamId": "arsenal",
           "teamName": "Arsenal",
-          "goals": 9,
+          "goals": 10,
           "assists": 1,
-          "goals_liga": 9,
+          "goals_liga": 10,
           "assists_liga": 1,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -10119,9 +10217,9 @@ var INITIAL_LMI_DATA = {
       "position": "DC",
       "teamId": "arsenal",
       "goals": 7,
-      "assists": 5,
+      "assists": 6,
       "goals_liga": 7,
-      "assists_liga": 5,
+      "assists_liga": 6,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -10133,9 +10231,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "arsenal",
           "teamName": "Arsenal",
           "goals": 7,
-          "assists": 5,
+          "assists": 6,
           "goals_liga": 7,
-          "assists_liga": 5,
+          "assists_liga": 6,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -10320,9 +10418,9 @@ var INITIAL_LMI_DATA = {
       "name": "Michael Olise",
       "position": "ED",
       "teamId": "arsenal",
-      "goals": 7,
+      "goals": 8,
       "assists": 0,
-      "goals_liga": 7,
+      "goals_liga": 8,
       "assists_liga": 0,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -10334,9 +10432,9 @@ var INITIAL_LMI_DATA = {
         "arsenal": {
           "teamId": "arsenal",
           "teamName": "Arsenal",
-          "goals": 7,
+          "goals": 8,
           "assists": 0,
-          "goals_liga": 7,
+          "goals_liga": 8,
           "assists_liga": 0,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -10445,24 +10543,38 @@ var INITIAL_LMI_DATA = {
       "position": "LI",
       "teamId": "borussiadortmund",
       "goals": 0,
-      "assists": 0,
+      "assists": 1,
       "goals_liga": 0,
-      "assists_liga": 0,
+      "assists_liga": 1,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
-      "isLegend": false
+      "isLegend": false,
+      "statsByTeam": {
+        "borussiadortmund": {
+          "teamId": "borussiadortmund",
+          "teamName": "Borussia Dortmund",
+          "goals": 0,
+          "assists": 1,
+          "goals_liga": 0,
+          "assists_liga": 1,
+          "goals_champions": 0,
+          "assists_champions": 0,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
     },
     {
       "id": "p_1797210000069_5",
       "name": "Achraf Hakimi",
       "position": "LD",
       "teamId": "borussiadortmund",
-      "goals": 1,
+      "goals": 2,
       "assists": 2,
-      "goals_liga": 1,
+      "goals_liga": 2,
       "assists_liga": 2,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -10474,9 +10586,9 @@ var INITIAL_LMI_DATA = {
         "borussiadortmund": {
           "teamId": "borussiadortmund",
           "teamName": "Borussia Dortmund",
-          "goals": 1,
+          "goals": 2,
           "assists": 2,
-          "goals_liga": 1,
+          "goals_liga": 2,
           "assists_liga": 2,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -10567,9 +10679,9 @@ var INITIAL_LMI_DATA = {
       "position": "EI",
       "teamId": "borussiadortmund",
       "goals": 1,
-      "assists": 3,
+      "assists": 4,
       "goals_liga": 1,
-      "assists_liga": 3,
+      "assists_liga": 4,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -10581,9 +10693,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "borussiadortmund",
           "teamName": "Borussia Dortmund",
           "goals": 1,
-          "assists": 3,
+          "assists": 4,
           "goals_liga": 1,
-          "assists_liga": 3,
+          "assists_liga": 4,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -10596,10 +10708,10 @@ var INITIAL_LMI_DATA = {
       "name": "Paulo Dybala",
       "position": "ED",
       "teamId": "borussiadortmund",
-      "goals": 1,
-      "assists": 2,
-      "goals_liga": 1,
-      "assists_liga": 2,
+      "goals": 3,
+      "assists": 4,
+      "goals_liga": 3,
+      "assists_liga": 4,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -10610,10 +10722,10 @@ var INITIAL_LMI_DATA = {
         "borussiadortmund": {
           "teamId": "borussiadortmund",
           "teamName": "Borussia Dortmund",
-          "goals": 1,
-          "assists": 2,
-          "goals_liga": 1,
-          "assists_liga": 2,
+          "goals": 3,
+          "assists": 4,
+          "goals_liga": 3,
+          "assists_liga": 4,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -10626,10 +10738,10 @@ var INITIAL_LMI_DATA = {
       "name": "Ismael Saibari",
       "position": "DC",
       "teamId": "borussiadortmund",
-      "goals": 8,
-      "assists": 1,
-      "goals_liga": 8,
-      "assists_liga": 1,
+      "goals": 10,
+      "assists": 2,
+      "goals_liga": 10,
+      "assists_liga": 2,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -10640,10 +10752,10 @@ var INITIAL_LMI_DATA = {
         "borussiadortmund": {
           "teamId": "borussiadortmund",
           "teamName": "Borussia Dortmund",
-          "goals": 8,
-          "assists": 1,
-          "goals_liga": 8,
-          "assists_liga": 1,
+          "goals": 10,
+          "assists": 2,
+          "goals_liga": 10,
+          "assists_liga": 2,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -10736,6 +10848,66 @@ var INITIAL_LMI_DATA = {
       "name": "Adrien Rabiot",
       "position": "MC",
       "teamId": "borussiadortmund",
+      "goals": 1,
+      "assists": 1,
+      "goals_liga": 1,
+      "assists_liga": 1,
+      "goals_champions": 0,
+      "assists_champions": 0,
+      "goals_estelar": 0,
+      "assists_estelar": 0,
+      "cardType": "Normal",
+      "isLegend": false,
+      "statsByTeam": {
+        "borussiadortmund": {
+          "teamId": "borussiadortmund",
+          "teamName": "Borussia Dortmund",
+          "goals": 1,
+          "assists": 1,
+          "goals_liga": 1,
+          "assists_liga": 1,
+          "goals_champions": 0,
+          "assists_champions": 0,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
+    },
+    {
+      "id": "p_1797210000069_18",
+      "name": "Florian Wirtz",
+      "position": "MP",
+      "teamId": "borussiadortmund",
+      "goals": 6,
+      "assists": 0,
+      "goals_liga": 6,
+      "assists_liga": 0,
+      "goals_champions": 0,
+      "assists_champions": 0,
+      "goals_estelar": 0,
+      "assists_estelar": 0,
+      "cardType": "Normal",
+      "isLegend": false,
+      "statsByTeam": {
+        "borussiadortmund": {
+          "teamId": "borussiadortmund",
+          "teamName": "Borussia Dortmund",
+          "goals": 6,
+          "assists": 0,
+          "goals_liga": 6,
+          "assists_liga": 0,
+          "goals_champions": 0,
+          "assists_champions": 0,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
+    },
+    {
+      "id": "p_1797210000069_19",
+      "name": "Jack Grealish",
+      "position": "EI",
+      "teamId": "borussiadortmund",
       "goals": 0,
       "assists": 1,
       "goals_liga": 0,
@@ -10762,13 +10934,13 @@ var INITIAL_LMI_DATA = {
       }
     },
     {
-      "id": "p_1797210000069_18",
-      "name": "Florian Wirtz",
-      "position": "MP",
+      "id": "p_1797210000069_20",
+      "name": "Abde Ezzalzouli",
+      "position": "EI",
       "teamId": "borussiadortmund",
-      "goals": 2,
+      "goals": 1,
       "assists": 0,
-      "goals_liga": 2,
+      "goals_liga": 1,
       "assists_liga": 0,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -10780,9 +10952,9 @@ var INITIAL_LMI_DATA = {
         "borussiadortmund": {
           "teamId": "borussiadortmund",
           "teamName": "Borussia Dortmund",
-          "goals": 2,
+          "goals": 1,
           "assists": 0,
-          "goals_liga": 2,
+          "goals_liga": 1,
           "assists_liga": 0,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -10790,38 +10962,6 @@ var INITIAL_LMI_DATA = {
           "assists_estelar": 0
         }
       }
-    },
-    {
-      "id": "p_1797210000069_19",
-      "name": "Jack Grealish",
-      "position": "EI",
-      "teamId": "borussiadortmund",
-      "goals": 0,
-      "assists": 0,
-      "goals_liga": 0,
-      "assists_liga": 0,
-      "goals_champions": 0,
-      "assists_champions": 0,
-      "goals_estelar": 0,
-      "assists_estelar": 0,
-      "cardType": "Normal",
-      "isLegend": false
-    },
-    {
-      "id": "p_1797210000069_20",
-      "name": "Abde Ezzalzouli",
-      "position": "EI",
-      "teamId": "borussiadortmund",
-      "goals": 0,
-      "assists": 0,
-      "goals_liga": 0,
-      "assists_liga": 0,
-      "goals_champions": 0,
-      "assists_champions": 0,
-      "goals_estelar": 0,
-      "assists_estelar": 0,
-      "cardType": "Normal",
-      "isLegend": false
     },
     {
       "id": "p_1797210000069_21",
@@ -10844,16 +10984,30 @@ var INITIAL_LMI_DATA = {
       "name": "Christos Tzolis",
       "position": "EI",
       "teamId": "borussiadortmund",
-      "goals": 0,
+      "goals": 1,
       "assists": 0,
-      "goals_liga": 0,
+      "goals_liga": 1,
       "assists_liga": 0,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
-      "isLegend": false
+      "isLegend": false,
+      "statsByTeam": {
+        "borussiadortmund": {
+          "teamId": "borussiadortmund",
+          "teamName": "Borussia Dortmund",
+          "goals": 1,
+          "assists": 0,
+          "goals_liga": 1,
+          "assists_liga": 0,
+          "goals_champions": 0,
+          "assists_champions": 0,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
     },
     {
       "id": "p_1797210000069_23",
@@ -10861,15 +11015,29 @@ var INITIAL_LMI_DATA = {
       "position": "DC",
       "teamId": "borussiadortmund",
       "goals": 0,
-      "assists": 0,
+      "assists": 2,
       "goals_liga": 0,
-      "assists_liga": 0,
+      "assists_liga": 2,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
-      "isLegend": false
+      "isLegend": false,
+      "statsByTeam": {
+        "borussiadortmund": {
+          "teamId": "borussiadortmund",
+          "teamName": "Borussia Dortmund",
+          "goals": 0,
+          "assists": 2,
+          "goals_liga": 0,
+          "assists_liga": 2,
+          "goals_champions": 0,
+          "assists_champions": 0,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
     },
     {
       "id": "p_1797210027862_1",
@@ -11734,10 +11902,10 @@ var INITIAL_LMI_DATA = {
       "name": "Pape Gueye",
       "position": "MCD",
       "teamId": "clubuniversidaddechile",
-      "goals": 1,
-      "assists": 2,
-      "goals_liga": 1,
-      "assists_liga": 2,
+      "goals": 2,
+      "assists": 3,
+      "goals_liga": 2,
+      "assists_liga": 3,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -11748,10 +11916,10 @@ var INITIAL_LMI_DATA = {
         "clubuniversidaddechile": {
           "teamId": "clubuniversidaddechile",
           "teamName": "Club Universidad de Chile",
-          "goals": 1,
-          "assists": 2,
-          "goals_liga": 1,
-          "assists_liga": 2,
+          "goals": 2,
+          "assists": 3,
+          "goals_liga": 2,
+          "assists_liga": 3,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -11764,10 +11932,10 @@ var INITIAL_LMI_DATA = {
       "name": "Franck Ribéry",
       "position": "MP",
       "teamId": "clubuniversidaddechile",
-      "goals": 6,
-      "assists": 3,
-      "goals_liga": 6,
-      "assists_liga": 3,
+      "goals": 8,
+      "assists": 4,
+      "goals_liga": 8,
+      "assists_liga": 4,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -11778,10 +11946,10 @@ var INITIAL_LMI_DATA = {
         "clubuniversidaddechile": {
           "teamId": "clubuniversidaddechile",
           "teamName": "Club Universidad de Chile",
-          "goals": 6,
-          "assists": 3,
-          "goals_liga": 6,
-          "assists_liga": 3,
+          "goals": 8,
+          "assists": 4,
+          "goals_liga": 8,
+          "assists_liga": 4,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -11795,9 +11963,9 @@ var INITIAL_LMI_DATA = {
       "position": "MP",
       "teamId": "clubuniversidaddechile",
       "goals": 1,
-      "assists": 4,
+      "assists": 5,
       "goals_liga": 1,
-      "assists_liga": 4,
+      "assists_liga": 5,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -11809,9 +11977,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "clubuniversidaddechile",
           "teamName": "Club Universidad de Chile",
           "goals": 1,
-          "assists": 4,
+          "assists": 5,
           "goals_liga": 1,
-          "assists_liga": 4,
+          "assists_liga": 5,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -11825,9 +11993,9 @@ var INITIAL_LMI_DATA = {
       "position": "MP",
       "teamId": "clubuniversidaddechile",
       "goals": 5,
-      "assists": 1,
+      "assists": 2,
       "goals_liga": 5,
-      "assists_liga": 1,
+      "assists_liga": 2,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -11839,9 +12007,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "clubuniversidaddechile",
           "teamName": "Club Universidad de Chile",
           "goals": 5,
-          "assists": 1,
+          "assists": 2,
           "goals_liga": 5,
-          "assists_liga": 1,
+          "assists_liga": 2,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -11854,9 +12022,9 @@ var INITIAL_LMI_DATA = {
       "name": "Cody Gakpo",
       "position": "EI",
       "teamId": "clubuniversidaddechile",
-      "goals": 6,
+      "goals": 7,
       "assists": 4,
-      "goals_liga": 6,
+      "goals_liga": 7,
       "assists_liga": 4,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -11868,9 +12036,9 @@ var INITIAL_LMI_DATA = {
         "clubuniversidaddechile": {
           "teamId": "clubuniversidaddechile",
           "teamName": "Club Universidad de Chile",
-          "goals": 6,
+          "goals": 7,
           "assists": 4,
-          "goals_liga": 6,
+          "goals_liga": 7,
           "assists_liga": 4,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -11914,9 +12082,9 @@ var INITIAL_LMI_DATA = {
       "name": "Yoane Wissa",
       "position": "DC",
       "teamId": "clubuniversidaddechile",
-      "goals": 2,
+      "goals": 4,
       "assists": 2,
-      "goals_liga": 2,
+      "goals_liga": 4,
       "assists_liga": 2,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -11928,9 +12096,9 @@ var INITIAL_LMI_DATA = {
         "clubuniversidaddechile": {
           "teamId": "clubuniversidaddechile",
           "teamName": "Club Universidad de Chile",
-          "goals": 2,
+          "goals": 4,
           "assists": 2,
-          "goals_liga": 2,
+          "goals_liga": 4,
           "assists_liga": 2,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -12215,9 +12383,9 @@ var INITIAL_LMI_DATA = {
       "position": "MP",
       "teamId": "acmiln",
       "goals": 1,
-      "assists": 2,
+      "assists": 3,
       "goals_liga": 1,
-      "assists_liga": 2,
+      "assists_liga": 3,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -12229,9 +12397,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "acmiln",
           "teamName": "AC Milan",
           "goals": 1,
-          "assists": 2,
+          "assists": 3,
           "goals_liga": 1,
-          "assists_liga": 2,
+          "assists_liga": 3,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -12290,9 +12458,9 @@ var INITIAL_LMI_DATA = {
       "name": "Erling Haaland",
       "position": "DC",
       "teamId": "acmiln",
-      "goals": 4,
+      "goals": 5,
       "assists": 1,
-      "goals_liga": 4,
+      "goals_liga": 5,
       "assists_liga": 1,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -12304,9 +12472,9 @@ var INITIAL_LMI_DATA = {
         "acmiln": {
           "teamId": "acmiln",
           "teamName": "AC Milan",
-          "goals": 4,
+          "goals": 5,
           "assists": 1,
-          "goals_liga": 4,
+          "goals_liga": 5,
           "assists_liga": 1,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -12712,9 +12880,9 @@ var INITIAL_LMI_DATA = {
       "name": "Lee Kang-in",
       "position": "ED",
       "teamId": "clubnacional",
-      "goals": 0,
+      "goals": 1,
       "assists": 3,
-      "goals_liga": 0,
+      "goals_liga": 1,
       "assists_liga": 3,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -12726,9 +12894,9 @@ var INITIAL_LMI_DATA = {
         "clubnacional": {
           "teamId": "clubnacional",
           "teamName": "Club Nacional",
-          "goals": 0,
+          "goals": 1,
           "assists": 3,
-          "goals_liga": 0,
+          "goals_liga": 1,
           "assists_liga": 3,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -12742,9 +12910,9 @@ var INITIAL_LMI_DATA = {
       "name": "Luis Suárez",
       "position": "DC",
       "teamId": "clubnacional",
-      "goals": 11,
+      "goals": 12,
       "assists": 3,
-      "goals_liga": 11,
+      "goals_liga": 12,
       "assists_liga": 3,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -12756,9 +12924,9 @@ var INITIAL_LMI_DATA = {
         "clubnacional": {
           "teamId": "clubnacional",
           "teamName": "Club Nacional",
-          "goals": 11,
+          "goals": 12,
           "assists": 3,
-          "goals_liga": 11,
+          "goals_liga": 12,
           "assists_liga": 3,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -12772,9 +12940,9 @@ var INITIAL_LMI_DATA = {
       "name": "Edinson Cavani",
       "position": "DC",
       "teamId": "clubnacional",
-      "goals": 5,
+      "goals": 6,
       "assists": 4,
-      "goals_liga": 5,
+      "goals_liga": 6,
       "assists_liga": 4,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -12786,9 +12954,9 @@ var INITIAL_LMI_DATA = {
         "clubnacional": {
           "teamId": "clubnacional",
           "teamName": "Club Nacional",
-          "goals": 5,
+          "goals": 6,
           "assists": 4,
-          "goals_liga": 5,
+          "goals_liga": 6,
           "assists_liga": 4,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -12865,15 +13033,29 @@ var INITIAL_LMI_DATA = {
       "position": "MP",
       "teamId": "clubnacional",
       "goals": 0,
-      "assists": 0,
+      "assists": 1,
       "goals_liga": 0,
-      "assists_liga": 0,
+      "assists_liga": 1,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
-      "isLegend": false
+      "isLegend": false,
+      "statsByTeam": {
+        "clubnacional": {
+          "teamId": "clubnacional",
+          "teamName": "Club Nacional",
+          "goals": 0,
+          "assists": 1,
+          "goals_liga": 0,
+          "assists_liga": 1,
+          "goals_champions": 0,
+          "assists_champions": 0,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
     },
     {
       "id": "p_1797213114248_16",
@@ -12973,9 +13155,9 @@ var INITIAL_LMI_DATA = {
       "position": "EI",
       "teamId": "clubnacional",
       "goals": 2,
-      "assists": 1,
+      "assists": 2,
       "goals_liga": 2,
-      "assists_liga": 1,
+      "assists_liga": 2,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -12987,9 +13169,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "clubnacional",
           "teamName": "Club Nacional",
           "goals": 2,
-          "assists": 1,
+          "assists": 2,
           "goals_liga": 2,
-          "assists_liga": 1,
+          "assists_liga": 2,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -14054,10 +14236,10 @@ var INITIAL_LMI_DATA = {
       "name": "George Best",
       "position": "ED",
       "teamId": "staderennais",
-      "goals": 0,
-      "assists": 1,
-      "goals_liga": 0,
-      "assists_liga": 1,
+      "goals": 1,
+      "assists": 2,
+      "goals_liga": 1,
+      "assists_liga": 2,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -14068,10 +14250,10 @@ var INITIAL_LMI_DATA = {
         "staderennais": {
           "teamId": "staderennais",
           "teamName": "Stade Rennais",
-          "goals": 0,
-          "assists": 1,
-          "goals_liga": 0,
-          "assists_liga": 1,
+          "goals": 1,
+          "assists": 2,
+          "goals_liga": 1,
+          "assists_liga": 2,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -14084,32 +14266,60 @@ var INITIAL_LMI_DATA = {
       "name": "Carlos Tévez",
       "position": "DC",
       "teamId": "staderennais",
-      "goals": 0,
-      "assists": 0,
-      "goals_liga": 0,
-      "assists_liga": 0,
+      "goals": 3,
+      "assists": 2,
+      "goals_liga": 3,
+      "assists_liga": 2,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
-      "isLegend": false
+      "isLegend": false,
+      "statsByTeam": {
+        "staderennais": {
+          "teamId": "staderennais",
+          "teamName": "Stade Rennais",
+          "goals": 3,
+          "assists": 2,
+          "goals_liga": 3,
+          "assists_liga": 2,
+          "goals_champions": 0,
+          "assists_champions": 0,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
     },
     {
       "id": "p_1797305806543_11",
       "name": "Eden Hazard",
       "position": "SD",
       "teamId": "staderennais",
-      "goals": 0,
+      "goals": 1,
       "assists": 0,
-      "goals_liga": 0,
+      "goals_liga": 1,
       "assists_liga": 0,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
-      "isLegend": false
+      "isLegend": false,
+      "statsByTeam": {
+        "staderennais": {
+          "teamId": "staderennais",
+          "teamName": "Stade Rennais",
+          "goals": 1,
+          "assists": 0,
+          "goals_liga": 1,
+          "assists_liga": 0,
+          "goals_champions": 0,
+          "assists_champions": 0,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
     },
     {
       "id": "p_1797305806543_12",
@@ -14293,15 +14503,29 @@ var INITIAL_LMI_DATA = {
       "position": "EI",
       "teamId": "staderennais",
       "goals": 0,
-      "assists": 0,
+      "assists": 2,
       "goals_liga": 0,
-      "assists_liga": 0,
+      "assists_liga": 2,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
-      "isLegend": false
+      "isLegend": false,
+      "statsByTeam": {
+        "staderennais": {
+          "teamId": "staderennais",
+          "teamName": "Stade Rennais",
+          "goals": 0,
+          "assists": 2,
+          "goals_liga": 0,
+          "assists_liga": 2,
+          "goals_champions": 0,
+          "assists_champions": 0,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
     },
     {
       "id": "p_1797305831214_1",
@@ -17706,10 +17930,59 @@ var INITIAL_LMI_DATA = {
             "jornada": 1,
             "team1Id": "staderennais",
             "team2Id": "arsenal",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 2,
+            "score2": 1,
+            "played": true,
+            "events": [
+              {
+                "playerId": "p_1797305806543_11",
+                "playerName": "Eden Hazard",
+                "teamId": "staderennais",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797305806543_10",
+                "playerName": "Carlos Tévez",
+                "teamId": "staderennais",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209977956_10",
+                "playerName": "Darwin Núñez",
+                "teamId": "arsenal",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209977956_11",
+                "playerName": "Gareth Bale",
+                "teamId": "arsenal",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797305806543_10",
+                "playerName": "Carlos Tévez",
+                "teamId": "staderennais",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797305806543_9",
+                "playerName": "George Best",
+                "teamId": "staderennais",
+                "type": "asistencia",
+                "count": 1
+              }
+            ],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2026-12-21T02:10:13.607Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2026-12-21T02:10:13.607Z"
           },
           {
             "id": "oro_j1_m5",
@@ -19550,10 +19823,94 @@ var INITIAL_LMI_DATA = {
             "jornada": 6,
             "team1Id": "clubuniversidaddechile",
             "team2Id": "clubnacional",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 6,
+            "score2": 2,
+            "played": true,
+            "events": [
+              {
+                "playerId": "p_1797210155126_7",
+                "playerName": "Franck Ribéry",
+                "teamId": "clubuniversidaddechile",
+                "type": "gol",
+                "count": 2
+              },
+              {
+                "playerId": "p_1797210155126_8",
+                "playerName": "Nicolás de la Cruz",
+                "teamId": "clubuniversidaddechile",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210155126_12",
+                "playerName": "Yoane Wissa",
+                "teamId": "clubuniversidaddechile",
+                "type": "gol",
+                "count": 2
+              },
+              {
+                "playerId": "p_1797210155126_7",
+                "playerName": "Franck Ribéry",
+                "teamId": "clubuniversidaddechile",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210155126_10",
+                "playerName": "Cody Gakpo",
+                "teamId": "clubuniversidaddechile",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210155126_6",
+                "playerName": "Pape Gueye",
+                "teamId": "clubuniversidaddechile",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797213114248_11",
+                "playerName": "Edinson Cavani",
+                "teamId": "clubnacional",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797213114248_10",
+                "playerName": "Luis Suárez",
+                "teamId": "clubnacional",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797213114248_20",
+                "playerName": "Pedro Neto",
+                "teamId": "clubnacional",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210155126_6",
+                "playerName": "Pape Gueye",
+                "teamId": "clubuniversidaddechile",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210155126_9",
+                "playerName": "Lucas Paquetá",
+                "teamId": "clubuniversidaddechile",
+                "type": "asistencia",
+                "count": 1
+              }
+            ],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2026-12-21T02:12:06.809Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2026-12-21T02:12:06.809Z"
           },
           {
             "id": "oro_j6_m4",
@@ -20115,10 +20472,16 @@ var INITIAL_LMI_DATA = {
             "jornada": 8,
             "team1Id": "galatasaray",
             "team2Id": "chelseafc",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 1,
+            "score2": 2,
+            "played": true,
+            "events": [],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2026-12-21T02:12:32.720Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2026-12-21T02:12:32.720Z"
           },
           {
             "id": "oro_j8_m3",
@@ -20326,10 +20689,45 @@ var INITIAL_LMI_DATA = {
             "jornada": 9,
             "team1Id": "intermilan",
             "team2Id": "chelseafc",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 1,
+            "score2": 1,
+            "played": true,
+            "events": [
+              {
+                "playerId": "p_1797209467279_11",
+                "playerName": "Lautaro Martínez",
+                "teamId": "intermilan",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209467279_10",
+                "playerName": "Karim Adeyemi",
+                "teamId": "intermilan",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209549169_21",
+                "playerName": "Javi Guerra",
+                "teamId": "chelseafc",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209549169_10",
+                "playerName": "Alessandro Del Piero",
+                "teamId": "chelseafc",
+                "type": "asistencia",
+                "count": 1
+              }
+            ],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2026-12-21T02:14:33.048Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2026-12-21T02:14:33.048Z"
           },
           {
             "id": "oro_j9_m2",
@@ -20539,10 +20937,59 @@ var INITIAL_LMI_DATA = {
             "jornada": 9,
             "team1Id": "adodenhaag",
             "team2Id": "borussiadortmund",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 2,
+            "score2": 3,
+            "played": true,
+            "events": [
+              {
+                "playerId": "p_1797209374087_23",
+                "playerName": "Nick Woltemade",
+                "teamId": "adodenhaag",
+                "type": "gol",
+                "count": 2
+              },
+              {
+                "playerId": "p_1797209374087_6",
+                "playerName": "Scott McTominay",
+                "teamId": "adodenhaag",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210000069_10",
+                "playerName": "Paulo Dybala",
+                "teamId": "borussiadortmund",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210000069_22",
+                "playerName": "Christos Tzolis",
+                "teamId": "borussiadortmund",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210000069_23",
+                "playerName": "Romelu Lukaku",
+                "teamId": "borussiadortmund",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210000069_17",
+                "playerName": "Adrien Rabiot",
+                "teamId": "borussiadortmund",
+                "type": "gol",
+                "count": 1
+              }
+            ],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2026-12-21T02:13:50.327Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2026-12-21T02:13:50.327Z"
           },
           {
             "id": "oro_j9_m8",
@@ -20757,10 +21204,80 @@ var INITIAL_LMI_DATA = {
             "jornada": 10,
             "team1Id": "arsenal",
             "team2Id": "borussiadortmund",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 1,
+            "score2": 5,
+            "played": true,
+            "events": [
+              {
+                "playerId": "p_1797210000069_10",
+                "playerName": "Paulo Dybala",
+                "teamId": "borussiadortmund",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210000069_11",
+                "playerName": "Ismael Saibari",
+                "teamId": "borussiadortmund",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210000069_11",
+                "playerName": "Ismael Saibari",
+                "teamId": "borussiadortmund",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210000069_4",
+                "playerName": "Theo Hernández",
+                "teamId": "borussiadortmund",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209977956_21",
+                "playerName": "Michael Olise",
+                "teamId": "arsenal",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210000069_20",
+                "playerName": "Abde Ezzalzouli",
+                "teamId": "borussiadortmund",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210000069_23",
+                "playerName": "Romelu Lukaku",
+                "teamId": "borussiadortmund",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210000069_18",
+                "playerName": "Florian Wirtz",
+                "teamId": "borussiadortmund",
+                "type": "gol",
+                "count": 2
+              },
+              {
+                "playerId": "p_1797210000069_10",
+                "playerName": "Paulo Dybala",
+                "teamId": "borussiadortmund",
+                "type": "asistencia",
+                "count": 1
+              }
+            ],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2026-12-21T02:16:06.030Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2026-12-21T02:16:06.030Z"
           },
           {
             "id": "oro_j10_m7",
@@ -21194,10 +21711,16 @@ var INITIAL_LMI_DATA = {
             "jornada": 12,
             "team1Id": "chelseafc",
             "team2Id": "borussiadortmund",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 1,
+            "score2": 1,
+            "played": true,
+            "events": [],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2026-12-21T02:18:32.055Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2026-12-21T02:18:32.055Z"
           },
           {
             "id": "oro_j12_m5",
@@ -22207,10 +22730,80 @@ var INITIAL_LMI_DATA = {
             "jornada": 15,
             "team1Id": "galatasaray",
             "team2Id": "fcbarcelona",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 2,
+            "score2": 3,
+            "played": true,
+            "events": [
+              {
+                "playerId": "p_1797209953165_10",
+                "playerName": "Kai Havertz",
+                "teamId": "fcbarcelona",
+                "type": "gol",
+                "count": 2
+              },
+              {
+                "playerId": "p_1797209953165_20",
+                "playerName": "Pedri",
+                "teamId": "fcbarcelona",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209953165_11",
+                "playerName": "Samuel Eto'o",
+                "teamId": "fcbarcelona",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209953165_21",
+                "playerName": "Fermín López",
+                "teamId": "fcbarcelona",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209953165_8",
+                "playerName": "Dani Olmo",
+                "teamId": "fcbarcelona",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209876582_11",
+                "playerName": "Alexander Isak",
+                "teamId": "galatasaray",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209876582_9",
+                "playerName": "Marco Reus",
+                "teamId": "galatasaray",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209876582_10",
+                "playerName": "Semih Kılıçsoy",
+                "teamId": "galatasaray",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209876582_14",
+                "playerName": "Antoine Semenyo",
+                "teamId": "galatasaray",
+                "type": "asistencia",
+                "count": 1
+              }
+            ],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2026-12-21T02:19:48.198Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2026-12-21T02:19:48.198Z"
           },
           {
             "id": "oro_j15_m10",
@@ -23045,10 +23638,45 @@ var INITIAL_LMI_DATA = {
             "jornada": 18,
             "team1Id": "chelseafc",
             "team2Id": "clubnacional",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 3,
+            "score2": 1,
+            "played": true,
+            "events": [
+              {
+                "playerId": "p_1797209549169_10",
+                "playerName": "Alessandro Del Piero",
+                "teamId": "chelseafc",
+                "type": "gol",
+                "count": 2
+              },
+              {
+                "playerId": "p_1797209549169_8",
+                "playerName": "David Beckham",
+                "teamId": "chelseafc",
+                "type": "asistencia",
+                "count": 2
+              },
+              {
+                "playerId": "p_1797213114248_9",
+                "playerName": "Lee Kang-in",
+                "teamId": "clubnacional",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797213114248_15",
+                "playerName": "Oihan Sancet",
+                "teamId": "clubnacional",
+                "type": "asistencia",
+                "count": 1
+              }
+            ],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2026-12-21T02:17:43.392Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2026-12-21T02:17:43.392Z"
           },
           {
             "id": "oro_j18_m10",
@@ -23248,10 +23876,45 @@ var INITIAL_LMI_DATA = {
             "jornada": 19,
             "team1Id": "borussiadortmund",
             "team2Id": "fcbarcelona",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 2,
+            "score2": 1,
+            "played": true,
+            "events": [
+              {
+                "playerId": "p_1797209953165_11",
+                "playerName": "Samuel Eto'o",
+                "teamId": "fcbarcelona",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210000069_11",
+                "playerName": "Ismael Saibari",
+                "teamId": "borussiadortmund",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210000069_9",
+                "playerName": "Iliman Ndiaye",
+                "teamId": "borussiadortmund",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210000069_18",
+                "playerName": "Florian Wirtz",
+                "teamId": "borussiadortmund",
+                "type": "gol",
+                "count": 1
+              }
+            ],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2026-12-21T02:20:41.158Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2026-12-21T02:20:41.158Z"
           },
           {
             "id": "oro_j19_m6",
@@ -23469,10 +24132,59 @@ var INITIAL_LMI_DATA = {
             "jornada": 20,
             "team1Id": "borussiadortmund",
             "team2Id": "acmiln",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 2,
+            "score2": 1,
+            "played": true,
+            "events": [
+              {
+                "playerId": "p_1797210000069_5",
+                "playerName": "Achraf Hakimi",
+                "teamId": "borussiadortmund",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210000069_10",
+                "playerName": "Paulo Dybala",
+                "teamId": "borussiadortmund",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210188671_10",
+                "playerName": "Erling Haaland",
+                "teamId": "acmiln",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210188671_7",
+                "playerName": "Arda Güler",
+                "teamId": "acmiln",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210000069_18",
+                "playerName": "Florian Wirtz",
+                "teamId": "borussiadortmund",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210000069_19",
+                "playerName": "Jack Grealish",
+                "teamId": "borussiadortmund",
+                "type": "asistencia",
+                "count": 1
+              }
+            ],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2026-12-21T02:21:39.534Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2026-12-21T02:21:39.534Z"
           },
           {
             "id": "oro_j20_m6",
@@ -23971,10 +24683,66 @@ var INITIAL_LMI_DATA = {
             "jornada": 22,
             "team1Id": "adodenhaag",
             "team2Id": "cfestreladaamadora",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 3,
+            "score2": 3,
+            "played": true,
+            "events": [
+              {
+                "playerId": "p_1797209374087_11",
+                "playerName": "El-Hadji Diouf",
+                "teamId": "adodenhaag",
+                "type": "gol",
+                "count": 2
+              },
+              {
+                "playerId": "p_1797209374087_21",
+                "playerName": "Mathys Tel",
+                "teamId": "adodenhaag",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209405589_11",
+                "playerName": "Romário",
+                "teamId": "cfestreladaamadora",
+                "type": "gol",
+                "count": 2
+              },
+              {
+                "playerId": "p_1797209405589_9",
+                "playerName": "Supachok Sarachat",
+                "teamId": "cfestreladaamadora",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209405589_16",
+                "playerName": "Thierry Correia",
+                "teamId": "cfestreladaamadora",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209374087_23",
+                "playerName": "Nick Woltemade",
+                "teamId": "adodenhaag",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209374087_23",
+                "playerName": "Nick Woltemade",
+                "teamId": "adodenhaag",
+                "type": "gol",
+                "count": 1
+              }
+            ],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2026-12-21T02:26:07.225Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2026-12-21T02:26:07.225Z"
           },
           {
             "id": "oro_j22_m5",
@@ -24175,10 +24943,59 @@ var INITIAL_LMI_DATA = {
             "jornada": 23,
             "team1Id": "adodenhaag",
             "team2Id": "staderennais",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 1,
+            "score2": 3,
+            "played": true,
+            "events": [
+              {
+                "playerId": "p_1797209374087_11",
+                "playerName": "El-Hadji Diouf",
+                "teamId": "adodenhaag",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209374087_10",
+                "playerName": "Ibrahim Maza",
+                "teamId": "adodenhaag",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797305806543_10",
+                "playerName": "Carlos Tévez",
+                "teamId": "staderennais",
+                "type": "gol",
+                "count": 2
+              },
+              {
+                "playerId": "p_1797305806543_23",
+                "playerName": "Tatsuya Ito",
+                "teamId": "staderennais",
+                "type": "asistencia",
+                "count": 2
+              },
+              {
+                "playerId": "p_1797305806543_9",
+                "playerName": "George Best",
+                "teamId": "staderennais",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797305806543_10",
+                "playerName": "Carlos Tévez",
+                "teamId": "staderennais",
+                "type": "asistencia",
+                "count": 1
+              }
+            ],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2026-12-21T02:28:08.832Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2026-12-21T02:28:08.832Z"
           },
           {
             "id": "oro_j23_m4",
@@ -24389,10 +25206,73 @@ var INITIAL_LMI_DATA = {
             "jornada": 23,
             "team1Id": "chelseafc",
             "team2Id": "psg",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 2,
+            "score2": 2,
+            "played": true,
+            "events": [
+              {
+                "playerId": "p_1797209929166_20",
+                "playerName": "Marcus Rashford",
+                "teamId": "psg",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209929166_6",
+                "playerName": "Giuliano Simeone",
+                "teamId": "psg",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209549169_11",
+                "playerName": "Sheraldo Becker",
+                "teamId": "chelseafc",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209549169_8",
+                "playerName": "David Beckham",
+                "teamId": "chelseafc",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209549169_10",
+                "playerName": "Alessandro Del Piero",
+                "teamId": "chelseafc",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209549169_11",
+                "playerName": "Sheraldo Becker",
+                "teamId": "chelseafc",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209929166_11",
+                "playerName": "Diego Costa",
+                "teamId": "psg",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209929166_15",
+                "playerName": "Luke Shaw",
+                "teamId": "psg",
+                "type": "asistencia",
+                "count": 1
+              }
+            ],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2026-12-21T02:27:13.848Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2026-12-21T02:27:13.848Z"
           },
           {
             "id": "oro_j23_m10",
@@ -24428,6 +25308,858 @@ var INITIAL_LMI_DATA = {
     "estelar": []
   },
   "matchHistory": [
+    {
+      "id": "match_1797820088832",
+      "timestamp": 1797820088832,
+      "date": "20 dic 2026, 08:28 p.m.",
+      "competition": "oro",
+      "jornada": 23,
+      "fixtureMatchId": "oro_j23_m3",
+      "phase": "Jornada 23",
+      "team1Id": "adodenhaag",
+      "team1Name": "ADO Den Haag",
+      "team1Logo": "Logos Equipos/embedded/ado.png",
+      "score1": 1,
+      "team2Id": "staderennais",
+      "team2Name": "Stade Rennais",
+      "team2Logo": "Logos Equipos/staderennais.png",
+      "score2": 3,
+      "events": [
+        {
+          "playerId": "p_1797209374087_11",
+          "playerName": "El-Hadji Diouf",
+          "teamId": "adodenhaag",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209374087_10",
+          "playerName": "Ibrahim Maza",
+          "teamId": "adodenhaag",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797305806543_10",
+          "playerName": "Carlos Tévez",
+          "teamId": "staderennais",
+          "type": "gol",
+          "count": 2
+        },
+        {
+          "playerId": "p_1797305806543_23",
+          "playerName": "Tatsuya Ito",
+          "teamId": "staderennais",
+          "type": "asistencia",
+          "count": 2
+        },
+        {
+          "playerId": "p_1797305806543_9",
+          "playerName": "George Best",
+          "teamId": "staderennais",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797305806543_10",
+          "playerName": "Carlos Tévez",
+          "teamId": "staderennais",
+          "type": "asistencia",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-21T02:28:08.833Z"
+    },
+    {
+      "id": "match_1797820033848",
+      "timestamp": 1797820033848,
+      "date": "20 dic 2026, 08:27 p.m.",
+      "competition": "oro",
+      "jornada": 23,
+      "fixtureMatchId": "oro_j23_m9",
+      "phase": "Jornada 23",
+      "team1Id": "chelseafc",
+      "team1Name": "Chelsea FC",
+      "team1Logo": "Logos Equipos/chelsea.webp",
+      "score1": 2,
+      "team2Id": "psg",
+      "team2Name": "PSG",
+      "team2Logo": "Logos Equipos/psg.png",
+      "score2": 2,
+      "events": [
+        {
+          "playerId": "p_1797209929166_20",
+          "playerName": "Marcus Rashford",
+          "teamId": "psg",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209929166_6",
+          "playerName": "Giuliano Simeone",
+          "teamId": "psg",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209549169_11",
+          "playerName": "Sheraldo Becker",
+          "teamId": "chelseafc",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209549169_8",
+          "playerName": "David Beckham",
+          "teamId": "chelseafc",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209549169_10",
+          "playerName": "Alessandro Del Piero",
+          "teamId": "chelseafc",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209549169_11",
+          "playerName": "Sheraldo Becker",
+          "teamId": "chelseafc",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209929166_11",
+          "playerName": "Diego Costa",
+          "teamId": "psg",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209929166_15",
+          "playerName": "Luke Shaw",
+          "teamId": "psg",
+          "type": "asistencia",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-21T02:27:13.848Z"
+    },
+    {
+      "id": "match_1797819967225",
+      "timestamp": 1797819967225,
+      "date": "20 dic 2026, 08:26 p.m.",
+      "competition": "oro",
+      "jornada": 22,
+      "fixtureMatchId": "oro_j22_m4",
+      "phase": "Jornada 22",
+      "team1Id": "adodenhaag",
+      "team1Name": "ADO Den Haag",
+      "team1Logo": "Logos Equipos/embedded/ado.png",
+      "score1": 3,
+      "team2Id": "cfestreladaamadora",
+      "team2Name": "CF Estrela da Amadora",
+      "team2Logo": "Logos Equipos/estrela.webp",
+      "score2": 3,
+      "events": [
+        {
+          "playerId": "p_1797209374087_11",
+          "playerName": "El-Hadji Diouf",
+          "teamId": "adodenhaag",
+          "type": "gol",
+          "count": 2
+        },
+        {
+          "playerId": "p_1797209374087_21",
+          "playerName": "Mathys Tel",
+          "teamId": "adodenhaag",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209405589_11",
+          "playerName": "Romário",
+          "teamId": "cfestreladaamadora",
+          "type": "gol",
+          "count": 2
+        },
+        {
+          "playerId": "p_1797209405589_9",
+          "playerName": "Supachok Sarachat",
+          "teamId": "cfestreladaamadora",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209405589_16",
+          "playerName": "Thierry Correia",
+          "teamId": "cfestreladaamadora",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209374087_23",
+          "playerName": "Nick Woltemade",
+          "teamId": "adodenhaag",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209374087_23",
+          "playerName": "Nick Woltemade",
+          "teamId": "adodenhaag",
+          "type": "gol",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-21T02:26:07.225Z"
+    },
+    {
+      "id": "match_1797819699534",
+      "timestamp": 1797819699534,
+      "date": "20 dic 2026, 08:21 p.m.",
+      "competition": "oro",
+      "jornada": 20,
+      "fixtureMatchId": "oro_j20_m5",
+      "phase": "Jornada 20",
+      "team1Id": "borussiadortmund",
+      "team1Name": "Borussia Dortmund",
+      "team1Logo": "Logos Equipos/borussia.webp",
+      "score1": 2,
+      "team2Id": "acmiln",
+      "team2Name": "AC Milan",
+      "team2Logo": "Logos Equipos/acmilan.webp",
+      "score2": 1,
+      "events": [
+        {
+          "playerId": "p_1797210000069_5",
+          "playerName": "Achraf Hakimi",
+          "teamId": "borussiadortmund",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210000069_10",
+          "playerName": "Paulo Dybala",
+          "teamId": "borussiadortmund",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210188671_10",
+          "playerName": "Erling Haaland",
+          "teamId": "acmiln",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210188671_7",
+          "playerName": "Arda Güler",
+          "teamId": "acmiln",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210000069_18",
+          "playerName": "Florian Wirtz",
+          "teamId": "borussiadortmund",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210000069_19",
+          "playerName": "Jack Grealish",
+          "teamId": "borussiadortmund",
+          "type": "asistencia",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-21T02:21:39.534Z"
+    },
+    {
+      "id": "match_1797819641158",
+      "timestamp": 1797819641158,
+      "date": "20 dic 2026, 08:20 p.m.",
+      "competition": "oro",
+      "jornada": 19,
+      "fixtureMatchId": "oro_j19_m5",
+      "phase": "Jornada 19",
+      "team1Id": "borussiadortmund",
+      "team1Name": "Borussia Dortmund",
+      "team1Logo": "Logos Equipos/borussia.webp",
+      "score1": 2,
+      "team2Id": "fcbarcelona",
+      "team2Name": "FC Barcelona",
+      "team2Logo": "Logos Equipos/fcbarcelona.png",
+      "score2": 1,
+      "events": [
+        {
+          "playerId": "p_1797209953165_11",
+          "playerName": "Samuel Eto'o",
+          "teamId": "fcbarcelona",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210000069_11",
+          "playerName": "Ismael Saibari",
+          "teamId": "borussiadortmund",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210000069_9",
+          "playerName": "Iliman Ndiaye",
+          "teamId": "borussiadortmund",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210000069_18",
+          "playerName": "Florian Wirtz",
+          "teamId": "borussiadortmund",
+          "type": "gol",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-21T02:20:41.158Z"
+    },
+    {
+      "id": "match_1797819588198",
+      "timestamp": 1797819588198,
+      "date": "20 dic 2026, 08:19 p.m.",
+      "competition": "oro",
+      "jornada": 15,
+      "fixtureMatchId": "oro_j15_m9",
+      "phase": "Jornada 15",
+      "team1Id": "galatasaray",
+      "team1Name": "Galatasaray",
+      "team1Logo": "Logos Equipos/galatasaray.png",
+      "score1": 2,
+      "team2Id": "fcbarcelona",
+      "team2Name": "FC Barcelona",
+      "team2Logo": "Logos Equipos/fcbarcelona.png",
+      "score2": 3,
+      "events": [
+        {
+          "playerId": "p_1797209953165_10",
+          "playerName": "Kai Havertz",
+          "teamId": "fcbarcelona",
+          "type": "gol",
+          "count": 2
+        },
+        {
+          "playerId": "p_1797209953165_20",
+          "playerName": "Pedri",
+          "teamId": "fcbarcelona",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209953165_11",
+          "playerName": "Samuel Eto'o",
+          "teamId": "fcbarcelona",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209953165_21",
+          "playerName": "Fermín López",
+          "teamId": "fcbarcelona",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209953165_8",
+          "playerName": "Dani Olmo",
+          "teamId": "fcbarcelona",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209876582_11",
+          "playerName": "Alexander Isak",
+          "teamId": "galatasaray",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209876582_9",
+          "playerName": "Marco Reus",
+          "teamId": "galatasaray",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209876582_10",
+          "playerName": "Semih Kılıçsoy",
+          "teamId": "galatasaray",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209876582_14",
+          "playerName": "Antoine Semenyo",
+          "teamId": "galatasaray",
+          "type": "asistencia",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-21T02:19:48.198Z"
+    },
+    {
+      "id": "match_1797819512055",
+      "timestamp": 1797819512055,
+      "date": "20 dic 2026, 08:18 p.m.",
+      "competition": "oro",
+      "jornada": 12,
+      "fixtureMatchId": "oro_j12_m4",
+      "phase": "Jornada 12",
+      "team1Id": "chelseafc",
+      "team1Name": "Chelsea FC",
+      "team1Logo": "Logos Equipos/chelsea.webp",
+      "score1": 1,
+      "team2Id": "borussiadortmund",
+      "team2Name": "Borussia Dortmund",
+      "team2Logo": "Logos Equipos/borussia.webp",
+      "score2": 1,
+      "events": [],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-21T02:18:32.055Z"
+    },
+    {
+      "id": "match_1797819463392",
+      "timestamp": 1797819463392,
+      "date": "20 dic 2026, 08:17 p.m.",
+      "competition": "oro",
+      "jornada": 18,
+      "fixtureMatchId": "oro_j18_m9",
+      "phase": "Jornada 18",
+      "team1Id": "chelseafc",
+      "team1Name": "Chelsea FC",
+      "team1Logo": "Logos Equipos/chelsea.webp",
+      "score1": 3,
+      "team2Id": "clubnacional",
+      "team2Name": "Club Nacional",
+      "team2Logo": "Logos Equipos/nacional.webp",
+      "score2": 1,
+      "events": [
+        {
+          "playerId": "p_1797209549169_10",
+          "playerName": "Alessandro Del Piero",
+          "teamId": "chelseafc",
+          "type": "gol",
+          "count": 2
+        },
+        {
+          "playerId": "p_1797209549169_8",
+          "playerName": "David Beckham",
+          "teamId": "chelseafc",
+          "type": "asistencia",
+          "count": 2
+        },
+        {
+          "playerId": "p_1797213114248_9",
+          "playerName": "Lee Kang-in",
+          "teamId": "clubnacional",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797213114248_15",
+          "playerName": "Oihan Sancet",
+          "teamId": "clubnacional",
+          "type": "asistencia",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-21T02:17:43.393Z"
+    },
+    {
+      "id": "match_1797819366030",
+      "timestamp": 1797819366030,
+      "date": "20 dic 2026, 08:16 p.m.",
+      "competition": "oro",
+      "jornada": 10,
+      "fixtureMatchId": "oro_j10_m6",
+      "phase": "Jornada 10",
+      "team1Id": "arsenal",
+      "team1Name": "Arsenal",
+      "team1Logo": "Logos Equipos/arsenal.png",
+      "score1": 1,
+      "team2Id": "borussiadortmund",
+      "team2Name": "Borussia Dortmund",
+      "team2Logo": "Logos Equipos/borussia.webp",
+      "score2": 5,
+      "events": [
+        {
+          "playerId": "p_1797210000069_10",
+          "playerName": "Paulo Dybala",
+          "teamId": "borussiadortmund",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210000069_11",
+          "playerName": "Ismael Saibari",
+          "teamId": "borussiadortmund",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210000069_11",
+          "playerName": "Ismael Saibari",
+          "teamId": "borussiadortmund",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210000069_4",
+          "playerName": "Theo Hernández",
+          "teamId": "borussiadortmund",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209977956_21",
+          "playerName": "Michael Olise",
+          "teamId": "arsenal",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210000069_20",
+          "playerName": "Abde Ezzalzouli",
+          "teamId": "borussiadortmund",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210000069_23",
+          "playerName": "Romelu Lukaku",
+          "teamId": "borussiadortmund",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210000069_18",
+          "playerName": "Florian Wirtz",
+          "teamId": "borussiadortmund",
+          "type": "gol",
+          "count": 2
+        },
+        {
+          "playerId": "p_1797210000069_10",
+          "playerName": "Paulo Dybala",
+          "teamId": "borussiadortmund",
+          "type": "asistencia",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-21T02:16:06.030Z"
+    },
+    {
+      "id": "match_1797819273048",
+      "timestamp": 1797819273048,
+      "date": "20 dic 2026, 08:14 p.m.",
+      "competition": "oro",
+      "jornada": 9,
+      "fixtureMatchId": "oro_j9_m1",
+      "phase": "Jornada 9",
+      "team1Id": "intermilan",
+      "team1Name": "Inter Milan",
+      "team1Logo": "Logos Equipos/intermilan.webp",
+      "score1": 1,
+      "team2Id": "chelseafc",
+      "team2Name": "Chelsea FC",
+      "team2Logo": "Logos Equipos/chelsea.webp",
+      "score2": 1,
+      "events": [
+        {
+          "playerId": "p_1797209467279_11",
+          "playerName": "Lautaro Martínez",
+          "teamId": "intermilan",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209467279_10",
+          "playerName": "Karim Adeyemi",
+          "teamId": "intermilan",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209549169_21",
+          "playerName": "Javi Guerra",
+          "teamId": "chelseafc",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209549169_10",
+          "playerName": "Alessandro Del Piero",
+          "teamId": "chelseafc",
+          "type": "asistencia",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-21T02:14:33.048Z"
+    },
+    {
+      "id": "match_1797819230327",
+      "timestamp": 1797819230327,
+      "date": "20 dic 2026, 08:13 p.m.",
+      "competition": "oro",
+      "jornada": 9,
+      "fixtureMatchId": "oro_j9_m7",
+      "phase": "Jornada 9",
+      "team1Id": "adodenhaag",
+      "team1Name": "ADO Den Haag",
+      "team1Logo": "Logos Equipos/embedded/ado.png",
+      "score1": 2,
+      "team2Id": "borussiadortmund",
+      "team2Name": "Borussia Dortmund",
+      "team2Logo": "Logos Equipos/borussia.webp",
+      "score2": 3,
+      "events": [
+        {
+          "playerId": "p_1797209374087_23",
+          "playerName": "Nick Woltemade",
+          "teamId": "adodenhaag",
+          "type": "gol",
+          "count": 2
+        },
+        {
+          "playerId": "p_1797209374087_6",
+          "playerName": "Scott McTominay",
+          "teamId": "adodenhaag",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210000069_10",
+          "playerName": "Paulo Dybala",
+          "teamId": "borussiadortmund",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210000069_22",
+          "playerName": "Christos Tzolis",
+          "teamId": "borussiadortmund",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210000069_23",
+          "playerName": "Romelu Lukaku",
+          "teamId": "borussiadortmund",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210000069_17",
+          "playerName": "Adrien Rabiot",
+          "teamId": "borussiadortmund",
+          "type": "gol",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-21T02:13:50.327Z"
+    },
+    {
+      "id": "match_1797819152720",
+      "timestamp": 1797819152720,
+      "date": "20 dic 2026, 08:12 p.m.",
+      "competition": "oro",
+      "jornada": 8,
+      "fixtureMatchId": "oro_j8_m2",
+      "phase": "Jornada 8",
+      "team1Id": "galatasaray",
+      "team1Name": "Galatasaray",
+      "team1Logo": "Logos Equipos/galatasaray.png",
+      "score1": 1,
+      "team2Id": "chelseafc",
+      "team2Name": "Chelsea FC",
+      "team2Logo": "Logos Equipos/chelsea.webp",
+      "score2": 2,
+      "events": [],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-21T02:12:32.720Z"
+    },
+    {
+      "id": "match_1797819126809",
+      "timestamp": 1797819126809,
+      "date": "20 dic 2026, 08:12 p.m.",
+      "competition": "oro",
+      "jornada": 6,
+      "fixtureMatchId": "oro_j6_m3",
+      "phase": "Jornada 6",
+      "team1Id": "clubuniversidaddechile",
+      "team1Name": "Club Universidad de Chile",
+      "team1Logo": "Logos Equipos/uchile.png",
+      "score1": 6,
+      "team2Id": "clubnacional",
+      "team2Name": "Club Nacional",
+      "team2Logo": "Logos Equipos/nacional.webp",
+      "score2": 2,
+      "events": [
+        {
+          "playerId": "p_1797210155126_7",
+          "playerName": "Franck Ribéry",
+          "teamId": "clubuniversidaddechile",
+          "type": "gol",
+          "count": 2
+        },
+        {
+          "playerId": "p_1797210155126_8",
+          "playerName": "Nicolás de la Cruz",
+          "teamId": "clubuniversidaddechile",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210155126_12",
+          "playerName": "Yoane Wissa",
+          "teamId": "clubuniversidaddechile",
+          "type": "gol",
+          "count": 2
+        },
+        {
+          "playerId": "p_1797210155126_7",
+          "playerName": "Franck Ribéry",
+          "teamId": "clubuniversidaddechile",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210155126_10",
+          "playerName": "Cody Gakpo",
+          "teamId": "clubuniversidaddechile",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210155126_6",
+          "playerName": "Pape Gueye",
+          "teamId": "clubuniversidaddechile",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797213114248_11",
+          "playerName": "Edinson Cavani",
+          "teamId": "clubnacional",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797213114248_10",
+          "playerName": "Luis Suárez",
+          "teamId": "clubnacional",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797213114248_20",
+          "playerName": "Pedro Neto",
+          "teamId": "clubnacional",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210155126_6",
+          "playerName": "Pape Gueye",
+          "teamId": "clubuniversidaddechile",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210155126_9",
+          "playerName": "Lucas Paquetá",
+          "teamId": "clubuniversidaddechile",
+          "type": "asistencia",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-21T02:12:06.809Z"
+    },
+    {
+      "id": "match_1797819013607",
+      "timestamp": 1797819013607,
+      "date": "20 dic 2026, 08:10 p.m.",
+      "competition": "oro",
+      "jornada": 1,
+      "fixtureMatchId": "oro_j1_m4",
+      "phase": "Jornada 1",
+      "team1Id": "staderennais",
+      "team1Name": "Stade Rennais",
+      "team1Logo": "Logos Equipos/staderennais.png",
+      "score1": 2,
+      "team2Id": "arsenal",
+      "team2Name": "Arsenal",
+      "team2Logo": "Logos Equipos/arsenal.png",
+      "score2": 1,
+      "events": [
+        {
+          "playerId": "p_1797305806543_11",
+          "playerName": "Eden Hazard",
+          "teamId": "staderennais",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797305806543_10",
+          "playerName": "Carlos Tévez",
+          "teamId": "staderennais",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209977956_10",
+          "playerName": "Darwin Núñez",
+          "teamId": "arsenal",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209977956_11",
+          "playerName": "Gareth Bale",
+          "teamId": "arsenal",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797305806543_10",
+          "playerName": "Carlos Tévez",
+          "teamId": "staderennais",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797305806543_9",
+          "playerName": "George Best",
+          "teamId": "staderennais",
+          "type": "asistencia",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-21T02:10:13.607Z"
+    },
     {
       "id": "match_1797743942074",
       "timestamp": 1797743942074,
