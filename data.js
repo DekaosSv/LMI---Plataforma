@@ -13106,9 +13106,9 @@ var INITIAL_LMI_DATA = {
       "name": "Luis Suárez",
       "position": "DC",
       "teamId": "clubnacional",
-      "goals": 12,
+      "goals": 17,
       "assists": 3,
-      "goals_liga": 12,
+      "goals_liga": 17,
       "assists_liga": 3,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -13120,14 +13120,14 @@ var INITIAL_LMI_DATA = {
         "clubnacional": {
           "teamId": "clubnacional",
           "teamName": "Club Nacional",
-          "goals": 12,
-          "assists": 3,
-          "goals_liga": 12,
+          "goals_liga": 17,
           "assists_liga": 3,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
-          "assists_estelar": 0
+          "assists_estelar": 0,
+          "goals": 17,
+          "assists": 3
         }
       }
     },
