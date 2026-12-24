@@ -1,6 +1,7 @@
 /* Shared season configuration. League fixtures retain their existing oro/plata keys. */
 (function (root) {
   const api = {
+    baja: (data, id) => (data?.seasonConfig?.withdrawnTeams || []).includes(id),
     title: data => String(data?.season || data?.webConfig?.seasonTitle || 'Temporada'),
     unified: data => data?.seasonConfig?.format === 'unified',
     division(data, key) { return key === 'oro' && this.unified(data) ? 'Liga unificada' : key === 'oro' ? 'División Oro' : key === 'plata' ? 'División Plata' : key; },
