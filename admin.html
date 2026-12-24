@@ -20,6 +20,7 @@
     }
   </script>
   <link rel="stylesheet" href="actividad.css?v=20261213-completo">
+  <link rel="stylesheet" href="mesa_partido.css?v=1">
 </head>
 <body>
 
@@ -589,6 +590,7 @@
               <button class="btn btn-secondary" id="btn-advance-match-studio" style="padding: 0.85rem 1.25rem; font-size: 0.95rem; display: none;" title="Pasar equipo a la siguiente fase sin rival asignado o por W.O.">
                 <i class="fa-solid fa-forward-step" style="color: #38bdf8;"></i> Pase Directo / Sin Rival
               </button>
+              <button type="button" class="btn btn-secondary" id="btn-mesa-match-admin" style="padding:0.85rem 1.2rem;border-color:#d97706;color:#fbbf24;"><i class="fa-solid fa-gavel"></i> Mesa administrativa</button>
               <button class="btn btn-secondary" id="btn-anular-match-admin" onclick="AdminApp.anularCurrentMatch()" style="padding: 0.85rem 1.4rem; font-size: 0.95rem; font-weight: 800; background: rgba(239, 68, 68, 0.15); border: 1.5px solid rgba(239, 68, 68, 0.5); color: #f87171;" title="Anular partido: se registra como jugado para ambos equipos pero no suma puntos">
                 <i class="fa-solid fa-ban"></i> Anular Partido
               </button>
@@ -3913,13 +3915,14 @@
   <div class="toast-box" id="toast-box"></div>
 
   <!-- Application Logic with cache-busting -->
-  <script src="season.js?v=20261213-archivo"></script>
-  <script src="actividad.js?v=20261214-plazo-fijo"></script>
+  <script src="season.js?v=mesas-bajas-v1"></script>
+  <script src="actividad.js?v=mesas-bajas-v1"></script>
   <script src="actividad_ui.js?v=20261214-plazo-fijo"></script>
   <script src="actividad_admin.js?v=20261213-actividad-completo"></script>
-  <script src="data.js?v=1798081324"></script>
+  <script src="data.js?v=1798083017"></script>
   <script src="config.local.js"></script>
   <script src="src/data-provider.js"></script>
-  <script src="admin.js?v=1798081324"></script>
+  <script src="admin.js?v=1798083017"></script>
+  <script src="mesa_partido.js?v=1"></script>
 </body>
 </html>

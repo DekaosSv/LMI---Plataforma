@@ -3791,6 +3791,8 @@ function calculateStandings(division) {
 
   // Sort by PTS desc, DG desc, GF desc, Name asc
   list.sort((a, b) => {
+      const bajas = Number(LMISeason.baja(lmiData, a.team.id)) - Number(LMISeason.baja(lmiData, b.team.id));
+      if (['oro','plata'].includes(division)) { if (bajas) return bajas; }
     if (b.pts !== a.pts) return b.pts - a.pts;
     if (b.dg !== a.dg) return b.dg - a.dg;
     if (b.gf !== a.gf) return b.gf - a.gf;
@@ -3881,7 +3883,7 @@ function renderWebStandings() {
         <td style="padding: 0.85rem 1rem; text-align: left;">
           <div style="display: flex; align-items: center; gap: 0.75rem;">
             <img src="${escapeHTML(item.team.logo)}" alt="${escapeHTML(item.team.name)}" style="width: 28px; height: 28px; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));" onerror="this.onerror=null;this.src='Logos Equipos/default.png'">
-            <span style="font-weight: 700; font-size: 0.95rem; color: var(--text-primary);">${escapeHTML(item.team.name)}</span>
+            <span style="font-weight: 700; font-size: 0.95rem; color: var(--text-primary);">${escapeHTML(item.team.name)}${LMISeason.baja(lmiData,item.team.id) ? ' <small style="color:#b45309;">(Baja)</small>' : ''}</span>
           </div>
         </td>
         <td style="padding: 0.85rem 0.75rem; text-align: center; font-weight: 600; color: var(--text-secondary);">${item.pj}</td>

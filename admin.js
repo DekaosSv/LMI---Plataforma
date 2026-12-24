@@ -2141,6 +2141,8 @@ const AdminApp = {
     const list = Object.values(stats);
     list.forEach(item => { item.dg = item.gf - item.gc; });
     list.sort((a, b) => {
+      const bajas = Number(LMISeason.baja(this.data, a.team.id)) - Number(LMISeason.baja(this.data, b.team.id));
+      if (['oro','plata'].includes(division)) { if (bajas) return bajas; }
       if (b.pts !== a.pts) return b.pts - a.pts;
       if (b.dg !== a.dg) return b.dg - a.dg;
       if (b.gf !== a.gf) return b.gf - a.gf;
@@ -2288,7 +2290,7 @@ const AdminApp = {
           <td style="padding: 0.65rem 0.85rem; text-align: left;">
             <div style="display: flex; align-items: center; gap: 0.65rem;">
               <img src="${this.escape(item.team.logo || 'Logos Equipos/default.png')}" alt="${this.escape(item.team.name)}" style="width: 26px; height: 26px; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));" onerror="this.onerror=null;this.src='Logos Equipos/default.png'">
-              <span style="font-weight: 800; font-size: 0.92rem; color: #ffffff;">${this.escape(item.team.name)}</span>
+              <span style="font-weight: 800; font-size: 0.92rem; color: #ffffff;">${this.escape(item.team.name)}${LMISeason.baja(this.data,item.team.id) ? ' <small style="color:#fbbf24;">(Baja)</small>' : ''}</span>
               ${extraGroup}
             </div>
           </td>
@@ -3077,6 +3079,18 @@ const AdminApp = {
     const t1Id = document.getElementById('match-team1-select')?.value;
     const t2Id = document.getElementById('match-team2-select')?.value;
 
+    const competition = document.getElementById('match-competition')?.value;
+    const selectedId = document.getElementById('match-fixture-item-select')?.value;
+    const savedMatch = (this.data.fixtures?.[competition] || []).flatMap(r => r.matches || []).find(m => m.id === selectedId);
+    if (savedMatch?.tipoResolucion?.startsWith('mesa_') && savedMatch.team1Id === t1Id && savedMatch.team2Id === t2Id && Number(savedMatch.score1) === s1 && Number(savedMatch.score2) === s2 && this.matchEvents.length === 0) {
+      alertBox.style.display = 'block';
+      alertBox.style.background = 'rgba(245,158,11,0.12)';
+      alertBox.style.border = '1px solid rgba(245,158,11,0.4)';
+      alertBox.style.color = '#fbbf24';
+      alertBox.textContent = 'Mesa administrativa registrada: este resultado no genera goleadores ni asistidores.';
+      return;
+    }
+
     let t1Goals = 0;
     let t2Goals = 0;
 
@@ -3816,15 +3830,17 @@ const AdminApp = {
     tbody.innerHTML = '';
     const filterVal = filterSelect ? filterSelect.value : 'all';
     const authorVal = authorSelect ? authorSelect.value : 'all';
-    let matches = this.data.matchHistory || [];
+    const fechaRegistro = m => Number(m.timestamp) || Date.parse(m.updatedAt || m.registeredAt || m.date || '') || 0;
+    let matches = [...(this.data.matchHistory || [])].sort((a,b) => fechaRegistro(b)-fechaRegistro(a));
+    const esAdministrador = m => !m.registeredBy || ['Administrador Principal','Administrador local'].includes(m.registeredBy);
     
     if (filterVal !== 'all') {
       matches = matches.filter(m => m.competition === filterVal);
     }
     if (authorVal === 'delegates') {
-      matches = matches.filter(m => m.registeredBy && m.registeredBy !== 'Administrador Principal');
+      matches = matches.filter(m => !esAdministrador(m));
     } else if (authorVal === 'admin') {
-      matches = matches.filter(m => !m.registeredBy || m.registeredBy === 'Administrador Principal');
+      matches = matches.filter(esAdministrador);
     }
     if (badge) badge.textContent = `${matches.length} partidos`;
 
@@ -3834,7 +3850,7 @@ const AdminApp = {
     }
 
     const compLabels = {
-      'oro': '<span style="color: var(--lmi-gold); font-weight: 800;"><i class="fa-solid fa-trophy"></i> Div. Oro</span>',
+      'oro': `<span style="color: var(--lmi-gold); font-weight: 800;"><i class="fa-solid fa-trophy"></i> ${LMISeason.division(this.data,'oro')}</span>`,
       'plata': '<span style="color: #cbd5e1; font-weight: 800;"><i class="fa-solid fa-medal"></i> Div. Plata</span>',
       'liga': '<span style="color: #60a5fa; font-weight: 700;">Liga LMI</span>',
       'champions': '<span style="color: #38bdf8; font-weight: 700;"><i class="fa-solid fa-star"></i> Champions (Liga)</span>',
@@ -3844,23 +3860,31 @@ const AdminApp = {
 
     matches.forEach(m => {
       const compBadge = compLabels[m.competition] || m.competition;
-      const phaseBadge = m.phase ? ` <span style="font-size: 0.75rem; color: var(--text-muted);">(${this.escape(m.phase)})</span>` : '';
+      const phase = m.phase || (m.jornada != null ? `Jornada ${m.jornada}` : '');
+      const phaseBadge = phase ? ` <span style="font-size: 0.75rem; color: var(--text-muted);">(${this.escape(phase)})</span>` : '';
+      const logo1 = m.team1Logo || this.getTeamById(m.team1Id)?.logo || '';
+      const logo2 = m.team2Logo || this.getTeamById(m.team2Id)?.logo || '';
       
-      const eventsSummary = (m.events && m.events.length > 0)
+      const esMesa = ['mesa_local','mesa_visitante'].includes(m.tipoResolucion);
+      const resolucion = esMesa ? `Mesa administrativa · ${m.tipoResolucion === 'mesa_local' ? 'local' : 'visitante'}` : m.tipoResolucion === 'doble_derrota' ? 'Doble derrota administrativa' : '';
+      const fecha = m.date && !m.date.includes('T') ? m.date : fechaRegistro(m) ? new Date(fechaRegistro(m)).toLocaleString('es-MX', {dateStyle:'medium',timeStyle:'short'}) : '';
+      const eventsSummary = esMesa || m.tipoResolucion === 'doble_derrota'
+        ? `<span style="color:#fbbf24;font-weight:700;">${this.escape(resolucion)}</span><br><span>Motivo: ${this.escape(m.motivoResolucion || 'No especificado')}</span><br><span style="color:var(--text-muted);">Sin goles ni asistencias individuales</span>`
+        : (m.events && m.events.length > 0)
         ? m.events.map(ev => `${ev.type === 'gol' ? '⚽' : '🎯'} <strong>${this.escape(ev.playerName)}</strong> (${ev.count})`).join(', ')
         : '<span style="color: var(--text-muted); font-size: 0.8rem;">Sin goleadores registrados</span>';
 
       const tr = document.createElement('tr');
       tr.innerHTML = `
         <td>${compBadge}${phaseBadge}</td>
-        <td style="color: var(--text-muted); font-size: 0.82rem; white-space: nowrap;">${this.escape(m.date || '')}</td>
+        <td style="color: var(--text-muted); font-size: 0.82rem; white-space: nowrap;">${this.escape(fecha)}</td>
         <td>
           <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 700;">
-            ${m.team1Logo ? `<img src="${this.escape(m.team1Logo)}" style="width: 20px; height: 20px; object-fit: contain;">` : ''}
-            <span>${this.escape(m.team1Name)}</span>
+            ${logo1 ? `<img src="${this.escape(logo1)}" style="width: 20px; height: 20px; object-fit: contain;">` : ''}
+            <span>${this.escape(m.team1Name || this.getTeamById(m.team1Id)?.name || m.team1Id)}</span>
             <span style="color: var(--text-muted); font-size: 0.8rem;">vs</span>
-            ${m.team2Logo ? `<img src="${this.escape(m.team2Logo)}" style="width: 20px; height: 20px; object-fit: contain;">` : ''}
-            <span>${this.escape(m.team2Name)}</span>
+            ${logo2 ? `<img src="${this.escape(logo2)}" style="width: 20px; height: 20px; object-fit: contain;">` : ''}
+            <span>${this.escape(m.team2Name || this.getTeamById(m.team2Id)?.name || m.team2Id)}</span>
           </div>
         </td>
         <td style="text-align: center; font-weight: 900; font-size: 1.15rem; color: ${m.annulled ? '#f87171' : 'var(--lmi-gold)'}; white-space: nowrap;">
@@ -3881,7 +3905,7 @@ const AdminApp = {
   },
 
   renderAuthorBadge(author, timeStr) {
-    const isDelegate = author && author !== 'Administrador Principal';
+    const isDelegate = author && !['Administrador Principal','Administrador local'].includes(author);
     const name = author || 'Administrador Principal';
     const dateFormatted = timeStr ? (timeStr.includes('T') ? new Date(timeStr).toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' }) : timeStr) : '';
     if (isDelegate) {
