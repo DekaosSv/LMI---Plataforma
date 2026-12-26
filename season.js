@@ -1,8 +1,8 @@
 /* Shared season configuration. League fixtures retain their existing oro/plata keys. */
 (function (root) {
   const api = {
-    baja: (data, id) => (data?.seasonConfig?.withdrawnTeams || []).includes(id),
     title: data => String(data?.season || data?.webConfig?.seasonTitle || 'Temporada'),
+    baja: (data, id) => (data?.seasonConfig?.withdrawnTeams || []).includes(id),
     unified: data => data?.seasonConfig?.format === 'unified',
     division(data, key) { return key === 'oro' && this.unified(data) ? 'Liga unificada' : key === 'oro' ? 'División Oro' : key === 'plata' ? 'División Plata' : key; },
     reset(source, title, format, participants, assignments) {
@@ -13,6 +13,16 @@
       if (ids.size < 2 || (format === 'divisions' && ['oro', 'plata'].some(div => participants.filter(id => assignments[id] === div).length < 2))) throw new Error('Selecciona al menos dos clubes por liga o división.');
       if (format === 'divisions' && participants.some(id => !['oro', 'plata'].includes(assignments[id]))) throw new Error('Asigna una división a cada participante.');
       const data = JSON.parse(JSON.stringify(source));
+      data.actividadTemporadas = data.actividadTemporadas || {};
+      if (source.season !== title.trim()) {
+        data.actividadTemporadas[source.season] = JSON.parse(JSON.stringify({
+          season: source.season, teams: source.teams, seasonConfig: source.seasonConfig,
+          fixtures: source.fixtures || {}, copaEstelarMatches: source.copaEstelarMatches || [],
+          championsLeagueMatches: source.championsLeagueMatches || [],
+          actividadConfig: source.actividadConfig || {}, actividadEstado: source.actividadEstado || {},
+          players: [], archivada: true
+        }));
+      }
       data.season = title.trim();
       data.webConfig = data.webConfig || {};
       data.webConfig.seasonTitle = data.season;
@@ -56,7 +66,7 @@
       const title = this.title(data);
       const short = title.replace(/^Temporada\s*/i, 'T');
       const unified = this.unified(data);
-      const protectedSelector = '#view-market, #view-midseason-market, #view-ruleta, #modal-season-reset, #sec-sala-campeones, #sec-balon-oro, #view-trophies, #view-balon-oro, [data-preserve-history], script, style, textarea';
+      const protectedSelector = '#actividad-admin, #actividad-publica, #view-actividad, #view-market, #view-midseason-market, #view-ruleta, #modal-season-reset, #sec-sala-campeones, #sec-balon-oro, #view-trophies, #view-balon-oro, [data-preserve-history], script, style, textarea';
       const walker = document.createTreeWalker(scope === document ? document.body : scope, NodeFilter.SHOW_TEXT);
       let node;
       while (node = walker.nextNode()) {

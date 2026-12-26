@@ -15219,7 +15219,128 @@ var INITIAL_LMI_DATA = {
     }
   ],
   "copaEstelarMatches": [],
-  "championsLeagueMatches": [],
+  "championsLeagueMatches": [
+    {
+      "fase": "Octavos 1",
+      "team1": "1° Grupo A",
+      "score1": "",
+      "team2": "Mejor 3° #4",
+      "score2": "",
+      "estado": "Pendiente"
+    },
+    {
+      "fase": "Octavos 2",
+      "team1": "1° Grupo B",
+      "score1": "",
+      "team2": "Mejor 3° #3",
+      "score2": "",
+      "estado": "Pendiente"
+    },
+    {
+      "fase": "Octavos 3",
+      "team1": "1° Grupo C",
+      "score1": "",
+      "team2": "Mejor 3° #2",
+      "score2": "",
+      "estado": "Pendiente"
+    },
+    {
+      "fase": "Octavos 4",
+      "team1": "1° Grupo D",
+      "score1": "",
+      "team2": "Mejor 3° #1",
+      "score2": "",
+      "estado": "Pendiente"
+    },
+    {
+      "fase": "Octavos 5",
+      "team1": "1° Grupo E",
+      "score1": "",
+      "team2": "2° Grupo F",
+      "score2": "",
+      "estado": "Pendiente"
+    },
+    {
+      "fase": "Octavos 6",
+      "team1": "1° Grupo F",
+      "score1": "",
+      "team2": "2° Grupo E",
+      "score2": "",
+      "estado": "Pendiente"
+    },
+    {
+      "fase": "Octavos 7",
+      "team1": "2° Grupo A",
+      "score1": "",
+      "team2": "2° Grupo D",
+      "score2": "",
+      "estado": "Pendiente"
+    },
+    {
+      "fase": "Octavos 8",
+      "team1": "2° Grupo B",
+      "score1": "",
+      "team2": "2° Grupo C",
+      "score2": "",
+      "estado": "Pendiente"
+    },
+    {
+      "fase": "Cuartos 1",
+      "team1": "Ganador Octavos 1",
+      "score1": "",
+      "team2": "Ganador Octavos 2",
+      "score2": "",
+      "estado": "Pendiente"
+    },
+    {
+      "fase": "Cuartos 2",
+      "team1": "Ganador Octavos 3",
+      "score1": "",
+      "team2": "Ganador Octavos 4",
+      "score2": "",
+      "estado": "Pendiente"
+    },
+    {
+      "fase": "Cuartos 3",
+      "team1": "Ganador Octavos 5",
+      "score1": "",
+      "team2": "Ganador Octavos 6",
+      "score2": "",
+      "estado": "Pendiente"
+    },
+    {
+      "fase": "Cuartos 4",
+      "team1": "Ganador Octavos 7",
+      "score1": "",
+      "team2": "Ganador Octavos 8",
+      "score2": "",
+      "estado": "Pendiente"
+    },
+    {
+      "fase": "Semifinal 1",
+      "team1": "Ganador Cuartos 1",
+      "score1": "",
+      "team2": "Ganador Cuartos 2",
+      "score2": "",
+      "estado": "Pendiente"
+    },
+    {
+      "fase": "Semifinal 2",
+      "team1": "Ganador Cuartos 3",
+      "score1": "",
+      "team2": "Ganador Cuartos 4",
+      "score2": "",
+      "estado": "Pendiente"
+    },
+    {
+      "fase": "Final",
+      "team1": "Ganador Semifinal 1",
+      "score1": "",
+      "team2": "Ganador Semifinal 2",
+      "score2": "",
+      "estado": "Pendiente"
+    }
+  ],
   "rules": [
     {
       "category": "Reglamento de Renovaciones Temporada 10",
@@ -26680,7 +26801,350 @@ var INITIAL_LMI_DATA = {
       }
     ],
     "plata": [],
-    "champions": [],
+    "champions": [
+      {
+        "jornada": 1,
+        "name": "Jornada 1",
+        "type": "ida",
+        "restingTeams": [
+          {
+            "group": "Grupo C",
+            "teamId": "bocajuniors"
+          },
+          {
+            "group": "Grupo D",
+            "teamId": "fcbarcelona"
+          },
+          {
+            "group": "Grupo E",
+            "teamId": "como1907"
+          },
+          {
+            "group": "Grupo F",
+            "teamId": "borussiadortmund"
+          }
+        ],
+        "restingTeamId": "bocajuniors",
+        "matches": [
+          {
+            "id": "champions_j1_m1",
+            "jornada": 1,
+            "group": "Grupo A",
+            "team1Id": "olympiquelyon",
+            "team2Id": "clubuniversidaddechile",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j1_m2",
+            "jornada": 1,
+            "group": "Grupo A",
+            "team1Id": "intermilan",
+            "team2Id": "adodenhaag",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j1_m3",
+            "jornada": 1,
+            "group": "Grupo B",
+            "team1Id": "acmiln",
+            "team2Id": "staderennais",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j1_m4",
+            "jornada": 1,
+            "group": "Grupo B",
+            "team1Id": "cfestreladaamadora",
+            "team2Id": "liverpool",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j1_m5",
+            "jornada": 1,
+            "group": "Grupo C",
+            "team1Id": "fcbayernmunich",
+            "team2Id": "manchesterunited",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j1_m6",
+            "jornada": 1,
+            "group": "Grupo D",
+            "team1Id": "clubnacional",
+            "team2Id": "chelseafc",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j1_m7",
+            "jornada": 1,
+            "group": "Grupo E",
+            "team1Id": "arsenal",
+            "team2Id": "galatasaray",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j1_m8",
+            "jornada": 1,
+            "group": "Grupo F",
+            "team1Id": "psg",
+            "team2Id": "realmadrid",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          }
+        ]
+      },
+      {
+        "jornada": 2,
+        "name": "Jornada 2",
+        "type": "ida",
+        "restingTeams": [
+          {
+            "group": "Grupo C",
+            "teamId": "manchesterunited"
+          },
+          {
+            "group": "Grupo D",
+            "teamId": "chelseafc"
+          },
+          {
+            "group": "Grupo E",
+            "teamId": "galatasaray"
+          },
+          {
+            "group": "Grupo F",
+            "teamId": "realmadrid"
+          }
+        ],
+        "restingTeamId": "manchesterunited",
+        "matches": [
+          {
+            "id": "champions_j2_m1",
+            "jornada": 2,
+            "group": "Grupo A",
+            "team1Id": "intermilan",
+            "team2Id": "olympiquelyon",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j2_m2",
+            "jornada": 2,
+            "group": "Grupo A",
+            "team1Id": "clubuniversidaddechile",
+            "team2Id": "adodenhaag",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j2_m3",
+            "jornada": 2,
+            "group": "Grupo B",
+            "team1Id": "cfestreladaamadora",
+            "team2Id": "acmiln",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j2_m4",
+            "jornada": 2,
+            "group": "Grupo B",
+            "team1Id": "staderennais",
+            "team2Id": "liverpool",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j2_m5",
+            "jornada": 2,
+            "group": "Grupo C",
+            "team1Id": "fcbayernmunich",
+            "team2Id": "bocajuniors",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j2_m6",
+            "jornada": 2,
+            "group": "Grupo D",
+            "team1Id": "clubnacional",
+            "team2Id": "fcbarcelona",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j2_m7",
+            "jornada": 2,
+            "group": "Grupo E",
+            "team1Id": "arsenal",
+            "team2Id": "como1907",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j2_m8",
+            "jornada": 2,
+            "group": "Grupo F",
+            "team1Id": "psg",
+            "team2Id": "borussiadortmund",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          }
+        ]
+      },
+      {
+        "jornada": 3,
+        "name": "Jornada 3",
+        "type": "ida",
+        "restingTeams": [
+          {
+            "group": "Grupo C",
+            "teamId": "fcbayernmunich"
+          },
+          {
+            "group": "Grupo D",
+            "teamId": "clubnacional"
+          },
+          {
+            "group": "Grupo E",
+            "teamId": "arsenal"
+          },
+          {
+            "group": "Grupo F",
+            "teamId": "psg"
+          }
+        ],
+        "restingTeamId": "fcbayernmunich",
+        "matches": [
+          {
+            "id": "champions_j3_m1",
+            "jornada": 3,
+            "group": "Grupo A",
+            "team1Id": "olympiquelyon",
+            "team2Id": "adodenhaag",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j3_m2",
+            "jornada": 3,
+            "group": "Grupo A",
+            "team1Id": "clubuniversidaddechile",
+            "team2Id": "intermilan",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j3_m3",
+            "jornada": 3,
+            "group": "Grupo B",
+            "team1Id": "acmiln",
+            "team2Id": "liverpool",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j3_m4",
+            "jornada": 3,
+            "group": "Grupo B",
+            "team1Id": "staderennais",
+            "team2Id": "cfestreladaamadora",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j3_m5",
+            "jornada": 3,
+            "group": "Grupo C",
+            "team1Id": "bocajuniors",
+            "team2Id": "manchesterunited",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j3_m6",
+            "jornada": 3,
+            "group": "Grupo D",
+            "team1Id": "fcbarcelona",
+            "team2Id": "chelseafc",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j3_m7",
+            "jornada": 3,
+            "group": "Grupo E",
+            "team1Id": "como1907",
+            "team2Id": "galatasaray",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          },
+          {
+            "id": "champions_j3_m8",
+            "jornada": 3,
+            "group": "Grupo F",
+            "team1Id": "borussiadortmund",
+            "team2Id": "realmadrid",
+            "score1": null,
+            "score2": null,
+            "played": false,
+            "events": []
+          }
+        ]
+      }
+    ],
     "estelar": []
   },
   "matchHistory": [
@@ -34998,7 +35462,64 @@ var INITIAL_LMI_DATA = {
     },
     "showTeamBudgetCard": false
   },
-  "championsGroups": {},
+  "championsGroups": {
+    "Grupo A": {
+      "name": "Grupo A",
+      "size": 4,
+      "teams": [
+        "olympiquelyon",
+        "adodenhaag",
+        "intermilan",
+        "clubuniversidaddechile"
+      ]
+    },
+    "Grupo B": {
+      "name": "Grupo B",
+      "size": 4,
+      "teams": [
+        "acmiln",
+        "liverpool",
+        "cfestreladaamadora",
+        "staderennais"
+      ]
+    },
+    "Grupo C": {
+      "name": "Grupo C",
+      "size": 3,
+      "teams": [
+        "bocajuniors",
+        "manchesterunited",
+        "fcbayernmunich"
+      ]
+    },
+    "Grupo D": {
+      "name": "Grupo D",
+      "size": 3,
+      "teams": [
+        "fcbarcelona",
+        "chelseafc",
+        "clubnacional"
+      ]
+    },
+    "Grupo E": {
+      "name": "Grupo E",
+      "size": 3,
+      "teams": [
+        "como1907",
+        "galatasaray",
+        "arsenal"
+      ]
+    },
+    "Grupo F": {
+      "name": "Grupo F",
+      "size": 3,
+      "teams": [
+        "borussiadortmund",
+        "realmadrid",
+        "psg"
+      ]
+    }
+  },
   "teamBudgets": {
     "bayernleverkusen": {
       "excelName": "Bayern Leverkusen",
