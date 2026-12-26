@@ -318,7 +318,7 @@ function renderDashboard() {
   // Top Scorers Preview (Acumulado General)
   const scorersContainer = document.getElementById('dashboard-top-scorers');
   if (scorersContainer) {
-    const topPlayers = [...lmiData.players]
+    const topPlayers = lmiData.players.filter(p => publicRosterVisible(p.teamId))
       .filter(p => (p.goals || 0) > 0 && p.teamId !== 'vascodagama')
       .sort((a, b) => (b.goals || 0) - (a.goals || 0))
       .slice(0, 5);
@@ -378,7 +378,7 @@ function renderDashboard() {
   // Top Assists Preview (Acumulado General)
   const assistsContainer = document.getElementById('dashboard-top-assists');
   if (assistsContainer) {
-    const topAssists = [...lmiData.players]
+    const topAssists = lmiData.players.filter(p => publicRosterVisible(p.teamId))
       .filter(p => (p.assists || 0) > 0 && p.teamId !== 'vascodagama')
       .sort((a, b) => (b.assists || 0) - (a.assists || 0))
       .slice(0, 5);
@@ -565,7 +565,7 @@ function renderStats() {
     tournamentLabel = 'Champions League';
   }
 
-  const allPlayers = (lmiData && lmiData.players) ? lmiData.players : [];
+  const allPlayers = (lmiData && lmiData.players) ? lmiData.players.filter(p => publicRosterVisible(p.teamId)) : [];
   const allTeams = (lmiData && lmiData.teams) ? lmiData.teams : [];
 
   const getScorers = (filterDiv) => {
@@ -2030,7 +2030,7 @@ function loadTeamHub(teamId) {
   `;
 
   // Roster rendering (with 13 positions, TM and F.COM links)
-  const teamPlayers = lmiData.players.filter(p => p.teamId === teamId);
+  const teamPlayers = lmiData.players.filter(p => p.teamId === teamId && publicRosterVisible(p.teamId));
   if (!teamPlayers || teamPlayers.length === 0) {
     rosterTbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Sin jugadores registrados en plantilla.</td></tr>`;
   } else {
@@ -2400,10 +2400,10 @@ function isInLoanRenewalList(player, teamId) {
   return isLoanedForRenewal(player, teamId);
 }
 function renewalPlayers(teamId) {
-  return lmiData.players.filter(p => p.teamId === teamId && !isInLoanRenewalList(p, teamId));
+  return lmiData.players.filter(p => p.teamId === teamId && publicRosterVisible(p.teamId) && !isInLoanRenewalList(p, teamId));
 }
 function loanedRenewalPlayers(teamId) {
-  return lmiData.players.filter(p => p.teamId === teamId && isInLoanRenewalList(p, teamId));
+  return lmiData.players.filter(p => p.teamId === teamId && publicRosterVisible(p.teamId) && isInLoanRenewalList(p, teamId));
 }
 function renewalDisplayName(player, teamId) {
   return renewalDraft(teamId).loans[player.id] === 'promote'
@@ -2805,12 +2805,16 @@ function showToast(message, iconClass = "fa-info-circle") {
   }, 3500);
 }
 
+function publicRosterVisible(teamId) {
+  return !(lmiData.webConfig?.hiddenRosterTeamIds || []).includes(teamId);
+}
+
 // BUSCADOR BD ENGINE
 function initPlayerSearchUI() {
   const teamSel = document.getElementById('player-search-team-filter');
   if (!teamSel) return;
 
-  const hiddenSearchTeams = ['fctwente'];
+  const hiddenSearchTeams = ['fctwente', ...(lmiData.webConfig?.hiddenRosterTeamIds || [])];
   const activeTeams = lmiData.teams.filter(t => !t.hidden && !hiddenSearchTeams.includes(t.id));
   teamSel.innerHTML = `
     <option value="">Todos los Equipos</option>
@@ -2849,9 +2853,9 @@ function filterPlayersDatabase(resetLimit = true) {
   const selectedCardType = cardTypeFilter ? cardTypeFilter.value : '';
   const selectedSort = sortFilter ? sortFilter.value : 'name_asc';
 
-  const hiddenSearchTeams = ['fctwente'];
+  const hiddenSearchTeams = ['fctwente', ...(lmiData.webConfig?.hiddenRosterTeamIds || [])];
   let filtered = lmiData.players.filter(p => {
-    // Excluir jugadores de clubes ocultos en el buscador (FC Twente)
+    // Respetar las plantillas temporalmente ocultas de la web pública.
     if (hiddenSearchTeams.includes(p.teamId) || p.hidden) return false;
 
     // 1. Filtro de Posición
@@ -3540,13 +3544,36 @@ window.closeBalonOroLightbox = closeBalonOroLightbox;
 
 var currentWebDivision = 'oro';
 
+function championsParticipantCount() {
+  const groups = Object.values(lmiData?.championsGroups || {});
+  return groups.length ? new Set(groups.flatMap(g => g.teams || [])).size : (lmiData?.teams || []).filter(t => !t.hidden && t.division !== 'inactivo').length;
+}
+
+function updateChampionsFormatLabels() {
+  const groups = Object.values(lmiData?.championsGroups || {});
+  const rounds = lmiData?.fixtures?.champions || [];
+  const count = championsParticipantCount();
+  const sizes = {};
+  groups.forEach(g => { const size = (g.teams || []).length; sizes[size] = (sizes[size] || 0) + 1; });
+  const description = Object.entries(sizes).map(([size, n]) => `${n} ${n === 1 ? 'grupo' : 'grupos'} de ${size} clubes`).join(' y ');
+  const labels = {
+    'champions-format-tag': `Fase de Grupos Oficial • ${count} Clubes`,
+    'champions-format-description': `${description} (Total: ${count} equipos).${lmiData.championsQualificationConfig?.finalOnlyPair?.length === 2 ? ' ' + lmiData.championsQualificationConfig.finalOnlyPair.map(id => lmiData.teams.find(t => t.id === id)?.name || id).join(' y ') + ' solo podrán enfrentarse en la final si ambos clasifican y avanzan.' : ''}`,
+    'champions-format-count': `${count} CLUBES • ${groups.length} GRUPOS`,
+    'champions-rounds-count': String(rounds.length),
+    'champions-fixture-description': `Consulta los ${rounds.reduce((n, r) => n + (r.matches || []).length, 0)} enfrentamientos oficiales distribuidos en ${rounds.length} fechas.`
+  };
+  Object.entries(labels).forEach(([id, text]) => { const el = document.getElementById(id); if (el) el.textContent = text; });
+}
+
 function updateDynamicClubsCounts() {
+  updateChampionsFormatLabels();
   if (!lmiData || !lmiData.teams) return;
   const oroCount = lmiData.teams.filter(t => (t.division || 'oro') === 'oro' && !t.hidden).length;
   const plataCount = lmiData.teams.filter(t => t.division === 'plata' && !t.hidden && (!!lmiData.seasonConfig || t.id !== 'vascodagama')).length;
-  const championsCount = lmiData.teams.filter(t => !t.hidden && t.division !== 'inactivo' && (!!lmiData.seasonConfig || t.id !== 'vascodagama')).length;
-  const estelarCount = championsCount;
-  const totalCount = championsCount;
+  const championsCount = championsParticipantCount();
+  const estelarCount = lmiData.teams.filter(t => !t.hidden && t.division !== 'inactivo').length;
+  const totalCount = estelarCount;
 
   // Header division bar
   const lblBarOro = document.getElementById('lbl-bar-count-oro');
@@ -3619,7 +3646,7 @@ function switchWebDivision(div) {
 
   const oroCount = (lmiData && lmiData.teams) ? lmiData.teams.filter(t => (t.division || 'oro') === 'oro' && !t.hidden).length : 11;
   const plataCount = (lmiData && lmiData.teams) ? lmiData.teams.filter(t => t.division === 'plata' && !t.hidden && (!!lmiData.seasonConfig || t.id !== 'vascodagama')).length : 13;
-  const championsCount = (lmiData?.teams || []).filter(t => !t.hidden && t.division !== 'inactivo').length;
+  const championsCount = championsParticipantCount();
 
   const tabsConfig = [
     { el: tabOro, id: 'oro', bg: '#fef3c7', border: '#d97706', color: '#92400e', shadow: '0 2px 8px rgba(217, 119, 6, 0.2)' },

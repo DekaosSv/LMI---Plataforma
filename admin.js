@@ -2490,6 +2490,7 @@ const AdminApp = {
 
   async generateChampionsPlayoffs() {
     if (!this.data || !this.data.teams || !this.data.fixtures || !this.data.fixtures.champions) return;
+    if (this.data.championsQualificationConfig?.finalOnlyPair?.length === 2) return await this.syncDynamicGroupQualifiersToKnockout();
     if (!confirm('¿Deseas sincronizar los 16 clubes clasificados a los Octavos de Final de la UEFA Champions League (los 2 primeros de cada grupo + los 4 mejores terceros)?\\n\\nEsto calculará las posiciones de los 6 grupos y armará las llaves oficiales de Octavos de Final.')) {
       return;
     }
@@ -11290,6 +11291,22 @@ const AdminApp = {
     this.showToast(`¡Torneo ${compNames[plan.comp]} generado con éxito (${plan.teams.length} clubes, ${plan.fixtures.length} fechas y ${plan.totalKoMatches} llaves)!`, 'success');
   },
 
+  separateChampionsFinalists(qualifiedNames) {
+    const names = [...qualifiedNames];
+    const ids = this.data?.championsQualificationConfig?.finalOnlyPair || [];
+    if (ids.length !== 2 || names.length < 2 || (names.length & (names.length - 1)) !== 0) return names;
+    const protectedNames = ids.map(id => this.data.teams.find(t => t.id === id)?.name);
+    if (protectedNames.some(name => !name)) return names;
+    const [a, b] = protectedNames.map(name => names.indexOf(name));
+    if (a < 0 || b < 0) return names;
+    const half = names.length / 2;
+    if (Math.floor(a / half) === Math.floor(b / half)) {
+      const opposite = (b + half) % names.length;
+      [names[b], names[opposite]] = [names[opposite], names[b]];
+    }
+    return names;
+  },
+
   async syncDynamicGroupQualifiersToKnockout(skipConfirm = false) {
     if (!this.data || !this.data.championsGroups || !this.data.fixtures || !this.data.fixtures.champions) {
       this.showToast('No hay grupos activos de Champions League configurados.', 'error');
@@ -11415,7 +11432,7 @@ const AdminApp = {
       pairedNames.push(qualifiedPool[qualifiedPool.length - 1 - i]);
     }
 
-    this.data.championsLeagueMatches = this.generateDynamicKnockoutBracket(pairedNames, koLegsSel, String(targetKoSize));
+    this.data.championsLeagueMatches = this.generateDynamicKnockoutBracket(this.separateChampionsFinalists(pairedNames), koLegsSel, String(targetKoSize));
     this.markDirty();
     await this.saveData(true);
     this.onCompetitionChange();
