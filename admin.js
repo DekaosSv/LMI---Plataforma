@@ -1980,6 +1980,124 @@ const AdminApp = {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   },
 
+  async createChampionsGroupsCanvas() {
+    const groups = Object.entries(this.data?.championsGroups || {});
+    if (!groups.length || !groups.some(([, g]) => g.teams?.length)) {
+      throw new Error('Primero genera y guarda los grupos de Champions.');
+    }
+    const width = 1600, margin = 64, gap = 28, columns = 3;
+    const rowHeight = 92, cardHeader = 84, cardPadding = 20;
+    const rows = Math.ceil(groups.length / columns);
+    const maxTeams = Math.max(...groups.map(([, g]) => (g.teams || []).length));
+    const cardHeight = cardHeader + maxTeams * rowHeight + cardPadding;
+    const headerHeight = 234, footerHeight = 98;
+    const height = headerHeight + rows * cardHeight + (rows - 1) * gap + footerHeight;
+    const canvas = document.createElement('canvas');
+    canvas.width = width; canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Tu navegador no permite generar la imagen.');
+    if (document.fonts?.ready) await document.fonts.ready;
+    const background = ctx.createLinearGradient(0, 0, width, height);
+    background.addColorStop(0, '#06152e'); background.addColorStop(1, '#103b69');
+    ctx.fillStyle = background; ctx.fillRect(0, 0, width, height);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(margin, 52, 64, 6);
+    ctx.font = '700 23px Arial'; ctx.fillText('LIGA MÁSTER INTERNACIONAL', margin, 102);
+    ctx.fillStyle = '#ffffff'; ctx.font = '900 48px Arial';
+    ctx.fillText('UEFA CHAMPIONS LEAGUE', margin, 162);
+    const season = String(this.data.season || 'Temporada');
+    ctx.fillStyle = '#facc15'; ctx.font = '700 26px Arial'; ctx.textAlign = 'right';
+    ctx.fillText(season, width - margin, 100, 520);
+    ctx.fillStyle = '#b9d4ee'; ctx.font = '400 24px Arial'; ctx.textAlign = 'left';
+    const teamCount = new Set(groups.flatMap(([, g]) => g.teams || [])).size;
+    ctx.fillText(`FASE DE GRUPOS  •  ${groups.length} GRUPOS  •  ${teamCount} CLUBES`, margin, 205);
+
+    const teams = new Map((this.data.teams || []).map(t => [t.id, t]));
+    const logoEntries = await Promise.all([...new Set(groups.flatMap(([, g]) => g.teams || []))].map(async id => {
+      const logo = teams.get(id)?.logo;
+      if (!logo) return [id, null];
+      const image = await new Promise(resolve => {
+        const img = new Image(); img.crossOrigin = 'anonymous';
+        let timer;
+        const finish = value => { clearTimeout(timer); img.onload = null; img.onerror = null; resolve(value); };
+        img.onload = () => finish(img.naturalWidth ? img : null);
+        img.onerror = () => finish(null);
+        timer = setTimeout(() => finish(null), 5000);
+        img.src = logo;
+      });
+      return [id, image];
+    }));
+    const logos = new Map(logoEntries);
+    const cardWidth = (width - 2 * margin - (columns - 1) * gap) / columns;
+    groups.forEach(([key, group], index) => {
+      const x = margin + (index % columns) * (cardWidth + gap);
+      const y = headerHeight + Math.floor(index / columns) * (cardHeight + gap);
+      ctx.fillStyle = '#0a213f'; ctx.fillRect(x, y, cardWidth, cardHeight);
+      ctx.strokeStyle = '#2d5b84'; ctx.lineWidth = 2; ctx.strokeRect(x, y, cardWidth, cardHeight);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(x, y, cardWidth, 5);
+      ctx.font = '700 28px Arial'; ctx.fillStyle = '#ffffff';
+      ctx.fillText(String(group.name || key).toUpperCase(), x + 24, y + 51, cardWidth - 145);
+      ctx.textAlign = 'right'; ctx.fillStyle = '#8eb8dc'; ctx.font = '400 19px Arial';
+      ctx.fillText(`${(group.teams || []).length} clubes`, x + cardWidth - 24, y + 49);
+      ctx.textAlign = 'left';
+      (group.teams || []).forEach((id, teamIndex) => {
+        const team = teams.get(id);
+        const top = y + cardHeader + teamIndex * rowHeight;
+        if (teamIndex % 2 === 0) { ctx.fillStyle = '#102d4d'; ctx.fillRect(x + 12, top, cardWidth - 24, rowHeight); }
+        const logo = logos.get(id);
+        if (logo) {
+          ctx.fillStyle = '#f1f7fc'; ctx.beginPath(); ctx.arc(x + 56, top + rowHeight / 2, 34, 0, Math.PI * 2); ctx.fill();
+          const scale = Math.min(58 / logo.naturalWidth, 58 / logo.naturalHeight);
+          const w = logo.naturalWidth * scale, h = logo.naturalHeight * scale;
+          ctx.drawImage(logo, x + 27 + (58 - w) / 2, top + (rowHeight - h) / 2, w, h);
+        } else {
+          ctx.fillStyle = '#28577d'; ctx.beginPath(); ctx.arc(x + 56, top + rowHeight / 2, 26, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#ffffff'; ctx.font = '700 23px Arial'; ctx.textAlign = 'center';
+          ctx.fillText(String(team?.name || id).charAt(0), x + 56, top + rowHeight / 2 + 8); ctx.textAlign = 'left';
+        }
+        // Wrap long club names into two lines without truncating them.
+        const name = String(team?.name || id), maxWidth = cardWidth - 125;
+        ctx.font = '700 23px Arial'; ctx.fillStyle = '#f0f7ff';
+        const words = name.split(/\s+/); const lines = []; let line = '';
+        words.forEach(word => {
+          const candidate = line ? `${line} ${word}` : word;
+          if (line && ctx.measureText(candidate).width > maxWidth) { lines.push(line); line = word; }
+          else line = candidate;
+        });
+        if (line) lines.push(line);
+        const visibleLines = lines.length > 2 ? [lines[0], lines.slice(1).join(' ')] : lines;
+        visibleLines.forEach((text, i) => ctx.fillText(text, x + 106, top + rowHeight / 2 + 8 + (i - (visibleLines.length - 1) / 2) * 28, maxWidth));
+      });
+    });
+    ctx.fillStyle = '#8eb8dc'; ctx.font = '400 20px Arial';
+    ctx.fillText('LMI • GRUPOS OFICIALES', margin, height - 40);
+    ctx.textAlign = 'right'; ctx.fillText(season, width - margin, height - 40); ctx.textAlign = 'left';
+    return canvas;
+  },
+
+  async exportChampionsGroupsImage() {
+    const button = document.getElementById('btn-export-champions-groups');
+    if (button?.disabled) return;
+    const original = button?.innerHTML;
+    if (button) { button.disabled = true; button.textContent = 'Generando imagen…'; }
+    try {
+      const canvas = await this.createChampionsGroupsCanvas();
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      if (!blob) throw new Error('No se pudo crear el archivo PNG.');
+      const url = URL.createObjectURL(blob), link = document.createElement('a');
+      link.href = url;
+      const season = String(this.data.season || 'Temporada').replace(/[^\p{L}\p{N}]+/gu, '_');
+      link.download = `LMI_Champions_Grupos_${season}.png`;
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      this.showToast('Grupos de Champions descargados en una sola imagen PNG.', 'success');
+    } catch (error) {
+      console.error('Error exportando grupos Champions:', error);
+      this.showToast(error.message || 'No se pudo exportar la imagen.', 'error');
+    } finally {
+      if (button) { button.disabled = false; button.innerHTML = original; }
+    }
+  },
+
   async exportChampionsAdminImage() {
     const phaseFilter = document.getElementById('champions-phase-filter-admin')?.value || 'all';
     this.renderChampionsAdminBracket(phaseFilter);
