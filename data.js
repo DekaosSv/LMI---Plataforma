@@ -81038,7 +81038,8 @@ var INITIAL_LMI_DATA = {
     "withdrawnTeams": [
       "ajaxdeamsterdam",
       "juventus",
-      "cfestreladaamadora"
+      "cfestreladaamadora",
+      "intermiamicf"
     ]
   },
   "actividadEstado": {

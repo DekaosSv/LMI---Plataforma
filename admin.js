@@ -731,7 +731,7 @@ const AdminApp = {
           id: `ev_${Date.now()}_${idx}`,
           playerId: ev.playerId,
           teamId: ev.teamId || this.getPlayerById(ev.playerId)?.teamId || '',
-          type: (ev.type === 'asistencia' || ev.type === 'assist') ? 'asistencia' : 'gol',
+          type: ev.type === 'autogol' ? 'autogol' : (ev.type === 'asistencia' || ev.type === 'assist') ? 'asistencia' : 'gol',
           count: parseInt(ev.count, 10) || 1
         }));
       }
@@ -827,7 +827,7 @@ const AdminApp = {
         id: `ev_${Date.now()}_${idx}`,
         playerId: ev.playerId,
         teamId: ev.teamId || this.getPlayerById(ev.playerId)?.teamId || foundMatch.team1Id,
-        type: (ev.type === 'asistencia' || ev.type === 'assist') ? 'asistencia' : 'gol',
+        type: ev.type === 'autogol' ? 'autogol' : (ev.type === 'asistencia' || ev.type === 'assist') ? 'asistencia' : 'gol',
         count: parseInt(ev.count, 10) || 1
       }));
     }
@@ -3036,7 +3036,7 @@ const AdminApp = {
     const isDuplicate = this.matchEvents.some(e => e.id !== evId && e.playerId === newPlayerId && e.type === ev.type);
     if (isDuplicate) {
       const p = this.getPlayerById(newPlayerId);
-      this.showToast(`⚠️ El jugador ${p ? p.name : ''} ya tiene una fila de ${ev.type === 'gol' ? 'gol' : 'asistencia'}. Incrementa la cantidad en esa fila en lugar de agregar otra.`, 'warning');
+      this.showToast(`⚠️ El jugador ${p ? p.name : ''} ya tiene una fila de ${ev.type === 'autogol' ? 'autogol' : ev.type === 'gol' ? 'gol' : 'asistencia'}. Incrementa la cantidad en esa fila en lugar de agregar otra.`, 'warning');
     }
 
     ev.playerId = newPlayerId;
@@ -3127,9 +3127,10 @@ const AdminApp = {
       let html = '';
       teamEvents.forEach(ev => {
         const isGol = ev.type === 'gol';
-        const typeBadgeBg = isGol ? 'rgba(56, 189, 248, 0.15)' : 'rgba(167, 139, 250, 0.15)';
-        const typeBadgeColor = isGol ? '#38bdf8' : '#a78bfa';
-        const typeIcon = isGol ? 'fa-futbol' : 'fa-hands-clapping';
+        const isOwn = ev.type === 'autogol';
+        const typeBadgeBg = isOwn ? 'rgba(251,191,36,0.15)' : isGol ? 'rgba(56, 189, 248, 0.15)' : 'rgba(167, 139, 250, 0.15)';
+        const typeBadgeColor = isOwn ? '#fbbf24' : isGol ? '#38bdf8' : '#a78bfa';
+        const typeIcon = isOwn ? 'fa-arrow-turn-down' : isGol ? 'fa-futbol' : 'fa-hands-clapping';
         const isDuplicate = duplicateKeys.has(`${ev.playerId}_${ev.type}`);
 
         html += `
@@ -3138,11 +3139,12 @@ const AdminApp = {
               <!-- Badge de Tipo: Gol o Asistencia -->
               <div style="display: flex; align-items: center; gap: 0.3rem;">
                 <span style="background: ${typeBadgeBg}; color: ${typeBadgeColor}; padding: 0.25rem 0.5rem; border-radius: 6px; font-weight: 800; font-size: 0.75rem; display: inline-flex; align-items: center; gap: 0.25rem;">
-                  <i class="fa-solid ${typeIcon}"></i> ${isGol ? 'GOL' : 'ASIST'}
+                  <i class="fa-solid ${typeIcon}"></i> ${isOwn ? 'AUTOGOL → RIVAL' : isGol ? 'GOL' : 'ASIST'}
                 </span>
                 <select class="form-select form-select-sm" style="font-size: 0.74rem; padding: 0.2rem 0.35rem; font-weight: 700;" onchange="AdminApp.updateAdminEventType('${ev.id}', this.value)">
                   <option value="gol" ${isGol ? 'selected' : ''}>Gol</option>
-                  <option value="asistencia" ${!isGol ? 'selected' : ''}>Asistencia</option>
+                  <option value="asistencia" ${ev.type === 'asistencia' ? 'selected' : ''}>Asistencia</option>
+                  <option value="autogol" ${isOwn ? 'selected' : ''}>Autogol (a favor del rival)</option>
                 </select>
               </div>
 
@@ -3214,11 +3216,12 @@ const AdminApp = {
     let t2Goals = 0;
 
     this.matchEvents.forEach(ev => {
-      if (ev.type === 'gol') {
+      if (ev.type === 'gol' || ev.type === 'autogol') {
         const pTeam = ev.teamId || this.getPlayerById(ev.playerId)?.teamId;
+        const scoringTeam = ev.type === 'autogol' ? (pTeam === t1Id ? t2Id : t1Id) : pTeam;
         const cnt = parseInt(ev.count, 10) || 1;
-        if (pTeam === t1Id) t1Goals += cnt;
-        else if (pTeam === t2Id) t2Goals += cnt;
+        if (scoringTeam === t1Id) t1Goals += cnt;
+        else if (scoringTeam === t2Id) t2Goals += cnt;
       }
     });
 
@@ -3343,6 +3346,7 @@ const AdminApp = {
         });
 
         const goles = teamEvents.filter(ev => ev.type === 'gol');
+        const autogoles = teamEvents.filter(ev => ev.type === 'autogol');
         const asistencias = teamEvents.filter(ev => ev.type === 'asistencia');
 
         let golesHtml = '<span style="color: #64748b; font-style: italic; font-size: 0.78rem;">Ninguno</span>';
@@ -3367,7 +3371,7 @@ const AdminApp = {
           <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(148, 163, 184, 0.15); border-radius: 8px; padding: 0.75rem;">
             <div style="font-weight: 800; font-size: 0.82rem; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.35rem; margin-bottom: 0.5rem;">
               ${teamName}
-            </div>
+            </div>${autogoles.length ? `<p style="color:#fbbf24">Autogoles a favor del rival: ${autogoles.map(ev=>`${this.escape(this.getPlayerById(ev.playerId)?.name || 'Jugador')} (${ev.count || 1})`).join(', ')} · No suman estadísticas.</p>` : ''}
             <div style="margin-bottom: 0.5rem;">
               <div style="font-size: 0.7rem; font-weight: 800; color: #38bdf8; text-transform: uppercase; margin-bottom: 0.2rem;">Goles:</div>
               ${golesHtml}
@@ -3505,7 +3509,7 @@ const AdminApp = {
         count: cnt
       });
 
-      if (autoStats && player) {
+      if (autoStats && player && ev.type !== 'autogol') {
         if (!player.statsByTeam) player.statsByTeam = {};
         if (evTeamId && !player.statsByTeam[evTeamId]) {
           player.statsByTeam[evTeamId] = {
@@ -3990,7 +3994,7 @@ const AdminApp = {
       const eventsSummary = esMesa || m.tipoResolucion === 'doble_derrota'
         ? `<span style="color:#fbbf24;font-weight:700;">${this.escape(resolucion)}</span><br><span>Motivo: ${this.escape(m.motivoResolucion || 'No especificado')}</span><br><span style="color:var(--text-muted);">Sin goles ni asistencias individuales</span>`
         : (m.events && m.events.length > 0)
-        ? m.events.map(ev => `${ev.type === 'gol' ? '⚽' : '🎯'} <strong>${this.escape(ev.playerName)}</strong> (${ev.count})`).join(', ')
+        ? m.events.map(ev => `${ev.type === 'autogol' ? '↪ Autogol (rival)' : ev.type === 'gol' ? '⚽' : '🎯'} <strong>${this.escape(ev.playerName)}</strong> (${ev.count})`).join(', ')
         : '<span style="color: var(--text-muted); font-size: 0.8rem;">Sin goleadores registrados</span>';
 
       const tr = document.createElement('tr');
@@ -4795,6 +4799,7 @@ const AdminApp = {
           </span>
         </td>
         <td style="text-align: right; white-space: nowrap;">
+          <button class="btn btn-secondary" style="padding:.35rem .65rem" onclick="AdminApp.showPlayerEventDetail('${p.id}')" title="Ver goles y asistencias por partido">Detalle</button>
           <button class="btn btn-secondary" style="padding: 0.35rem 0.65rem; font-size: 0.8rem; margin-right: 0.3rem;" onclick="AdminApp.openPlayerModal('${p.id}')" title="Editar Jugador">
             <i class="fa-solid fa-pen"></i>
           </button>
@@ -10385,7 +10390,7 @@ const AdminApp = {
           <td style="padding: 0.6rem 0.6rem;">
             <div style="display: flex; align-items: center; gap: 0.45rem;">
               <span class="badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; font-size: 0.68rem; font-weight: 800; min-width: 34px; text-align: center;">${p.position || 'JUG'}</span>
-              <span style="font-weight: 700; color: #fff; font-size: 0.88rem;">${p.name}</span>
+              <span style="font-weight: 700; color: #fff; font-size: 0.88rem;">${p.name}</span><button type="button" class="btn btn-secondary btn-sm" onclick="AdminApp.showPlayerEventDetail('${p.id}')">Detalle</button>
             </div>
           </td>
           <td style="padding: 0.6rem 0.6rem;">

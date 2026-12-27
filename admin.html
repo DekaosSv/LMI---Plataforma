@@ -21,6 +21,7 @@
   </script>
   <link rel="stylesheet" href="actividad.css?v=20261213-completo">
   <link rel="stylesheet" href="mesa_partido.css?v=1">
+  <link rel="stylesheet" href="admin_competicion.css?v=1">
 </head>
 <body>
 
@@ -529,7 +530,7 @@
                     </button>
                     <button type="button" class="btn btn-secondary btn-sm" onclick="AdminApp.addEventRowForTeam('team1', 'asistencia')" style="font-size: 0.76rem; padding: 0.35rem 0.65rem;" title="Añadir asistencia para el equipo local">
                       <i class="fa-solid fa-hands-clapping" style="color: #a78bfa;"></i> + Asistencia
-                    </button>
+                    </button><button type="button" class="btn btn-secondary btn-sm" onclick="AdminApp.addEventRowForTeam('team1', 'autogol')" title="El jugador de este club marca a favor del rival; no suma estadísticas">↪ + Autogol</button>
                   </div>
                 </div>
 
@@ -558,7 +559,7 @@
                     </button>
                     <button type="button" class="btn btn-secondary btn-sm" onclick="AdminApp.addEventRowForTeam('team2', 'asistencia')" style="font-size: 0.76rem; padding: 0.35rem 0.65rem;" title="Añadir asistencia para el equipo visitante">
                       <i class="fa-solid fa-hands-clapping" style="color: #a78bfa;"></i> + Asistencia
-                    </button>
+                    </button><button type="button" class="btn btn-secondary btn-sm" onclick="AdminApp.addEventRowForTeam('team2', 'autogol')" title="El jugador de este club marca a favor del rival; no suma estadísticas">↪ + Autogol</button>
                   </div>
                 </div>
 
@@ -3922,10 +3923,12 @@
   <script src="actividad.js?v=mesas-bajas-v1"></script>
   <script src="actividad_ui.js?v=20261214-plazo-fijo"></script>
   <script src="actividad_admin.js?v=20261213-actividad-completo"></script>
-  <script src="data.js?v=1798349094"></script>
+  <script src="data.js?v=1798350878"></script>
   <script src="config.local.js"></script>
   <script src="src/data-provider.js"></script>
-  <script src="admin.js?v=1798349094"></script>
+  <script src="admin.js?v=1798350878"></script>
   <script src="mesa_partido.js?v=1"></script>
+  <script src="historial_goles.js?v=admin-asistencias-v1"></script>
+  <script src="admin_competicion.js?v=1"></script>
 </body>
 </html>
