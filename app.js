@@ -524,7 +524,7 @@ function renderLeaderboardHTML(players, valueKey, label, emptyMsg, valueColor, s
           <div class="player-avatar" style="${avatarStyle}">${idx + 1}</div>
           ${teamLogo ? `<img src="${teamLogo}" class="team-logo" alt="${teamName}" style="width: 28px; height: 28px; object-fit: contain; flex-shrink: 0;" onerror="this.onerror=null;this.src='Logos Equipos/default.png'">` : ''}
           <div style="min-width: 0;">
-            <div class="player-name" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${valueKey.startsWith('goals') ? `<button type="button" class="goles-player-button" data-goles-player="${escapeHTML(String(p.id))}" data-goles-team="${escapeHTML(String(p.displayTeamId || p.teamId))}" data-goles-key="${escapeHTML(valueKey)}" data-goles-total="${Number(statCount)}" aria-label="Ver goles por partido de ${escapeHTML(p.name)}">${escapeHTML(p.name)}</button>` : escapeHTML(p.name)}</div>
+            <div class="player-name" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${(valueKey.startsWith('goals') || valueKey.startsWith('assists')) ? `<button type="button" class="goles-player-button" data-goles-player="${escapeHTML(String(p.id))}" data-goles-team="${escapeHTML(String(p.displayTeamId || p.teamId))}" data-goles-key="${escapeHTML(valueKey)}" data-goles-total="${Number(statCount)}" aria-label="Ver ${valueKey.startsWith('assists') ? 'asistencias' : 'goles'} por partido de ${escapeHTML(p.name)}">${escapeHTML(p.name)}</button>` : escapeHTML(p.name)}</div>
             <div class="player-meta" style="display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;">
               <span>${teamName}</span>
               ${transferNote}
@@ -4898,6 +4898,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!player) return;
     const teamId = button.dataset.golesTeam;
     const key = button.dataset.golesKey;
+    const isAssist = key.startsWith('assists_');
+    const singular = isAssist ? 'asistencia' : 'gol';
+    const plural = isAssist ? 'asistencias' : 'goles';
     const result = LMIGoles.detalle(lmiData, player.id, teamId, key, Number(button.dataset.golesTotal));
     const team = lmiData.teams.find(t => t.id === teamId);
     let dialog = document.getElementById('goles-player-dialog');
@@ -4914,8 +4917,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const date = new Date(p.fechaRegistro);
       return Number.isNaN(date.getTime()) ? 'Fecha no disponible' : date.toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
     };
+    dialog.className = `goles-dialog${isAssist ? ' asistencia-dialog' : ''}`;
     dialog.setAttribute('aria-labelledby', 'goles-player-title');
-    dialog.innerHTML = `<header class="goles-dialog-header"><div class="goles-player-identity">${team?.logo ? `<img class="goles-club-logo" src="${escapeHTML(team.logo)}" alt="">` : ''}<div><h2 id="goles-player-title">${escapeHTML(player.name)}</h2><p>${escapeHTML(team?.name || '')}</p><span class="goles-season">${escapeHTML(lmiData.season)}</span></div></div><button type="button" class="goles-close" aria-label="Cerrar detalle de goles">×</button></header><div class="goles-dialog-body"><div class="goles-total"><span class="goles-total-icon" aria-hidden="true">⚽</span><p><strong>${result.total}</strong> ${result.total === 1 ? 'gol' : 'goles'} en total</p></div><div class="goles-table-scroll"><table><thead><tr><th>Jornada</th><th>Fecha de registro</th><th>Rival</th><th>Marcador</th><th>Goles</th></tr></thead><tbody>${result.partidos.map(p => `<tr><td class="goles-jornada">${escapeHTML(String(p.jornada))}</td><td class="goles-fecha">${escapeHTML(fecha(p))}</td><td>${escapeHTML(p.rival)}</td><td class="goles-score">${escapeHTML(p.marcador)}</td><td class="goles-count"><span>${p.goles}</span></td></tr>`).join('') || '<tr><td colspan="5" class="goles-empty">Todavía no hay partidos registrados para este jugador.</td></tr>'}</tbody></table></div></div>`;
+    dialog.innerHTML = `<header class="goles-dialog-header"><div class="goles-player-identity">${team?.logo ? `<img class="goles-club-logo" src="${escapeHTML(team.logo)}" alt="">` : ''}<div><h2 id="goles-player-title">${escapeHTML(player.name)}</h2><p>${escapeHTML(team?.name || '')}</p><span class="goles-season">${escapeHTML(lmiData.season)}</span></div></div><button type="button" class="goles-close" aria-label="Cerrar detalle de ${plural}">×</button></header><div class="goles-dialog-body"><div class="goles-total"><span class="goles-total-icon" aria-hidden="true">${isAssist ? '🎯' : '⚽'}</span><p><strong>${result.total}</strong> ${result.total === 1 ? singular : plural} en total</p></div><div class="goles-table-scroll"><table><thead><tr><th aria-label="Jornada"><span class="goles-label-full">Jornada</span><span class="goles-label-short" aria-hidden="true">Jorn.</span></th><th>Fecha de registro</th><th>Rival</th><th>Marcador</th><th aria-label="${isAssist ? 'Asistencias' : 'Goles'}"><span class="goles-label-full">${isAssist ? 'Asistencias' : 'Goles'}</span><span class="goles-label-short" aria-hidden="true">${isAssist ? 'Asist.' : 'Goles'}</span></th></tr></thead><tbody>${result.partidos.map(p => `<tr><td class="goles-jornada">${escapeHTML(String(p.jornada))}</td><td class="goles-fecha">${escapeHTML(fecha(p))}</td><td>${escapeHTML(p.rival)}</td><td class="goles-score">${escapeHTML(p.marcador)}</td><td class="goles-count"><span>${p.cantidad ?? p.goles}</span></td></tr>`).join('') || '<tr><td colspan="5" class="goles-empty">Todavía no hay partidos registrados para este jugador.</td></tr>'}</tbody></table></div></div>`;
     dialog.querySelector('.goles-close').onclick = () => dialog.close();
     dialog.dataset.previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';

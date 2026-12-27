@@ -47,11 +47,29 @@
  .goles-dialog table { table-layout:fixed; font-size:.72rem; }
  .goles-dialog th,.goles-dialog td { padding:11px 4px; overflow-wrap:anywhere; }
  .goles-dialog th { font-size:.66rem; }
- .goles-dialog th:nth-child(1) { width:13%; }
+ .goles-dialog th:nth-child(1) { width:12%; }
  .goles-dialog th:nth-child(2) { width:25%; }
- .goles-dialog th:nth-child(3) { width:29%; }
- .goles-dialog th:nth-child(4) { width:21%; }
- .goles-dialog th:nth-child(5) { width:12%; text-align:center; }
+ .goles-dialog th:nth-child(3) { width:28%; }
+ .goles-dialog th:nth-child(4) { width:19%; }
+ .goles-dialog th:nth-child(5) { width:16%; text-align:center; }
  .goles-fecha { font-size:.69rem; }
  .goles-count span { min-width:24px; min-height:26px; border-radius:7px; }
+}
+
+.goles-player-identity > div { min-width:0; }
+.goles-label-short { display:none; }
+.asistencia-dialog .goles-dialog-header { background:linear-gradient(120deg,#07515c,#087f8c); }
+.asistencia-dialog .goles-total { background:linear-gradient(100deg,#eaf8f6,#f6fcfc);border-color:#bfdfdc; }
+.asistencia-dialog .goles-total strong { color:#075b62; }
+.asistencia-dialog .goles-count span { background:#e4f5f2;color:#075b62; }
+@media(max-width:560px) {
+ .goles-label-full { display:none; }
+ .goles-label-short { display:inline; }
+ .goles-dialog-header p { overflow-wrap:anywhere; }
+}
+
+@media(max-width:560px) {
+ .goles-dialog th { letter-spacing:0; }
+ .goles-dialog th:first-child,.goles-dialog th:last-child { white-space:nowrap; }
+ .goles-label-short { font-size:.62rem; }
 }
