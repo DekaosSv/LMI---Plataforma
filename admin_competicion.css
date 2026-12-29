@@ -1,0 +1,26 @@
+.competition-tabs,.image-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:0 0 1rem}
+.competition-tabs button{padding:.85rem 1.2rem;border:1px solid #365679;border-radius:12px;color:#c9def4;background:#10233d;font-weight:800;cursor:pointer}
+.competition-tabs button[aria-selected=true]{background:#ffd100;color:#0b1830;border-color:#ffd100;box-shadow:0 4px 15px #ffd10030}
+#competition-live-status{margin:.3rem 0 1rem;color:#7dd3fc;font-weight:700;font-size:.9rem}
+.competition-changing{animation:competition-enter .28s ease-out}
+@keyframes competition-enter{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
+#view-matches>.hub-subnav,#view-matches .card-desc,#view-matches #pending-matches-notice,#view-matches #pending-filter-competition,#view-matches #history-filter-select{display:none!important}
+#view-matches #match-competition{display:none!important}
+#view-matches .card-header{gap:.6rem;flex-wrap:wrap}
+.withdrawal-box{margin:1rem 0;padding:1rem 1.2rem;border:2px solid #f59e0b;background:#f59e0b15;border-radius:12px;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.withdrawal-box strong{display:block;color:#fbbf24;font-size:1rem}.withdrawal-box p{margin:.3rem 0 0;color:#cbd5e1;font-size:.85rem}
+.withdrawal-box button{border:0;border-radius:8px;background:#fbbf24;color:#172033;font-weight:800;padding:.8rem 1rem;cursor:pointer}
+.player-detail-dialog{position:fixed;inset:0;margin:auto;width:min(960px,94vw);max-height:88dvh;overflow:auto;background:#0b1d37;color:#e2e8f0;border:1px solid #38bdf8;border-radius:18px;padding:1.3rem;box-sizing:border-box}
+.player-detail-dialog::backdrop{background:#020617c9}.player-detail-dialog header{display:flex;justify-content:space-between;align-items:start;gap:1rem}.player-detail-dialog h2{margin:0;color:#fff}.player-detail-dialog p{color:#a5c9ec}
+.player-detail-dialog .detail-controls{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.player-detail-dialog .detail-summary{display:flex;gap:.65rem;flex-wrap:wrap;padding:1rem;background:#123457;border-radius:10px;margin-bottom:1rem}.player-detail-dialog table{width:100%;border-collapse:collapse;min-width:590px}.player-detail-dialog th,.player-detail-dialog td{padding:.65rem;text-align:left;border-bottom:1px solid #294766}.detail-difference{padding:.8rem;border-left:3px solid #fbbf24;background:#fbbf2410;margin-bottom:1rem}.detail-table{overflow-x:auto}
+#view-images .image-actions button{white-space:normal}#view-images>.card{overflow-x:auto}#view-images .image-context{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+@media(max-width:650px){.competition-tabs{display:grid;grid-template-columns:1fr 1fr}.competition-tabs button{padding:.7rem .5rem;font-size:.85rem}.player-detail-dialog{padding:1rem}.withdrawal-box button{width:100%}#view-images .image-context>*{max-width:100%}}
+
+#view-matches #btn-export-standings-oro,#view-matches #btn-export-standings-plata,#view-matches #btn-export-copa-estelar-img-admin,#view-matches #btn-export-champions-img-admin,#view-matches #btn-draw-copa-estelar,#view-matches #btn-gen-champions-fixture,#view-matches #btn-gen-champions-playoffs{display:none!important}
+#view-matches h4+p{display:none}
+
+.withdrawal-box[hidden]{display:none!important}
+
+.image-context[hidden]{display:none!important}
+#view-matches #match-jornada-select{width:180px!important}
+.admin-main{min-width:0}
