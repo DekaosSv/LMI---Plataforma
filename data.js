@@ -4783,9 +4783,9 @@ var INITIAL_LMI_DATA = {
       "position": "DC",
       "teamId": "adodenhaag",
       "goals": 6,
-      "assists": 2,
+      "assists": 4,
       "goals_liga": 6,
-      "assists_liga": 2,
+      "assists_liga": 4,
       "goals_champions": 0,
       "assists_champions": 0,
       "goals_estelar": 0,
@@ -4797,9 +4797,9 @@ var INITIAL_LMI_DATA = {
           "teamId": "adodenhaag",
           "teamName": "ADO Den Haag",
           "goals": 6,
-          "assists": 2,
+          "assists": 4,
           "goals_liga": 6,
-          "assists_liga": 2,
+          "assists_liga": 4,
           "goals_champions": 0,
           "assists_champions": 0,
           "goals_estelar": 0,
@@ -4922,9 +4922,9 @@ var INITIAL_LMI_DATA = {
       "name": "Estêvão",
       "position": "ED",
       "teamId": "adodenhaag",
-      "goals": 2,
+      "goals": 3,
       "assists": 0,
-      "goals_liga": 2,
+      "goals_liga": 3,
       "assists_liga": 0,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -4936,9 +4936,9 @@ var INITIAL_LMI_DATA = {
         "adodenhaag": {
           "teamId": "adodenhaag",
           "teamName": "ADO Den Haag",
-          "goals": 2,
+          "goals": 3,
           "assists": 0,
-          "goals_liga": 2,
+          "goals_liga": 3,
           "assists_liga": 0,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -5072,9 +5072,9 @@ var INITIAL_LMI_DATA = {
       "name": "Nick Woltemade",
       "position": "DC",
       "teamId": "adodenhaag",
-      "goals": 4,
+      "goals": 5,
       "assists": 2,
-      "goals_liga": 4,
+      "goals_liga": 5,
       "assists_liga": 2,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -5086,9 +5086,9 @@ var INITIAL_LMI_DATA = {
         "adodenhaag": {
           "teamId": "adodenhaag",
           "teamName": "ADO Den Haag",
-          "goals": 4,
+          "goals": 5,
           "assists": 2,
-          "goals_liga": 4,
+          "goals_liga": 5,
           "assists_liga": 2,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -11932,9 +11932,9 @@ var INITIAL_LMI_DATA = {
       "name": "Kerim Alajbegović",
       "position": "EI",
       "teamId": "como1907",
-      "goals": 4,
+      "goals": 5,
       "assists": 0,
-      "goals_liga": 4,
+      "goals_liga": 5,
       "assists_liga": 0,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -11946,9 +11946,9 @@ var INITIAL_LMI_DATA = {
         "como1907": {
           "teamId": "como1907",
           "teamName": "Como 1907",
-          "goals": 4,
+          "goals": 5,
           "assists": 0,
-          "goals_liga": 4,
+          "goals_liga": 5,
           "assists_liga": 0,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -12176,9 +12176,9 @@ var INITIAL_LMI_DATA = {
       "name": "Kenan Yıldız",
       "position": "MP",
       "teamId": "como1907",
-      "goals": 2,
+      "goals": 3,
       "assists": 2,
-      "goals_liga": 2,
+      "goals_liga": 3,
       "assists_liga": 2,
       "goals_champions": 0,
       "assists_champions": 0,
@@ -12190,9 +12190,9 @@ var INITIAL_LMI_DATA = {
         "como1907": {
           "teamId": "como1907",
           "teamName": "Como 1907",
-          "goals": 2,
+          "goals": 3,
           "assists": 2,
-          "goals_liga": 2,
+          "goals_liga": 3,
           "assists_liga": 2,
           "goals_champions": 0,
           "assists_champions": 0,
@@ -23483,10 +23483,52 @@ var INITIAL_LMI_DATA = {
             "jornada": 11,
             "team1Id": "adodenhaag",
             "team2Id": "como1907",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 2,
+            "score2": 2,
+            "played": true,
+            "events": [
+              {
+                "playerId": "p_1797209374087_18",
+                "playerName": "Estêvão",
+                "teamId": "adodenhaag",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209374087_11",
+                "playerName": "El-Hadji Diouf",
+                "teamId": "adodenhaag",
+                "type": "asistencia",
+                "count": 2
+              },
+              {
+                "playerId": "p_1797210113957_9",
+                "playerName": "Kerim Alajbegović",
+                "teamId": "como1907",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209374087_23",
+                "playerName": "Nick Woltemade",
+                "teamId": "adodenhaag",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210113957_19",
+                "playerName": "Kenan Yıldız",
+                "teamId": "como1907",
+                "type": "gol",
+                "count": 1
+              }
+            ],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2026-12-29T03:31:38.242Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2026-12-29T03:31:38.242Z"
           },
           {
             "id": "oro_j11_m10",
@@ -28557,6 +28599,62 @@ var INITIAL_LMI_DATA = {
     "estelar": []
   },
   "matchHistory": [
+    {
+      "id": "match_1798515098242",
+      "timestamp": 1798515098242,
+      "date": "28 dic 2026, 09:31 p.m.",
+      "competition": "oro",
+      "jornada": 11,
+      "fixtureMatchId": "oro_j11_m9",
+      "phase": "Jornada 11",
+      "team1Id": "adodenhaag",
+      "team1Name": "ADO Den Haag",
+      "team1Logo": "Logos Equipos/embedded/ado.png",
+      "score1": 2,
+      "team2Id": "como1907",
+      "team2Name": "Como 1907",
+      "team2Logo": "Logos Equipos/como.webp",
+      "score2": 2,
+      "events": [
+        {
+          "playerId": "p_1797209374087_18",
+          "playerName": "Estêvão",
+          "teamId": "adodenhaag",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209374087_11",
+          "playerName": "El-Hadji Diouf",
+          "teamId": "adodenhaag",
+          "type": "asistencia",
+          "count": 2
+        },
+        {
+          "playerId": "p_1797210113957_9",
+          "playerName": "Kerim Alajbegović",
+          "teamId": "como1907",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209374087_23",
+          "playerName": "Nick Woltemade",
+          "teamId": "adodenhaag",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210113957_19",
+          "playerName": "Kenan Yıldız",
+          "teamId": "como1907",
+          "type": "gol",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2026-12-29T03:31:38.243Z"
+    },
     {
       "id": "match_1798514425874",
       "timestamp": 1798514425874,
