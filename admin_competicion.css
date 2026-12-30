@@ -4,7 +4,7 @@
 #competition-live-status{margin:.3rem 0 1rem;color:#7dd3fc;font-weight:700;font-size:.9rem}
 .competition-changing{animation:competition-enter .28s ease-out}
 @keyframes competition-enter{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
-#view-matches>.hub-subnav,#view-matches .card-desc,#view-matches #pending-matches-notice,#view-matches #pending-filter-competition,#view-matches #history-filter-select{display:none!important}
+#view-matches>.hub-subnav,#view-matches .card-desc,#view-matches #pending-filter-competition,#view-matches #history-filter-select{display:none!important}
 #view-matches #match-competition{display:none!important}
 #view-matches .card-header{gap:.6rem;flex-wrap:wrap}
 .withdrawal-box{margin:1rem 0;padding:1rem 1.2rem;border:2px solid #f59e0b;background:#f59e0b15;border-radius:12px;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -24,3 +24,9 @@
 .image-context[hidden]{display:none!important}
 #view-matches #match-jornada-select{width:180px!important}
 .admin-main{min-width:0}
+
+#view-matches #pending-matches-notice { display:block!important;margin:0 0 1rem!important; }
+#pending-matches-notice[data-expanded="true"] .pending-round-pills { display:none!important; }
+.pending-match-button:focus-visible { outline:3px solid #38bdf8;outline-offset:2px; }
+.pending-match-button:disabled { opacity:.6;cursor:default!important; }
+.pending-match-button span { white-space:normal!important;overflow-wrap:anywhere; }

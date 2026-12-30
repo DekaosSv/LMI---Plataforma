@@ -10077,7 +10077,7 @@ const AdminApp = {
   },
 
   // ==================== AVISO DE FECHAS Y PARTIDOS PENDIENTES ====================
-  pendingNoticeExpanded: false,
+  pendingNoticeExpanded: true,
 
   togglePendingNoticeDetails() {
     this.pendingNoticeExpanded = !this.pendingNoticeExpanded;
@@ -10129,7 +10129,8 @@ const AdminApp = {
       champions_ko: 'Champions League (Eliminatorias)',
       estelar: 'Copa Estelar'
     };
-    const compName = compLabels[comp] || comp;
+    const compName = ['oro','plata'].includes(comp) ? LMISeason.division(this.data, comp) : (compLabels[comp] || comp);
+    container.dataset.expanded = String(this.pendingNoticeExpanded);
 
     let totalPending = 0;
     const pendingGroups = []; // { label, jornadaNum, items: [{ matchId, phase, t1Name, t1Logo, t2Name, t2Logo, group }] }
@@ -10137,7 +10138,7 @@ const AdminApp = {
     if (comp === 'oro' || comp === 'plata' || comp === 'champions') {
       const rounds = (this.data.fixtures && this.data.fixtures[comp]) || [];
       rounds.forEach(r => {
-        const unplayed = (r.matches || []).filter(m => !m.played);
+        const unplayed = (r.matches || []).filter(m => !m.played || m.score1 == null || m.score2 == null);
         if (unplayed.length > 0) {
           totalPending += unplayed.length;
           pendingGroups.push({
@@ -10179,7 +10180,8 @@ const AdminApp = {
               t1Name: m.team1 || 'Por definir',
               t1Logo: t1?.logo || 'Logos Equipos/default.png',
               t2Name: m.team2 || 'Por definir',
-              t2Logo: t2?.logo || 'Logos Equipos/default.png'
+              t2Logo: t2?.logo || 'Logos Equipos/default.png',
+              canLoad: !!t1 && !!t2
             };
           })
         });
@@ -10206,7 +10208,7 @@ const AdminApp = {
     if (this.pendingNoticeExpanded) {
       const groupsBlocks = pendingGroups.map(g => {
         const matchChips = g.items.map(item => `
-          <button type="button" onclick="AdminApp.loadPendingMatchFromNotice('${comp}', ${g.jornadaNum ? g.jornadaNum : 'null'}, ${item.matchId ? `'${item.matchId}'` : 'null'}, ${item.phase ? `'${item.phase.replace(/'/g, "\\'")}'` : 'null'})"
+          <button type="button" class="pending-match-button" ${item.canLoad === false ? 'disabled' : ''} aria-label="Cargar ${this.escape(g.label)}: ${this.escape(item.t1Name)} vs ${this.escape(item.t2Name)}" onclick="AdminApp.loadPendingMatchFromNotice('${comp}', ${g.jornadaNum ? g.jornadaNum : 'null'}, ${item.matchId ? `'${item.matchId}'` : 'null'}, ${item.phase ? `'${item.phase.replace(/'/g, "\\'")}'` : 'null'})"
             style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 8px; padding: 0.45rem 0.7rem; color: #e2e8f0; font-size: 0.8rem; font-weight: 700; cursor: pointer; text-align: left; transition: border-color 0.15s;"
             onmouseover="this.style.borderColor='#f59e0b'" onmouseout="this.style.borderColor='rgba(148, 163, 184, 0.22)'" title="Clic para cargar este partido">
             <div style="display: flex; align-items: center; gap: 0.4rem; min-width: 0; flex: 1;">
@@ -10217,7 +10219,7 @@ const AdminApp = {
               <img src="${item.t2Logo}" style="width: 18px; height: 18px; object-fit: contain; flex-shrink: 0;" onerror="this.onerror=null;this.src='Logos Equipos/default.png'">
               <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${item.t2Name}</span>
             </div>
-            <span style="font-size: 0.7rem; color: #f59e0b; font-weight: 800; flex-shrink: 0;">Cargar ↗</span>
+            <span style="font-size: 0.7rem; color: #f59e0b; font-weight: 800; flex-shrink: 0;">${item.canLoad === false ? 'Por definir' : 'Cargar ↗'}</span>
           </button>
         `).join('');
 
@@ -10226,7 +10228,7 @@ const AdminApp = {
             <div style="font-size: 0.78rem; font-weight: 800; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 0.4rem;">
               <i class="fa-solid fa-calendar-day"></i> ${g.label} (${g.items.length} pendiente${g.items.length > 1 ? 's' : ''})
             </div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 0.45rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 0.45rem;">
               ${matchChips}
             </div>
           </div>
@@ -10255,7 +10257,7 @@ const AdminApp = {
               <div style="font-size: 0.92rem; font-weight: 800; color: #fff;">
                 Pendientes en ${compName}: <span style="color: #fbbf24;">${totalPending} partido${totalPending > 1 ? 's' : ''}</span> ${datesLabel}
               </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.45rem;">
+              <div class="pending-round-pills" style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.45rem;">
                 ${datesSummaryPills}
               </div>
             </div>

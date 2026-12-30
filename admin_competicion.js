@@ -35,6 +35,7 @@
     if (pending) pending.value = current;
     if (el('history-filter-select')) el('history-filter-select').value = el('match-competition').value;
     app.renderMatchHistory();
+    app.renderPendingMatchesNotice();
     for (const option of el('match-jornada-select')?.options || []) {
       option.title ||= option.textContent;
       option.textContent = option.textContent.replace(/\s*[•·].*$/, '');
@@ -136,7 +137,8 @@
   function mount() {
     if(!el('competition-tabs')){
       const bar=document.createElement('div');bar.innerHTML='<div class="competition-tabs" id="competition-tabs" role="tablist" aria-label="Torneos"></div><select id="competition-champions-phase" class="form-select" style="max-width:260px"><option value="champions">Fase de grupos</option><option value="champions_ko">Eliminatorias</option></select><div id="competition-live-status" role="status" aria-live="polite"></div>';
-      el('view-matches').prepend(bar);el('competition-tabs').onclick=e=>{const key=e.target.closest('[data-competition]')?.dataset.competition;if(key)choose(key);};el('competition-champions-phase').onchange=()=>choose(el('competition-champions-phase').value);
+      el('view-matches').prepend(bar);
+      const notice=el('pending-matches-notice');if(notice)bar.after(notice);el('competition-tabs').onclick=e=>{const key=e.target.closest('[data-competition]')?.dataset.competition;if(key)choose(key);};el('competition-champions-phase').onchange=()=>choose(el('competition-champions-phase').value);
       const box=document.createElement('div');box.id='withdrawal-box';box.className='withdrawal-box';el('team-selector').closest('.card').appendChild(box);
       installImages();
     }
