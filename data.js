@@ -1148,7 +1148,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Werktalent Stadion",
       "manager": "Alejandro Salgado",
-      "budget": 2187000000,
+      "budget": 1785000000,
       "initialBudget": 3125000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -1171,7 +1171,7 @@ var INITIAL_LMI_DATA = {
         "season": "Temporada 14",
         "webVisible": true,
         "presupuestoAnterior": 2037,
-        "gastosRenovaciones": 0,
+        "gastosRenovaciones": 402,
         "ingresos": {
           "liga": {
             "posicion": 13,
@@ -1193,7 +1193,7 @@ var INITIAL_LMI_DATA = {
           "adicionales": 0
         },
         "balanceTemporada": 150,
-        "presupuestoFinal": 2187
+        "presupuestoFinal": 1785
       },
       "hidden": false
     },
@@ -41845,7 +41845,7 @@ var INITIAL_LMI_DATA = {
       "season": "Temporada 14",
       "webVisible": true,
       "presupuestoAnterior": 2037,
-      "gastosRenovaciones": 0,
+      "gastosRenovaciones": 402,
       "ingresos": {
         "liga": {
           "posicion": 13,
@@ -41867,7 +41867,7 @@ var INITIAL_LMI_DATA = {
         "adicionales": 0
       },
       "balanceTemporada": 150,
-      "presupuestoFinal": 2187
+      "presupuestoFinal": 1785
     },
     "intermilan": {
       "excelName": "Inter Milan",
