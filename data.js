@@ -14,7 +14,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Anfield",
       "manager": "Esteban Arturo",
-      "budget": 161000000,
+      "budget": 629000000,
       "initialBudget": 300000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -24,33 +24,32 @@ var INITIAL_LMI_DATA = {
       "budgetDetails": {
         "excelName": "Liverpool",
         "teamId": "liverpool",
-        "season": "TEMP 13",
+        "season": "Temporada 14",
         "webVisible": true,
-        "presupuestoAnterior": 15,
-        "gastosRenovaciones": 289,
+        "presupuestoAnterior": 429,
+        "gastosRenovaciones": 0,
         "ingresos": {
           "liga": {
-            "posicion": 11,
-            "premio": -250,
-            "goleadores": 30,
+            "posicion": 17,
+            "premio": 50,
+            "goleadores": 0,
             "asistidores": 0
           },
           "copaEstelar": {
-            "fase": "Octavos",
-            "premio": 100,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
           "champions": {
-            "fase": "Semifinales",
-            "premio": 250,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
-          "pretemporada": 55,
-          "adicionales": 250
+          "pretemporada": 0,
+          "adicionales": 150
         },
-        "balanceTemporada": 435,
-        "presupuestoFinal": 161,
-        "teamName": "Liverpool"
+        "balanceTemporada": 200,
+        "presupuestoFinal": 629
       },
       "stats": {
         "played": 0,
@@ -75,7 +74,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Estadio Alberto J. Armando",
       "manager": "Luis Fajardo",
-      "budget": 904000000,
+      "budget": 1200000000,
       "initialBudget": 759000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -85,20 +84,20 @@ var INITIAL_LMI_DATA = {
       "budgetDetails": {
         "excelName": "Boca Juniors",
         "teamId": "bocajuniors",
-        "season": "TEMP 13",
+        "season": "Temporada 14",
         "webVisible": true,
-        "presupuestoAnterior": 1140,
-        "gastosRenovaciones": 606,
+        "presupuestoAnterior": 903,
+        "gastosRenovaciones": 0,
         "ingresos": {
           "liga": {
-            "posicion": 9,
-            "premio": 100,
+            "posicion": 12,
+            "premio": 180,
             "goleadores": 45,
-            "asistidores": 0
+            "asistidores": 57
           },
           "copaEstelar": {
-            "fase": "4tos",
-            "premio": 150,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
           "champions": {
@@ -106,12 +105,11 @@ var INITIAL_LMI_DATA = {
             "premio": 0,
             "goleadorAsistidor": 0
           },
-          "pretemporada": 75,
+          "pretemporada": 15,
           "adicionales": 0
         },
-        "balanceTemporada": 370,
-        "presupuestoFinal": 904,
-        "teamName": "Boca Juniors"
+        "balanceTemporada": 297,
+        "presupuestoFinal": 1200
       },
       "stats": {
         "played": 0,
@@ -136,7 +134,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Spotify Camp Nou",
       "manager": "Robert Salve",
-      "budget": 1847000000,
+      "budget": 2337000000,
       "initialBudget": 2569000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -146,33 +144,32 @@ var INITIAL_LMI_DATA = {
       "budgetDetails": {
         "excelName": "FC Barcelona",
         "teamId": "fcbarcelona",
-        "season": "TEMP 13",
+        "season": "Temporada 14",
         "webVisible": true,
-        "presupuestoAnterior": 2348,
-        "gastosRenovaciones": 1188,
+        "presupuestoAnterior": 1997,
+        "gastosRenovaciones": 0,
         "ingresos": {
           "liga": {
-            "posicion": 6,
-            "premio": 270,
+            "posicion": 7,
+            "premio": 300,
             "goleadores": 0,
-            "asistidores": 62
+            "asistidores": 0
           },
           "copaEstelar": {
-            "fase": "Octavos",
-            "premio": 100,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
           "champions": {
-            "fase": "Cuartos",
-            "premio": 200,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
-          "pretemporada": 55,
+          "pretemporada": 40,
           "adicionales": 0
         },
-        "balanceTemporada": 687,
-        "presupuestoFinal": 1847,
-        "teamName": "FC Barcelona"
+        "balanceTemporada": 340,
+        "presupuestoFinal": 2337
       },
       "stats": {
         "played": 0,
@@ -197,7 +194,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Roazhon Park",
       "manager": "Daniel Herrera",
-      "budget": 867000000,
+      "budget": 1332000000,
       "initialBudget": 357000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -207,32 +204,32 @@ var INITIAL_LMI_DATA = {
       "budgetDetails": {
         "excelName": "Stade Rennais",
         "teamId": "staderennais",
-        "season": "TEMP 13",
+        "season": "Temporada 14",
         "webVisible": true,
-        "presupuestoAnterior": 547,
-        "gastosRenovaciones": 490,
+        "presupuestoAnterior": 857,
+        "gastosRenovaciones": 0,
         "ingresos": {
           "liga": {
-            "posicion": 8,
-            "premio": 250,
+            "posicion": 6,
+            "premio": 320,
             "goleadores": 60,
-            "asistidores": 110
+            "asistidores": 95
           },
           "copaEstelar": {
-            "fase": "Semifinales",
-            "premio": 200,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
           "champions": {
-            "fase": "Octavos",
-            "premio": 150,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
-          "pretemporada": 40,
+          "pretemporada": 0,
           "adicionales": 0
         },
-        "balanceTemporada": 810,
-        "presupuestoFinal": 867
+        "balanceTemporada": 475,
+        "presupuestoFinal": 1332
       },
       "stats": {
         "played": 0,
@@ -316,7 +313,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Signal Iduna Park",
       "manager": "Eseba",
-      "budget": 1106000000,
+      "budget": 1161000000,
       "initialBudget": 181000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -326,20 +323,20 @@ var INITIAL_LMI_DATA = {
       "budgetDetails": {
         "excelName": "Borussia Dortmund",
         "teamId": "borussiadortmund",
-        "season": "TEMP 13",
+        "season": "Temporada 14",
         "webVisible": true,
-        "presupuestoAnterior": 1080,
-        "gastosRenovaciones": 452,
+        "presupuestoAnterior": 726,
+        "gastosRenovaciones": 0,
         "ingresos": {
           "liga": {
             "posicion": 4,
-            "premio": 300,
-            "goleadores": 78,
+            "premio": 400,
+            "goleadores": 30,
             "asistidores": 0
           },
           "copaEstelar": {
-            "fase": "8vos",
-            "premio": 100,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
           "champions": {
@@ -347,12 +344,11 @@ var INITIAL_LMI_DATA = {
             "premio": 0,
             "goleadorAsistidor": 0
           },
-          "pretemporada": 0,
+          "pretemporada": 5,
           "adicionales": 0
         },
-        "balanceTemporada": 478,
-        "presupuestoFinal": 1106,
-        "teamName": "Borussia Dortmund"
+        "balanceTemporada": 435,
+        "presupuestoFinal": 1161
       },
       "stats": {
         "played": 0,
@@ -377,7 +373,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Parc des Princes",
       "manager": "Alvaro Castro",
-      "budget": 261000000,
+      "budget": 646000000,
       "initialBudget": 810000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -387,33 +383,32 @@ var INITIAL_LMI_DATA = {
       "budgetDetails": {
         "excelName": "PSG",
         "teamId": "psg",
-        "season": "TEMP 13",
+        "season": "Temporada 14",
         "webVisible": true,
-        "presupuestoAnterior": 1046,
-        "gastosRenovaciones": 1590,
+        "presupuestoAnterior": 111,
+        "gastosRenovaciones": 0,
         "ingresos": {
           "liga": {
             "posicion": 3,
-            "premio": 320,
-            "goleadores": 50,
+            "premio": 450,
+            "goleadores": 55,
             "asistidores": 0
           },
           "copaEstelar": {
-            "fase": "Cuartos",
-            "premio": 150,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
           "champions": {
-            "fase": "Cuartos",
-            "premio": 200,
-            "goleadorAsistidor": 60
+            "fase": null,
+            "premio": 0,
+            "goleadorAsistidor": 0
           },
-          "pretemporada": 25,
+          "pretemporada": 30,
           "adicionales": 0
         },
-        "balanceTemporada": 805,
-        "presupuestoFinal": 261,
-        "teamName": "PSG"
+        "balanceTemporada": 535,
+        "presupuestoFinal": 646
       },
       "stats": {
         "played": 0,
@@ -498,7 +493,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Stadio Giuseppe Sinigaglia",
       "manager": "Jose Encinas",
-      "budget": 501000000,
+      "budget": 1451000000,
       "initialBudget": 2575000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -508,15 +503,15 @@ var INITIAL_LMI_DATA = {
       "budgetDetails": {
         "excelName": "Como 1907",
         "teamId": "como1907",
-        "season": "TEMP 13",
+        "season": "Temporada 14",
         "webVisible": true,
-        "presupuestoAnterior": 1657,
-        "gastosRenovaciones": 2001,
+        "presupuestoAnterior": 851,
+        "gastosRenovaciones": 0,
         "ingresos": {
           "liga": {
             "posicion": 1,
-            "premio": 360,
-            "goleadores": 35,
+            "premio": 600,
+            "goleadores": 0,
             "asistidores": 0
           },
           "copaEstelar": {
@@ -525,16 +520,15 @@ var INITIAL_LMI_DATA = {
             "goleadorAsistidor": 0
           },
           "champions": {
-            "fase": "CAMPEON",
-            "premio": 350,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
           "pretemporada": 0,
-          "adicionales": 100
+          "adicionales": 0
         },
-        "balanceTemporada": 845,
-        "presupuestoFinal": 501,
-        "teamName": "Como 1907"
+        "balanceTemporada": 600,
+        "presupuestoFinal": 1451
       },
       "stats": {
         "played": 0,
@@ -559,7 +553,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Rams Park",
       "manager": "Jesus Parra",
-      "budget": 1120000000,
+      "budget": 1205000000,
       "initialBudget": 119000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -569,33 +563,32 @@ var INITIAL_LMI_DATA = {
       "budgetDetails": {
         "excelName": "Galatasaray",
         "teamId": "galatasaray",
-        "season": "TEMP 13",
+        "season": "Temporada 14",
         "webVisible": true,
-        "presupuestoAnterior": 860,
-        "gastosRenovaciones": 353,
+        "presupuestoAnterior": 1090,
+        "gastosRenovaciones": 0,
         "ingresos": {
           "liga": {
-            "posicion": 7,
-            "premio": 260,
-            "goleadores": 55,
-            "asistidores": 38
+            "posicion": 16,
+            "premio": 80,
+            "goleadores": 0,
+            "asistidores": 0
           },
           "copaEstelar": {
-            "fase": "8vos",
-            "premio": 100,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
           "champions": {
-            "fase": "8vos",
-            "premio": 150,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
-          "pretemporada": 10,
+          "pretemporada": 35,
           "adicionales": 0
         },
-        "balanceTemporada": 613,
-        "presupuestoFinal": 1120,
-        "teamName": "Galatasaray"
+        "balanceTemporada": 115,
+        "presupuestoFinal": 1205
       },
       "stats": {
         "played": 0,
@@ -675,7 +668,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Emirates Stadium",
       "manager": "Ronald Acosta",
-      "budget": 2053000000,
+      "budget": 2288000000,
       "initialBudget": 211000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -685,33 +678,32 @@ var INITIAL_LMI_DATA = {
       "budgetDetails": {
         "excelName": "Arsenal",
         "teamId": "arsenal",
-        "season": "TEMP 13",
+        "season": "Temporada 14",
         "webVisible": true,
-        "presupuestoAnterior": 459,
-        "gastosRenovaciones": 461,
+        "presupuestoAnterior": 1973,
+        "gastosRenovaciones": 0,
         "ingresos": {
           "liga": {
-            "posicion": 1,
-            "premio": 360,
-            "goleadores": 125,
-            "asistidores": 235
+            "posicion": 8,
+            "premio": 280,
+            "goleadores": 0,
+            "asistidores": 0
           },
           "copaEstelar": {
-            "fase": "Semis",
-            "premio": 200,
-            "goleadorAsistidor": 120
+            "fase": null,
+            "premio": 0,
+            "goleadorAsistidor": 0
           },
           "champions": {
-            "fase": "Subcampeón",
-            "premio": 300,
-            "goleadorAsistidor": 120
+            "fase": null,
+            "premio": 0,
+            "goleadorAsistidor": 0
           },
-          "pretemporada": 95,
-          "adicionales": 500
+          "pretemporada": 35,
+          "adicionales": 0
         },
-        "balanceTemporada": 2055,
-        "presupuestoFinal": 2053,
-        "teamName": "Arsenal"
+        "balanceTemporada": 315,
+        "presupuestoFinal": 2288
       },
       "stats": {
         "played": 0,
@@ -736,7 +728,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Stadio Giuseppe Meazza",
       "manager": "Daniel Ugarte",
-      "budget": 619000000,
+      "budget": 1019000000,
       "initialBudget": 440000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -746,33 +738,32 @@ var INITIAL_LMI_DATA = {
       "budgetDetails": {
         "excelName": "AC Milan",
         "teamId": "acmiln",
-        "season": "TEMP 13",
+        "season": "Temporada 14",
         "webVisible": true,
-        "presupuestoAnterior": 399,
-        "gastosRenovaciones": 407,
+        "presupuestoAnterior": 919,
+        "gastosRenovaciones": 0,
         "ingresos": {
           "liga": {
-            "posicion": 8,
-            "premio": 250,
-            "goleadores": 27,
+            "posicion": 15,
+            "premio": 100,
+            "goleadores": 0,
             "asistidores": 0
           },
           "copaEstelar": {
-            "fase": "Cuartos",
-            "premio": 150,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
           "champions": {
-            "fase": "Cuartos",
-            "premio": 200,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
           "pretemporada": 0,
           "adicionales": 0
         },
-        "balanceTemporada": 627,
-        "presupuestoFinal": 619,
-        "teamName": "AC Milan"
+        "balanceTemporada": 100,
+        "presupuestoFinal": 1019
       },
       "stats": {
         "played": 0,
@@ -797,7 +788,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Old Trafford",
       "manager": "Jlservicehvac",
-      "budget": 395000000,
+      "budget": 578000000,
       "initialBudget": 500000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -817,20 +808,20 @@ var INITIAL_LMI_DATA = {
       "budgetDetails": {
         "excelName": "Manchester United",
         "teamId": "manchesterunited",
-        "season": "TEMP 13",
+        "season": "Temporada 14",
         "webVisible": true,
-        "presupuestoAnterior": 202,
-        "gastosRenovaciones": 334,
+        "presupuestoAnterior": 195,
+        "gastosRenovaciones": 0,
         "ingresos": {
           "liga": {
-            "posicion": 6,
-            "premio": 270,
-            "goleadores": 50,
-            "asistidores": 57
+            "posicion": 11,
+            "premio": 200,
+            "goleadores": 78,
+            "asistidores": 80
           },
           "copaEstelar": {
-            "fase": "8vos",
-            "premio": 100,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
           "champions": {
@@ -838,12 +829,11 @@ var INITIAL_LMI_DATA = {
             "premio": 0,
             "goleadorAsistidor": 0
           },
-          "pretemporada": 50,
+          "pretemporada": 25,
           "adicionales": 0
         },
-        "balanceTemporada": 527,
-        "presupuestoFinal": 395,
-        "teamName": "Manchester United"
+        "balanceTemporada": 383,
+        "presupuestoFinal": 578
       },
       "hidden": false
     },
@@ -858,7 +848,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Stamford Bridge",
       "manager": "RogerSu",
-      "budget": 1306000000,
+      "budget": 921000000,
       "initialBudget": 500000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -878,16 +868,16 @@ var INITIAL_LMI_DATA = {
       "budgetDetails": {
         "excelName": "Chelsea FC",
         "teamId": "chelseafc",
-        "season": "TEMP 13",
+        "season": "Temporada 14",
         "webVisible": true,
-        "presupuestoAnterior": 908,
-        "gastosRenovaciones": 20,
+        "presupuestoAnterior": 686,
+        "gastosRenovaciones": 0,
         "ingresos": {
           "liga": {
-            "posicion": 3,
-            "premio": 320,
-            "goleadores": 60,
-            "asistidores": 38
+            "posicion": 10,
+            "premio": 220,
+            "goleadores": 0,
+            "asistidores": 0
           },
           "copaEstelar": {
             "fase": null,
@@ -899,12 +889,11 @@ var INITIAL_LMI_DATA = {
             "premio": 0,
             "goleadorAsistidor": 0
           },
-          "pretemporada": 0,
+          "pretemporada": 15,
           "adicionales": 0
         },
-        "balanceTemporada": 418,
-        "presupuestoFinal": 1306,
-        "teamName": "Chelsea FC"
+        "balanceTemporada": 235,
+        "presupuestoFinal": 921
       },
       "hidden": false
     },
@@ -919,7 +908,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Nacional Julio Martínez Prádanos",
       "manager": "Mandio",
-      "budget": 2262000000,
+      "budget": 2512000000,
       "initialBudget": 800000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -939,33 +928,32 @@ var INITIAL_LMI_DATA = {
       "budgetDetails": {
         "excelName": "Club Universidad de Chile",
         "teamId": "clubuniversidaddechile",
-        "season": "TEMP 13",
+        "season": "Temporada 14",
         "webVisible": true,
-        "presupuestoAnterior": 800,
-        "gastosRenovaciones": 86,
+        "presupuestoAnterior": 2262,
+        "gastosRenovaciones": 0,
         "ingresos": {
           "liga": {
-            "posicion": 2,
-            "premio": 340,
-            "goleadores": 113,
-            "asistidores": 85
+            "posicion": 9,
+            "premio": 250,
+            "goleadores": 0,
+            "asistidores": 0
           },
           "copaEstelar": {
-            "fase": "Campeón",
-            "premio": 300,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
           "champions": {
-            "fase": "Semis",
-            "premio": 250,
-            "goleadorAsistidor": 60
+            "fase": null,
+            "premio": 0,
+            "goleadorAsistidor": 0
           },
           "pretemporada": 0,
-          "adicionales": 400
+          "adicionales": 0
         },
-        "balanceTemporada": 1548,
-        "presupuestoFinal": 2262,
-        "teamName": "Club Universidad de Chile"
+        "balanceTemporada": 250,
+        "presupuestoFinal": 2512
       },
       "hidden": false
     },
@@ -980,7 +968,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Gran Parque Central",
       "manager": "Eduardo",
-      "budget": -267000000,
+      "budget": -65000000,
       "initialBudget": 800000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -1003,7 +991,7 @@ var INITIAL_LMI_DATA = {
         "season": "Temporada 14",
         "webVisible": true,
         "presupuestoAnterior": 325,
-        "gastosRenovaciones": 762,
+        "gastosRenovaciones": 560,
         "ingresos": {
           "liga": {
             "posicion": 14,
@@ -1025,7 +1013,7 @@ var INITIAL_LMI_DATA = {
           "adicionales": 0
         },
         "balanceTemporada": 170,
-        "presupuestoFinal": -267
+        "presupuestoFinal": -65
       },
       "hidden": false
     },
@@ -1040,7 +1028,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "BayArena",
       "manager": "Daniel",
-      "budget": 524000000,
+      "budget": 643000000,
       "initialBudget": 76000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -1058,18 +1046,18 @@ var INITIAL_LMI_DATA = {
         "points": 0
       },
       "budgetDetails": {
-        "excelName": "FC Bayern Múnich",
+        "excelName": "Bayer 04 Leverkusen",
         "teamId": "fcbayernmunich",
-        "season": "TEMP 13",
+        "season": "Temporada 14",
         "webVisible": true,
-        "presupuestoAnterior": 127,
-        "gastosRenovaciones": 328,
+        "presupuestoAnterior": 493,
+        "gastosRenovaciones": 0,
         "ingresos": {
           "liga": {
-            "posicion": 7,
-            "premio": 260,
-            "goleadores": 35,
-            "asistidores": 35
+            "posicion": 18,
+            "premio": 0,
+            "goleadores": 0,
+            "asistidores": 0
           },
           "copaEstelar": {
             "fase": null,
@@ -1081,12 +1069,11 @@ var INITIAL_LMI_DATA = {
             "premio": 0,
             "goleadorAsistidor": 0
           },
-          "pretemporada": 145,
-          "adicionales": 250
+          "pretemporada": 0,
+          "adicionales": 150
         },
-        "balanceTemporada": 725,
-        "presupuestoFinal": 524,
-        "teamName": "Bayer 04 Leverkusen"
+        "balanceTemporada": 150,
+        "presupuestoFinal": 643
       },
       "hidden": false
     },
@@ -1101,7 +1088,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Parc Olympique Lyonnais",
       "manager": "David Gonzalez",
-      "budget": 557000000,
+      "budget": 1493000000,
       "initialBudget": 583000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -1121,16 +1108,16 @@ var INITIAL_LMI_DATA = {
       "budgetDetails": {
         "excelName": "Olympique Lyon",
         "teamId": "olympiquelyon",
-        "season": "TEMP 13",
+        "season": "Temporada 14",
         "webVisible": true,
-        "presupuestoAnterior": 661,
-        "gastosRenovaciones": 911,
+        "presupuestoAnterior": 793,
+        "gastosRenovaciones": 0,
         "ingresos": {
           "liga": {
             "posicion": 5,
-            "premio": 280,
-            "goleadores": 97,
-            "asistidores": 240
+            "premio": 350,
+            "goleadores": 132,
+            "asistidores": 218
           },
           "copaEstelar": {
             "fase": null,
@@ -1138,16 +1125,15 @@ var INITIAL_LMI_DATA = {
             "goleadorAsistidor": 0
           },
           "champions": {
-            "fase": "Octavos",
-            "premio": 150,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
-          "pretemporada": 40,
+          "pretemporada": 0,
           "adicionales": 0
         },
-        "balanceTemporada": 807,
-        "presupuestoFinal": 557,
-        "teamName": "Olympique Lyon"
+        "balanceTemporada": 700,
+        "presupuestoFinal": 1493
       },
       "hidden": false
     },
@@ -1162,7 +1148,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Werktalent Stadion",
       "manager": "Alejandro Salgado",
-      "budget": 2630000000,
+      "budget": 2187000000,
       "initialBudget": 3125000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -1182,20 +1168,20 @@ var INITIAL_LMI_DATA = {
       "budgetDetails": {
         "excelName": "ADO Den Haag",
         "teamId": "adodenhaag",
-        "season": "TEMP 13",
+        "season": "Temporada 14",
         "webVisible": true,
-        "presupuestoAnterior": 3128,
-        "gastosRenovaciones": 428,
+        "presupuestoAnterior": 2037,
+        "gastosRenovaciones": 0,
         "ingresos": {
           "liga": {
-            "posicion": 10,
-            "premio": -200,
+            "posicion": 13,
+            "premio": 150,
             "goleadores": 0,
             "asistidores": 0
           },
           "copaEstelar": {
-            "fase": "8vos",
-            "premio": 100,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
           "champions": {
@@ -1203,12 +1189,11 @@ var INITIAL_LMI_DATA = {
             "premio": 0,
             "goleadorAsistidor": 0
           },
-          "pretemporada": 30,
+          "pretemporada": 0,
           "adicionales": 0
         },
-        "balanceTemporada": -70,
-        "presupuestoFinal": 2630,
-        "teamName": "ADO Den Haag"
+        "balanceTemporada": 150,
+        "presupuestoFinal": 2187
       },
       "hidden": false
     },
@@ -1223,7 +1208,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Giuseppe Meazza",
       "manager": "Santiago Encinas",
-      "budget": 2891000000,
+      "budget": 3586000000,
       "initialBudget": 3605000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -1243,33 +1228,32 @@ var INITIAL_LMI_DATA = {
       "budgetDetails": {
         "excelName": "Inter Milan",
         "teamId": "intermilan",
-        "season": "TEMP 13",
+        "season": "Temporada 14",
         "webVisible": true,
-        "presupuestoAnterior": 3605,
-        "gastosRenovaciones": 1829,
+        "presupuestoAnterior": 3006,
+        "gastosRenovaciones": 0,
         "ingresos": {
           "liga": {
             "posicion": 2,
-            "premio": 340,
+            "premio": 500,
             "goleadores": 0,
             "asistidores": 0
           },
           "copaEstelar": {
-            "fase": "Subcampeon",
-            "premio": 250,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
           "champions": {
-            "fase": "Cuartos",
-            "premio": 200,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
-          "pretemporada": 25,
-          "adicionales": 300
+          "pretemporada": 80,
+          "adicionales": 0
         },
-        "balanceTemporada": 1115,
-        "presupuestoFinal": 2891,
-        "teamName": "Inter Milan"
+        "balanceTemporada": 580,
+        "presupuestoFinal": 3586
       },
       "hidden": false
     },
@@ -1414,6 +1398,36 @@ var INITIAL_LMI_DATA = {
         "goalsAgainst": 0,
         "goalDiff": 0,
         "points": 0
+      },
+      "budgetDetails": {
+        "excelName": "Club Deportivo Guadalajara",
+        "teamId": "clubdeportivoguadalajara",
+        "season": "Temporada 14",
+        "webVisible": true,
+        "presupuestoAnterior": 800,
+        "gastosRenovaciones": 0,
+        "ingresos": {
+          "liga": {
+            "posicion": null,
+            "premio": 0,
+            "goleadores": 0,
+            "asistidores": 0
+          },
+          "copaEstelar": {
+            "fase": null,
+            "premio": 0,
+            "goleadorAsistidor": 0
+          },
+          "champions": {
+            "fase": null,
+            "premio": 0,
+            "goleadorAsistidor": 0
+          },
+          "pretemporada": 0,
+          "adicionales": 0
+        },
+        "balanceTemporada": 0,
+        "presupuestoFinal": 800
       }
     },
     {
@@ -1443,6 +1457,36 @@ var INITIAL_LMI_DATA = {
         "goalsAgainst": 0,
         "goalDiff": 0,
         "points": 0
+      },
+      "budgetDetails": {
+        "excelName": "St. Johnstone FC",
+        "teamId": "stjohnstonefc",
+        "season": "Temporada 14",
+        "webVisible": true,
+        "presupuestoAnterior": 800,
+        "gastosRenovaciones": 0,
+        "ingresos": {
+          "liga": {
+            "posicion": null,
+            "premio": 0,
+            "goleadores": 0,
+            "asistidores": 0
+          },
+          "copaEstelar": {
+            "fase": null,
+            "premio": 0,
+            "goleadorAsistidor": 0
+          },
+          "champions": {
+            "fase": null,
+            "premio": 0,
+            "goleadorAsistidor": 0
+          },
+          "pretemporada": 0,
+          "adicionales": 0
+        },
+        "balanceTemporada": 0,
+        "presupuestoFinal": 800
       }
     }
   ],
@@ -41036,15 +41080,15 @@ var INITIAL_LMI_DATA = {
     "como1907": {
       "excelName": "Como 1907",
       "teamId": "como1907",
-      "season": "TEMP 13",
+      "season": "Temporada 14",
       "webVisible": true,
-      "presupuestoAnterior": 1657,
-      "gastosRenovaciones": 2001,
+      "presupuestoAnterior": 851,
+      "gastosRenovaciones": 0,
       "ingresos": {
         "liga": {
           "posicion": 1,
-          "premio": 360,
-          "goleadores": 35,
+          "premio": 600,
+          "goleadores": 0,
           "asistidores": 0
         },
         "copaEstelar": {
@@ -41053,65 +41097,33 @@ var INITIAL_LMI_DATA = {
           "goleadorAsistidor": 0
         },
         "champions": {
-          "fase": "CAMPEON",
-          "premio": 350,
+          "fase": null,
+          "premio": 0,
           "goleadorAsistidor": 0
         },
         "pretemporada": 0,
-        "adicionales": 100
+        "adicionales": 0
       },
-      "balanceTemporada": 845,
-      "presupuestoFinal": 501,
-      "teamName": "Como 1907"
+      "balanceTemporada": 600,
+      "presupuestoFinal": 1451
     },
     "psg": {
       "excelName": "PSG",
       "teamId": "psg",
-      "season": "TEMP 13",
+      "season": "Temporada 14",
       "webVisible": true,
-      "presupuestoAnterior": 1046,
-      "gastosRenovaciones": 1590,
+      "presupuestoAnterior": 111,
+      "gastosRenovaciones": 0,
       "ingresos": {
         "liga": {
           "posicion": 3,
-          "premio": 320,
-          "goleadores": 50,
+          "premio": 450,
+          "goleadores": 55,
           "asistidores": 0
         },
         "copaEstelar": {
-          "fase": "Cuartos",
-          "premio": 150,
-          "goleadorAsistidor": 0
-        },
-        "champions": {
-          "fase": "Cuartos",
-          "premio": 200,
-          "goleadorAsistidor": 60
-        },
-        "pretemporada": 25,
-        "adicionales": 0
-      },
-      "balanceTemporada": 805,
-      "presupuestoFinal": 261,
-      "teamName": "PSG"
-    },
-    "bocajuniors": {
-      "excelName": "Boca Juniors",
-      "teamId": "bocajuniors",
-      "season": "TEMP 13",
-      "webVisible": true,
-      "presupuestoAnterior": 1140,
-      "gastosRenovaciones": 606,
-      "ingresos": {
-        "liga": {
-          "posicion": 9,
-          "premio": 100,
-          "goleadores": 45,
-          "asistidores": 0
-        },
-        "copaEstelar": {
-          "fase": "4tos",
-          "premio": 150,
+          "fase": null,
+          "premio": 0,
           "goleadorAsistidor": 0
         },
         "champions": {
@@ -41119,92 +41131,89 @@ var INITIAL_LMI_DATA = {
           "premio": 0,
           "goleadorAsistidor": 0
         },
-        "pretemporada": 75,
+        "pretemporada": 30,
         "adicionales": 0
       },
-      "balanceTemporada": 370,
-      "presupuestoFinal": 904,
-      "teamName": "Boca Juniors"
+      "balanceTemporada": 535,
+      "presupuestoFinal": 646
+    },
+    "bocajuniors": {
+      "excelName": "Boca Juniors",
+      "teamId": "bocajuniors",
+      "season": "Temporada 14",
+      "webVisible": true,
+      "presupuestoAnterior": 903,
+      "gastosRenovaciones": 0,
+      "ingresos": {
+        "liga": {
+          "posicion": 12,
+          "premio": 180,
+          "goleadores": 45,
+          "asistidores": 57
+        },
+        "copaEstelar": {
+          "fase": null,
+          "premio": 0,
+          "goleadorAsistidor": 0
+        },
+        "champions": {
+          "fase": null,
+          "premio": 0,
+          "goleadorAsistidor": 0
+        },
+        "pretemporada": 15,
+        "adicionales": 0
+      },
+      "balanceTemporada": 297,
+      "presupuestoFinal": 1200
     },
     "galatasaray": {
       "excelName": "Galatasaray",
       "teamId": "galatasaray",
-      "season": "TEMP 13",
+      "season": "Temporada 14",
       "webVisible": true,
-      "presupuestoAnterior": 860,
-      "gastosRenovaciones": 353,
+      "presupuestoAnterior": 1090,
+      "gastosRenovaciones": 0,
       "ingresos": {
         "liga": {
-          "posicion": 7,
-          "premio": 260,
-          "goleadores": 55,
-          "asistidores": 38
+          "posicion": 16,
+          "premio": 80,
+          "goleadores": 0,
+          "asistidores": 0
         },
         "copaEstelar": {
-          "fase": "8vos",
-          "premio": 100,
+          "fase": null,
+          "premio": 0,
           "goleadorAsistidor": 0
         },
         "champions": {
-          "fase": "8vos",
-          "premio": 150,
+          "fase": null,
+          "premio": 0,
           "goleadorAsistidor": 0
         },
-        "pretemporada": 10,
+        "pretemporada": 35,
         "adicionales": 0
       },
-      "balanceTemporada": 613,
-      "presupuestoFinal": 1120,
-      "teamName": "Galatasaray"
+      "balanceTemporada": 115,
+      "presupuestoFinal": 1205
     },
     "liverpool": {
       "excelName": "Liverpool",
       "teamId": "liverpool",
-      "season": "TEMP 13",
+      "season": "Temporada 14",
       "webVisible": true,
-      "presupuestoAnterior": 15,
-      "gastosRenovaciones": 289,
+      "presupuestoAnterior": 429,
+      "gastosRenovaciones": 0,
       "ingresos": {
         "liga": {
-          "posicion": 11,
-          "premio": -250,
-          "goleadores": 30,
+          "posicion": 17,
+          "premio": 50,
+          "goleadores": 0,
           "asistidores": 0
         },
         "copaEstelar": {
-          "fase": "Octavos",
-          "premio": 100,
-          "goleadorAsistidor": 0
-        },
-        "champions": {
-          "fase": "Semifinales",
-          "premio": 250,
-          "goleadorAsistidor": 0
-        },
-        "pretemporada": 55,
-        "adicionales": 250
-      },
-      "balanceTemporada": 435,
-      "presupuestoFinal": 161,
-      "teamName": "Liverpool"
-    },
-    "borussiadortmund": {
-      "excelName": "Borussia Dortmund",
-      "teamId": "borussiadortmund",
-      "season": "TEMP 13",
-      "webVisible": true,
-      "presupuestoAnterior": 1080,
-      "gastosRenovaciones": 452,
-      "ingresos": {
-        "liga": {
-          "posicion": 4,
-          "premio": 300,
-          "goleadores": 78,
-          "asistidores": 0
-        },
-        "copaEstelar": {
-          "fase": "8vos",
-          "premio": 100,
+          "fase": null,
+          "premio": 0,
           "goleadorAsistidor": 0
         },
         "champions": {
@@ -41213,11 +41222,40 @@ var INITIAL_LMI_DATA = {
           "goleadorAsistidor": 0
         },
         "pretemporada": 0,
+        "adicionales": 150
+      },
+      "balanceTemporada": 200,
+      "presupuestoFinal": 629
+    },
+    "borussiadortmund": {
+      "excelName": "Borussia Dortmund",
+      "teamId": "borussiadortmund",
+      "season": "Temporada 14",
+      "webVisible": true,
+      "presupuestoAnterior": 726,
+      "gastosRenovaciones": 0,
+      "ingresos": {
+        "liga": {
+          "posicion": 4,
+          "premio": 400,
+          "goleadores": 30,
+          "asistidores": 0
+        },
+        "copaEstelar": {
+          "fase": null,
+          "premio": 0,
+          "goleadorAsistidor": 0
+        },
+        "champions": {
+          "fase": null,
+          "premio": 0,
+          "goleadorAsistidor": 0
+        },
+        "pretemporada": 5,
         "adicionales": 0
       },
-      "balanceTemporada": 478,
-      "presupuestoFinal": 1106,
-      "teamName": "Borussia Dortmund"
+      "balanceTemporada": 435,
+      "presupuestoFinal": 1161
     },
     "interdemilan": {
       "excelName": "Inter de Milan",
@@ -41326,32 +41364,32 @@ var INITIAL_LMI_DATA = {
     "staderennais": {
       "excelName": "Stade Rennais",
       "teamId": "staderennais",
-      "season": "TEMP 13",
+      "season": "Temporada 14",
       "webVisible": true,
-      "presupuestoAnterior": 547,
-      "gastosRenovaciones": 490,
+      "presupuestoAnterior": 857,
+      "gastosRenovaciones": 0,
       "ingresos": {
         "liga": {
-          "posicion": 8,
-          "premio": 250,
+          "posicion": 6,
+          "premio": 320,
           "goleadores": 60,
-          "asistidores": 110
+          "asistidores": 95
         },
         "copaEstelar": {
-          "fase": "Semifinales",
-          "premio": 200,
+          "fase": null,
+          "premio": 0,
           "goleadorAsistidor": 0
         },
         "champions": {
-          "fase": "Octavos",
-          "premio": 150,
+          "fase": null,
+          "premio": 0,
           "goleadorAsistidor": 0
         },
-        "pretemporada": 40,
+        "pretemporada": 0,
         "adicionales": 0
       },
-      "balanceTemporada": 810,
-      "presupuestoFinal": 867
+      "balanceTemporada": 475,
+      "presupuestoFinal": 1332
     },
     "acffiorentina": {
       "excelName": "ACF Fiorentina",
@@ -41380,64 +41418,62 @@ var INITIAL_LMI_DATA = {
     "fcbarcelona": {
       "excelName": "FC Barcelona",
       "teamId": "fcbarcelona",
-      "season": "TEMP 13",
+      "season": "Temporada 14",
       "webVisible": true,
-      "presupuestoAnterior": 2348,
-      "gastosRenovaciones": 1188,
+      "presupuestoAnterior": 1997,
+      "gastosRenovaciones": 0,
       "ingresos": {
         "liga": {
-          "posicion": 6,
-          "premio": 270,
+          "posicion": 7,
+          "premio": 300,
           "goleadores": 0,
-          "asistidores": 62
+          "asistidores": 0
         },
         "copaEstelar": {
-          "fase": "Octavos",
-          "premio": 100,
+          "fase": null,
+          "premio": 0,
           "goleadorAsistidor": 0
         },
         "champions": {
-          "fase": "Cuartos",
-          "premio": 200,
+          "fase": null,
+          "premio": 0,
           "goleadorAsistidor": 0
         },
-        "pretemporada": 55,
+        "pretemporada": 40,
         "adicionales": 0
       },
-      "balanceTemporada": 687,
-      "presupuestoFinal": 1847,
-      "teamName": "FC Barcelona"
+      "balanceTemporada": 340,
+      "presupuestoFinal": 2337
     },
     "arsenal": {
       "excelName": "Arsenal",
       "teamId": "arsenal",
-      "season": "TEMP 13",
+      "season": "Temporada 14",
       "webVisible": true,
-      "presupuestoAnterior": 459,
-      "gastosRenovaciones": 461,
+      "presupuestoAnterior": 1973,
+      "gastosRenovaciones": 0,
       "ingresos": {
         "liga": {
-          "posicion": 1,
-          "premio": 360,
-          "goleadores": 125,
-          "asistidores": 235
+          "posicion": 8,
+          "premio": 280,
+          "goleadores": 0,
+          "asistidores": 0
         },
         "copaEstelar": {
-          "fase": "Semis",
-          "premio": 200,
-          "goleadorAsistidor": 120
+          "fase": null,
+          "premio": 0,
+          "goleadorAsistidor": 0
         },
         "champions": {
-          "fase": "Subcampeón",
-          "premio": 300,
-          "goleadorAsistidor": 120
+          "fase": null,
+          "premio": 0,
+          "goleadorAsistidor": 0
         },
-        "pretemporada": 95,
-        "adicionales": 500
+        "pretemporada": 35,
+        "adicionales": 0
       },
-      "balanceTemporada": 2055,
-      "presupuestoFinal": 2053,
-      "teamName": "Arsenal"
+      "balanceTemporada": 315,
+      "presupuestoFinal": 2288
     },
     "carabobofutbolclub": {
       "excelName": "Carabobo Fútbol Club",
@@ -41498,16 +41534,16 @@ var INITIAL_LMI_DATA = {
     "chelseafc": {
       "excelName": "Chelsea FC",
       "teamId": "chelseafc",
-      "season": "TEMP 13",
+      "season": "Temporada 14",
       "webVisible": true,
-      "presupuestoAnterior": 908,
-      "gastosRenovaciones": 20,
+      "presupuestoAnterior": 686,
+      "gastosRenovaciones": 0,
       "ingresos": {
         "liga": {
-          "posicion": 3,
-          "premio": 320,
-          "goleadores": 60,
-          "asistidores": 38
+          "posicion": 10,
+          "premio": 220,
+          "goleadores": 0,
+          "asistidores": 0
         },
         "copaEstelar": {
           "fase": null,
@@ -41519,61 +41555,29 @@ var INITIAL_LMI_DATA = {
           "premio": 0,
           "goleadorAsistidor": 0
         },
-        "pretemporada": 0,
+        "pretemporada": 15,
         "adicionales": 0
       },
-      "balanceTemporada": 418,
-      "presupuestoFinal": 1306,
-      "teamName": "Chelsea FC"
+      "balanceTemporada": 235,
+      "presupuestoFinal": 921
     },
     "acmiln": {
       "excelName": "AC Milan",
       "teamId": "acmiln",
-      "season": "TEMP 13",
+      "season": "Temporada 14",
       "webVisible": true,
-      "presupuestoAnterior": 399,
-      "gastosRenovaciones": 407,
+      "presupuestoAnterior": 919,
+      "gastosRenovaciones": 0,
       "ingresos": {
         "liga": {
-          "posicion": 8,
-          "premio": 250,
-          "goleadores": 27,
+          "posicion": 15,
+          "premio": 100,
+          "goleadores": 0,
           "asistidores": 0
         },
         "copaEstelar": {
-          "fase": "Cuartos",
-          "premio": 150,
-          "goleadorAsistidor": 0
-        },
-        "champions": {
-          "fase": "Cuartos",
-          "premio": 200,
-          "goleadorAsistidor": 0
-        },
-        "pretemporada": 0,
-        "adicionales": 0
-      },
-      "balanceTemporada": 627,
-      "presupuestoFinal": 619,
-      "teamName": "AC Milan"
-    },
-    "manchesterunited": {
-      "excelName": "Manchester United",
-      "teamId": "manchesterunited",
-      "season": "TEMP 13",
-      "webVisible": true,
-      "presupuestoAnterior": 202,
-      "gastosRenovaciones": 334,
-      "ingresos": {
-        "liga": {
-          "posicion": 6,
-          "premio": 270,
-          "goleadores": 50,
-          "asistidores": 57
-        },
-        "copaEstelar": {
-          "fase": "8vos",
-          "premio": 100,
+          "fase": null,
+          "premio": 0,
           "goleadorAsistidor": 0
         },
         "champions": {
@@ -41581,12 +41585,41 @@ var INITIAL_LMI_DATA = {
           "premio": 0,
           "goleadorAsistidor": 0
         },
-        "pretemporada": 50,
+        "pretemporada": 0,
         "adicionales": 0
       },
-      "balanceTemporada": 527,
-      "presupuestoFinal": 395,
-      "teamName": "Manchester United"
+      "balanceTemporada": 100,
+      "presupuestoFinal": 1019
+    },
+    "manchesterunited": {
+      "excelName": "Manchester United",
+      "teamId": "manchesterunited",
+      "season": "Temporada 14",
+      "webVisible": true,
+      "presupuestoAnterior": 195,
+      "gastosRenovaciones": 0,
+      "ingresos": {
+        "liga": {
+          "posicion": 11,
+          "premio": 200,
+          "goleadores": 78,
+          "asistidores": 80
+        },
+        "copaEstelar": {
+          "fase": null,
+          "premio": 0,
+          "goleadorAsistidor": 0
+        },
+        "champions": {
+          "fase": null,
+          "premio": 0,
+          "goleadorAsistidor": 0
+        },
+        "pretemporada": 25,
+        "adicionales": 0
+      },
+      "balanceTemporada": 383,
+      "presupuestoFinal": 578
     },
     "fctwente": {
       "excelName": "FC Twente",
@@ -41717,18 +41750,18 @@ var INITIAL_LMI_DATA = {
       "presupuestoFinal": 207
     },
     "fcbayernmunich": {
-      "excelName": "FC Bayern Múnich",
+      "excelName": "Bayer 04 Leverkusen",
       "teamId": "fcbayernmunich",
-      "season": "TEMP 13",
+      "season": "Temporada 14",
       "webVisible": true,
-      "presupuestoAnterior": 127,
-      "gastosRenovaciones": 328,
+      "presupuestoAnterior": 493,
+      "gastosRenovaciones": 0,
       "ingresos": {
         "liga": {
-          "posicion": 7,
-          "premio": 260,
-          "goleadores": 35,
-          "asistidores": 35
+          "posicion": 18,
+          "premio": 0,
+          "goleadores": 0,
+          "asistidores": 0
         },
         "copaEstelar": {
           "fase": null,
@@ -41740,12 +41773,11 @@ var INITIAL_LMI_DATA = {
           "premio": 0,
           "goleadorAsistidor": 0
         },
-        "pretemporada": 145,
-        "adicionales": 250
+        "pretemporada": 0,
+        "adicionales": 150
       },
-      "balanceTemporada": 725,
-      "presupuestoFinal": 524,
-      "teamName": "Bayer 04 Leverkusen"
+      "balanceTemporada": 150,
+      "presupuestoFinal": 643
     },
     "clubnacional": {
       "excelName": "Club Nacional",
@@ -41753,7 +41785,7 @@ var INITIAL_LMI_DATA = {
       "season": "Temporada 14",
       "webVisible": true,
       "presupuestoAnterior": 325,
-      "gastosRenovaciones": 762,
+      "gastosRenovaciones": 560,
       "ingresos": {
         "liga": {
           "posicion": 14,
@@ -41775,21 +41807,21 @@ var INITIAL_LMI_DATA = {
         "adicionales": 0
       },
       "balanceTemporada": 170,
-      "presupuestoFinal": -267
+      "presupuestoFinal": -65
     },
     "olympiquelyon": {
       "excelName": "Olympique Lyon",
       "teamId": "olympiquelyon",
-      "season": "TEMP 13",
+      "season": "Temporada 14",
       "webVisible": true,
-      "presupuestoAnterior": 661,
-      "gastosRenovaciones": 911,
+      "presupuestoAnterior": 793,
+      "gastosRenovaciones": 0,
       "ingresos": {
         "liga": {
           "posicion": 5,
-          "premio": 280,
-          "goleadores": 97,
-          "asistidores": 240
+          "premio": 350,
+          "goleadores": 132,
+          "asistidores": 218
         },
         "copaEstelar": {
           "fase": null,
@@ -41797,34 +41829,33 @@ var INITIAL_LMI_DATA = {
           "goleadorAsistidor": 0
         },
         "champions": {
-          "fase": "Octavos",
-          "premio": 150,
+          "fase": null,
+          "premio": 0,
           "goleadorAsistidor": 0
         },
-        "pretemporada": 40,
+        "pretemporada": 0,
         "adicionales": 0
       },
-      "balanceTemporada": 807,
-      "presupuestoFinal": 557,
-      "teamName": "Olympique Lyon"
+      "balanceTemporada": 700,
+      "presupuestoFinal": 1493
     },
     "adodenhaag": {
       "excelName": "ADO Den Haag",
       "teamId": "adodenhaag",
-      "season": "TEMP 13",
+      "season": "Temporada 14",
       "webVisible": true,
-      "presupuestoAnterior": 3128,
-      "gastosRenovaciones": 428,
+      "presupuestoAnterior": 2037,
+      "gastosRenovaciones": 0,
       "ingresos": {
         "liga": {
-          "posicion": 10,
-          "premio": -200,
+          "posicion": 13,
+          "premio": 150,
           "goleadores": 0,
           "asistidores": 0
         },
         "copaEstelar": {
-          "fase": "8vos",
-          "premio": 100,
+          "fase": null,
+          "premio": 0,
           "goleadorAsistidor": 0
         },
         "champions": {
@@ -41832,74 +41863,71 @@ var INITIAL_LMI_DATA = {
           "premio": 0,
           "goleadorAsistidor": 0
         },
-        "pretemporada": 30,
+        "pretemporada": 0,
         "adicionales": 0
       },
-      "balanceTemporada": -70,
-      "presupuestoFinal": 2630,
-      "teamName": "ADO Den Haag"
+      "balanceTemporada": 150,
+      "presupuestoFinal": 2187
     },
     "intermilan": {
       "excelName": "Inter Milan",
       "teamId": "intermilan",
-      "season": "TEMP 13",
+      "season": "Temporada 14",
       "webVisible": true,
-      "presupuestoAnterior": 3605,
-      "gastosRenovaciones": 1829,
+      "presupuestoAnterior": 3006,
+      "gastosRenovaciones": 0,
       "ingresos": {
         "liga": {
           "posicion": 2,
-          "premio": 340,
+          "premio": 500,
           "goleadores": 0,
           "asistidores": 0
         },
         "copaEstelar": {
-          "fase": "Subcampeon",
-          "premio": 250,
+          "fase": null,
+          "premio": 0,
           "goleadorAsistidor": 0
         },
         "champions": {
-          "fase": "Cuartos",
-          "premio": 200,
+          "fase": null,
+          "premio": 0,
           "goleadorAsistidor": 0
         },
-        "pretemporada": 25,
-        "adicionales": 300
+        "pretemporada": 80,
+        "adicionales": 0
       },
-      "balanceTemporada": 1115,
-      "presupuestoFinal": 2891,
-      "teamName": "Inter Milan"
+      "balanceTemporada": 580,
+      "presupuestoFinal": 3586
     },
     "clubuniversidaddechile": {
       "excelName": "Club Universidad de Chile",
       "teamId": "clubuniversidaddechile",
-      "season": "TEMP 13",
+      "season": "Temporada 14",
       "webVisible": true,
-      "presupuestoAnterior": 800,
-      "gastosRenovaciones": 86,
+      "presupuestoAnterior": 2262,
+      "gastosRenovaciones": 0,
       "ingresos": {
         "liga": {
-          "posicion": 2,
-          "premio": 340,
-          "goleadores": 113,
-          "asistidores": 85
+          "posicion": 9,
+          "premio": 250,
+          "goleadores": 0,
+          "asistidores": 0
         },
         "copaEstelar": {
-          "fase": "Campeón",
-          "premio": 300,
+          "fase": null,
+          "premio": 0,
           "goleadorAsistidor": 0
         },
         "champions": {
-          "fase": "Semis",
-          "premio": 250,
-          "goleadorAsistidor": 60
+          "fase": null,
+          "premio": 0,
+          "goleadorAsistidor": 0
         },
         "pretemporada": 0,
-        "adicionales": 400
+        "adicionales": 0
       },
-      "balanceTemporada": 1548,
-      "presupuestoFinal": 2262,
-      "teamName": "Club Universidad de Chile"
+      "balanceTemporada": 250,
+      "presupuestoFinal": 2512
     },
     "flamengo": {
       "excelName": "Flamengo",
@@ -42017,6 +42045,66 @@ var INITIAL_LMI_DATA = {
       "balanceTemporada": 0,
       "presupuestoFinal": 800,
       "teamName": "CF Estrela da Amadora"
+    },
+    "clubdeportivoguadalajara": {
+      "excelName": "Club Deportivo Guadalajara",
+      "teamId": "clubdeportivoguadalajara",
+      "season": "Temporada 14",
+      "webVisible": true,
+      "presupuestoAnterior": 800,
+      "gastosRenovaciones": 0,
+      "ingresos": {
+        "liga": {
+          "posicion": null,
+          "premio": 0,
+          "goleadores": 0,
+          "asistidores": 0
+        },
+        "copaEstelar": {
+          "fase": null,
+          "premio": 0,
+          "goleadorAsistidor": 0
+        },
+        "champions": {
+          "fase": null,
+          "premio": 0,
+          "goleadorAsistidor": 0
+        },
+        "pretemporada": 0,
+        "adicionales": 0
+      },
+      "balanceTemporada": 0,
+      "presupuestoFinal": 800
+    },
+    "stjohnstonefc": {
+      "excelName": "St. Johnstone FC",
+      "teamId": "stjohnstonefc",
+      "season": "Temporada 14",
+      "webVisible": true,
+      "presupuestoAnterior": 800,
+      "gastosRenovaciones": 0,
+      "ingresos": {
+        "liga": {
+          "posicion": null,
+          "premio": 0,
+          "goleadores": 0,
+          "asistidores": 0
+        },
+        "copaEstelar": {
+          "fase": null,
+          "premio": 0,
+          "goleadorAsistidor": 0
+        },
+        "champions": {
+          "fase": null,
+          "premio": 0,
+          "goleadorAsistidor": 0
+        },
+        "pretemporada": 0,
+        "adicionales": 0
+      },
+      "balanceTemporada": 0,
+      "presupuestoFinal": 800
     }
   },
   "ruletaConfig": {
