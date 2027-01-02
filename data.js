@@ -7214,11 +7214,11 @@ var INITIAL_LMI_DATA = {
       "name": "Raphinha",
       "position": "DC",
       "teamId": "bocajuniors",
-      "goals": 6,
+      "goals": 7,
       "assists": 6,
       "goals_liga": 4,
       "assists_liga": 6,
-      "goals_champions": 2,
+      "goals_champions": 3,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
@@ -7228,11 +7228,11 @@ var INITIAL_LMI_DATA = {
         "bocajuniors": {
           "teamId": "bocajuniors",
           "teamName": "Boca Juniors",
-          "goals": 6,
+          "goals": 7,
           "assists": 6,
           "goals_liga": 4,
           "assists_liga": 6,
-          "goals_champions": 2,
+          "goals_champions": 3,
           "assists_champions": 0,
           "goals_estelar": 0,
           "assists_estelar": 0
@@ -7640,12 +7640,12 @@ var INITIAL_LMI_DATA = {
       "name": "Kylian Mbappé",
       "position": "DC",
       "teamId": "bocajuniors",
-      "goals": 15,
-      "assists": 3,
+      "goals": 16,
+      "assists": 4,
       "goals_liga": 15,
       "assists_liga": 3,
-      "goals_champions": 0,
-      "assists_champions": 0,
+      "goals_champions": 1,
+      "assists_champions": 1,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
@@ -7654,12 +7654,12 @@ var INITIAL_LMI_DATA = {
         "bocajuniors": {
           "teamId": "bocajuniors",
           "teamName": "Boca Juniors",
-          "goals": 15,
-          "assists": 3,
+          "goals": 16,
+          "assists": 4,
           "goals_liga": 15,
           "assists_liga": 3,
-          "goals_champions": 0,
-          "assists_champions": 0,
+          "goals_champions": 1,
+          "assists_champions": 1,
           "goals_estelar": 0,
           "assists_estelar": 0
         }
@@ -8349,11 +8349,11 @@ var INITIAL_LMI_DATA = {
       "position": "ID",
       "teamId": "galatasaray",
       "goals": 0,
-      "assists": 1,
+      "assists": 3,
       "goals_liga": 0,
       "assists_liga": 1,
       "goals_champions": 0,
-      "assists_champions": 0,
+      "assists_champions": 2,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
@@ -8363,11 +8363,11 @@ var INITIAL_LMI_DATA = {
           "teamId": "galatasaray",
           "teamName": "Galatasaray",
           "goals": 0,
-          "assists": 1,
+          "assists": 3,
           "goals_liga": 0,
           "assists_liga": 1,
           "goals_champions": 0,
-          "assists_champions": 0,
+          "assists_champions": 2,
           "goals_estelar": 0,
           "assists_estelar": 0
         }
@@ -8378,11 +8378,11 @@ var INITIAL_LMI_DATA = {
       "name": "Semih Kılıçsoy",
       "position": "DC",
       "teamId": "galatasaray",
-      "goals": 3,
+      "goals": 5,
       "assists": 2,
       "goals_liga": 3,
       "assists_liga": 2,
-      "goals_champions": 0,
+      "goals_champions": 2,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
@@ -8392,11 +8392,11 @@ var INITIAL_LMI_DATA = {
         "galatasaray": {
           "teamId": "galatasaray",
           "teamName": "Galatasaray",
-          "goals": 3,
+          "goals": 5,
           "assists": 2,
           "goals_liga": 3,
           "assists_liga": 2,
-          "goals_champions": 0,
+          "goals_champions": 2,
           "assists_champions": 0,
           "goals_estelar": 0,
           "assists_estelar": 0
@@ -8454,27 +8454,11 @@ var INITIAL_LMI_DATA = {
       "name": "Weston McKennie",
       "position": "MC",
       "teamId": "galatasaray",
-      "goals": 0,
+      "goals": 1,
       "assists": 0,
       "goals_liga": 0,
       "assists_liga": 0,
-      "goals_champions": 0,
-      "assists_champions": 0,
-      "goals_estelar": 0,
-      "assists_estelar": 0,
-      "cardType": "Normal",
-      "isLegend": false
-    },
-    {
-      "id": "p_1797209876582_14",
-      "name": "Antoine Semenyo",
-      "position": "ED",
-      "teamId": "galatasaray",
-      "goals": 1,
-      "assists": 3,
-      "goals_liga": 1,
-      "assists_liga": 3,
-      "goals_champions": 0,
+      "goals_champions": 1,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
@@ -8485,11 +8469,41 @@ var INITIAL_LMI_DATA = {
           "teamId": "galatasaray",
           "teamName": "Galatasaray",
           "goals": 1,
-          "assists": 3,
+          "assists": 0,
+          "goals_liga": 0,
+          "assists_liga": 0,
+          "goals_champions": 1,
+          "assists_champions": 0,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
+    },
+    {
+      "id": "p_1797209876582_14",
+      "name": "Antoine Semenyo",
+      "position": "ED",
+      "teamId": "galatasaray",
+      "goals": 2,
+      "assists": 4,
+      "goals_liga": 1,
+      "assists_liga": 3,
+      "goals_champions": 1,
+      "assists_champions": 1,
+      "goals_estelar": 0,
+      "assists_estelar": 0,
+      "cardType": "Normal",
+      "isLegend": false,
+      "statsByTeam": {
+        "galatasaray": {
+          "teamId": "galatasaray",
+          "teamName": "Galatasaray",
+          "goals": 2,
+          "assists": 4,
           "goals_liga": 1,
           "assists_liga": 3,
-          "goals_champions": 0,
-          "assists_champions": 0,
+          "goals_champions": 1,
+          "assists_champions": 1,
           "goals_estelar": 0,
           "assists_estelar": 0
         }
@@ -8500,16 +8514,30 @@ var INITIAL_LMI_DATA = {
       "name": "Martín Zubimendi",
       "position": "MCD",
       "teamId": "galatasaray",
-      "goals": 0,
+      "goals": 1,
       "assists": 0,
       "goals_liga": 0,
       "assists_liga": 0,
-      "goals_champions": 0,
+      "goals_champions": 1,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
-      "isLegend": false
+      "isLegend": false,
+      "statsByTeam": {
+        "galatasaray": {
+          "teamId": "galatasaray",
+          "teamName": "Galatasaray",
+          "goals": 1,
+          "assists": 0,
+          "goals_liga": 0,
+          "assists_liga": 0,
+          "goals_champions": 1,
+          "assists_champions": 0,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
     },
     {
       "id": "p_1797209876582_16",
@@ -8593,15 +8621,29 @@ var INITIAL_LMI_DATA = {
       "position": "DC",
       "teamId": "galatasaray",
       "goals": 0,
-      "assists": 0,
+      "assists": 1,
       "goals_liga": 0,
       "assists_liga": 0,
       "goals_champions": 0,
-      "assists_champions": 0,
+      "assists_champions": 1,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
-      "isLegend": false
+      "isLegend": false,
+      "statsByTeam": {
+        "galatasaray": {
+          "teamId": "galatasaray",
+          "teamName": "Galatasaray",
+          "goals": 0,
+          "assists": 1,
+          "goals_liga": 0,
+          "assists_liga": 0,
+          "goals_champions": 0,
+          "assists_champions": 1,
+          "goals_estelar": 0,
+          "assists_estelar": 0
+        }
+      }
     },
     {
       "id": "p_1797209876582_20",
@@ -10365,11 +10407,11 @@ var INITIAL_LMI_DATA = {
       "position": "MP",
       "teamId": "arsenal",
       "goals": 3,
-      "assists": 6,
+      "assists": 7,
       "goals_liga": 3,
       "assists_liga": 6,
       "goals_champions": 0,
-      "assists_champions": 0,
+      "assists_champions": 1,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
@@ -10379,11 +10421,11 @@ var INITIAL_LMI_DATA = {
           "teamId": "arsenal",
           "teamName": "Arsenal",
           "goals": 3,
-          "assists": 6,
+          "assists": 7,
           "goals_liga": 3,
           "assists_liga": 6,
           "goals_champions": 0,
-          "assists_champions": 0,
+          "assists_champions": 1,
           "goals_estelar": 0,
           "assists_estelar": 0
         }
@@ -10425,11 +10467,11 @@ var INITIAL_LMI_DATA = {
       "position": "DC",
       "teamId": "arsenal",
       "goals": 10,
-      "assists": 2,
+      "assists": 3,
       "goals_liga": 10,
       "assists_liga": 2,
       "goals_champions": 0,
-      "assists_champions": 0,
+      "assists_champions": 1,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
@@ -10439,11 +10481,11 @@ var INITIAL_LMI_DATA = {
           "teamId": "arsenal",
           "teamName": "Arsenal",
           "goals": 10,
-          "assists": 2,
+          "assists": 3,
           "goals_liga": 10,
           "assists_liga": 2,
           "goals_champions": 0,
-          "assists_champions": 0,
+          "assists_champions": 1,
           "goals_estelar": 0,
           "assists_estelar": 0
         }
@@ -10454,11 +10496,11 @@ var INITIAL_LMI_DATA = {
       "name": "Gareth Bale",
       "position": "DC",
       "teamId": "arsenal",
-      "goals": 8,
+      "goals": 10,
       "assists": 6,
       "goals_liga": 8,
       "assists_liga": 6,
-      "goals_champions": 0,
+      "goals_champions": 2,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
@@ -10468,11 +10510,11 @@ var INITIAL_LMI_DATA = {
         "arsenal": {
           "teamId": "arsenal",
           "teamName": "Arsenal",
-          "goals": 8,
+          "goals": 10,
           "assists": 6,
           "goals_liga": 8,
           "assists_liga": 6,
-          "goals_champions": 0,
+          "goals_champions": 2,
           "assists_champions": 0,
           "goals_estelar": 0,
           "assists_estelar": 0
@@ -10548,11 +10590,11 @@ var INITIAL_LMI_DATA = {
       "name": "Luis Milla",
       "position": "MC",
       "teamId": "arsenal",
-      "goals": 1,
+      "goals": 2,
       "assists": 1,
       "goals_liga": 1,
       "assists_liga": 1,
-      "goals_champions": 0,
+      "goals_champions": 1,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
@@ -10562,11 +10604,11 @@ var INITIAL_LMI_DATA = {
         "arsenal": {
           "teamId": "arsenal",
           "teamName": "Arsenal",
-          "goals": 1,
+          "goals": 2,
           "assists": 1,
           "goals_liga": 1,
           "assists_liga": 1,
-          "goals_champions": 0,
+          "goals_champions": 1,
           "assists_champions": 0,
           "goals_estelar": 0,
           "assists_estelar": 0
@@ -10703,11 +10745,11 @@ var INITIAL_LMI_DATA = {
       "position": "DC",
       "teamId": "arsenal",
       "goals": 3,
-      "assists": 1,
+      "assists": 2,
       "goals_liga": 3,
       "assists_liga": 1,
       "goals_champions": 0,
-      "assists_champions": 0,
+      "assists_champions": 1,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
@@ -10717,11 +10759,11 @@ var INITIAL_LMI_DATA = {
           "teamId": "arsenal",
           "teamName": "Arsenal",
           "goals": 3,
-          "assists": 1,
+          "assists": 2,
           "goals_liga": 3,
           "assists_liga": 1,
           "goals_champions": 0,
-          "assists_champions": 0,
+          "assists_champions": 1,
           "goals_estelar": 0,
           "assists_estelar": 0
         }
@@ -13074,11 +13116,11 @@ var INITIAL_LMI_DATA = {
       "name": "Erling Haaland",
       "position": "DC",
       "teamId": "acmiln",
-      "goals": 7,
+      "goals": 8,
       "assists": 2,
       "goals_liga": 6,
       "assists_liga": 2,
-      "goals_champions": 1,
+      "goals_champions": 2,
       "assists_champions": 0,
       "goals_estelar": 0,
       "assists_estelar": 0,
@@ -13088,11 +13130,11 @@ var INITIAL_LMI_DATA = {
         "acmiln": {
           "teamId": "acmiln",
           "teamName": "AC Milan",
-          "goals": 7,
+          "goals": 8,
           "assists": 2,
           "goals_liga": 6,
           "assists_liga": 2,
-          "goals_champions": 1,
+          "goals_champions": 2,
           "assists_champions": 0,
           "goals_estelar": 0,
           "assists_estelar": 0
@@ -13104,11 +13146,11 @@ var INITIAL_LMI_DATA = {
       "name": "Cristiano Ronaldo",
       "position": "DC",
       "teamId": "acmiln",
-      "goals": 9,
+      "goals": 10,
       "assists": 3,
       "goals_liga": 9,
       "assists_liga": 2,
-      "goals_champions": 0,
+      "goals_champions": 1,
       "assists_champions": 1,
       "goals_estelar": 0,
       "assists_estelar": 0,
@@ -13118,11 +13160,11 @@ var INITIAL_LMI_DATA = {
         "acmiln": {
           "teamId": "acmiln",
           "teamName": "AC Milan",
-          "goals": 9,
+          "goals": 10,
           "assists": 3,
           "goals_liga": 9,
           "assists_liga": 2,
-          "goals_champions": 0,
+          "goals_champions": 1,
           "assists_champions": 1,
           "goals_estelar": 0,
           "assists_estelar": 0
@@ -13263,11 +13305,11 @@ var INITIAL_LMI_DATA = {
       "position": "ED",
       "teamId": "acmiln",
       "goals": 1,
-      "assists": 2,
+      "assists": 3,
       "goals_liga": 1,
       "assists_liga": 2,
       "goals_champions": 0,
-      "assists_champions": 0,
+      "assists_champions": 1,
       "goals_estelar": 0,
       "assists_estelar": 0,
       "cardType": "Normal",
@@ -13277,11 +13319,11 @@ var INITIAL_LMI_DATA = {
           "teamId": "acmiln",
           "teamName": "AC Milan",
           "goals": 1,
-          "assists": 2,
+          "assists": 3,
           "goals_liga": 1,
           "assists_liga": 2,
           "goals_champions": 0,
-          "assists_champions": 0,
+          "assists_champions": 1,
           "goals_estelar": 0,
           "assists_estelar": 0
         }
@@ -29435,10 +29477,73 @@ var INITIAL_LMI_DATA = {
             "group": "Grupo C",
             "team1Id": "acmiln",
             "team2Id": "arsenal",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 2,
+            "score2": 3,
+            "played": true,
+            "events": [
+              {
+                "playerId": "p_1797210188671_11",
+                "playerName": "Cristiano Ronaldo",
+                "teamId": "acmiln",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210188671_10",
+                "playerName": "Erling Haaland",
+                "teamId": "acmiln",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797210188671_20",
+                "playerName": "Yan Diomande",
+                "teamId": "acmiln",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209977956_11",
+                "playerName": "Gareth Bale",
+                "teamId": "arsenal",
+                "type": "gol",
+                "count": 2
+              },
+              {
+                "playerId": "p_1797209977956_10",
+                "playerName": "Darwin Núñez",
+                "teamId": "arsenal",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209977956_8",
+                "playerName": "Kevin De Bruyne",
+                "teamId": "arsenal",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209977956_16",
+                "playerName": "Luis Milla",
+                "teamId": "arsenal",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209977956_23",
+                "playerName": "Marcus Thuram",
+                "teamId": "arsenal",
+                "type": "asistencia",
+                "count": 1
+              }
+            ],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2027-01-02T03:01:25.280Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2027-01-02T03:01:25.280Z"
           },
           {
             "id": "champions_j2_m4",
@@ -29446,10 +29551,16 @@ var INITIAL_LMI_DATA = {
             "group": "Grupo D",
             "team1Id": "liverpool",
             "team2Id": "intermilan",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 0,
+            "score2": 1,
+            "played": true,
+            "events": [],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2027-01-02T03:09:40.413Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2027-01-02T03:09:40.413Z"
           },
           {
             "id": "champions_j2_m5",
@@ -29457,10 +29568,87 @@ var INITIAL_LMI_DATA = {
             "group": "Grupo E",
             "team1Id": "galatasaray",
             "team2Id": "bocajuniors",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 5,
+            "score2": 2,
+            "played": true,
+            "events": [
+              {
+                "playerId": "p_1797209876582_10",
+                "playerName": "Semih Kılıçsoy",
+                "teamId": "galatasaray",
+                "type": "gol",
+                "count": 2
+              },
+              {
+                "playerId": "p_1797209876582_9",
+                "playerName": "Marco Reus",
+                "teamId": "galatasaray",
+                "type": "asistencia",
+                "count": 2
+              },
+              {
+                "playerId": "p_1797209521281_6",
+                "playerName": "Raphinha",
+                "teamId": "bocajuniors",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209521281_23",
+                "playerName": "Kylian Mbappé",
+                "teamId": "bocajuniors",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209876582_15",
+                "playerName": "Martín Zubimendi",
+                "teamId": "galatasaray",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209876582_19",
+                "playerName": "Viktor Gyökeres",
+                "teamId": "galatasaray",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209876582_13",
+                "playerName": "Weston McKennie",
+                "teamId": "galatasaray",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209876582_14",
+                "playerName": "Antoine Semenyo",
+                "teamId": "galatasaray",
+                "type": "asistencia",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209521281_23",
+                "playerName": "Kylian Mbappé",
+                "teamId": "bocajuniors",
+                "type": "gol",
+                "count": 1
+              },
+              {
+                "playerId": "p_1797209876582_14",
+                "playerName": "Antoine Semenyo",
+                "teamId": "galatasaray",
+                "type": "gol",
+                "count": 1
+              }
+            ],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2027-01-02T03:06:29.442Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2027-01-02T03:06:29.442Z"
           },
           {
             "id": "champions_j2_m6",
@@ -29479,10 +29667,16 @@ var INITIAL_LMI_DATA = {
             "group": "Grupo F",
             "team1Id": "realmadrid",
             "team2Id": "psg",
-            "score1": null,
-            "score2": null,
-            "played": false,
-            "events": []
+            "score1": 0,
+            "score2": 1,
+            "played": true,
+            "events": [],
+            "annulled": false,
+            "tipoResolucion": "disputado",
+            "motivoResolucion": "",
+            "updatedAt": "2027-01-02T03:10:17.722Z",
+            "registeredBy": "Administrador Principal",
+            "registeredAt": "2027-01-02T03:10:17.722Z"
           }
         ]
       },
@@ -29779,6 +29973,214 @@ var INITIAL_LMI_DATA = {
     "estelar": []
   },
   "matchHistory": [
+    {
+      "id": "match_1798859417722",
+      "timestamp": 1798859417722,
+      "date": "01 ene 2027, 09:10 p.m.",
+      "competition": "champions",
+      "jornada": 2,
+      "fixtureMatchId": "champions_j2_m7",
+      "phase": "Jornada 2",
+      "team1Id": "realmadrid",
+      "team1Name": "Real Madrid",
+      "team1Logo": "Logos Equipos/realmadrid.webp",
+      "score1": 0,
+      "team2Id": "psg",
+      "team2Name": "PSG",
+      "team2Logo": "Logos Equipos/psg.png",
+      "score2": 1,
+      "events": [],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2027-01-02T03:10:17.722Z"
+    },
+    {
+      "id": "match_1798859380413",
+      "timestamp": 1798859380413,
+      "date": "01 ene 2027, 09:09 p.m.",
+      "competition": "champions",
+      "jornada": 2,
+      "fixtureMatchId": "champions_j2_m4",
+      "phase": "Jornada 2",
+      "team1Id": "liverpool",
+      "team1Name": "Liverpool",
+      "team1Logo": "Logos Equipos/liverpool.png",
+      "score1": 0,
+      "team2Id": "intermilan",
+      "team2Name": "Inter Milan",
+      "team2Logo": "Logos Equipos/intermilan.webp",
+      "score2": 1,
+      "events": [],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2027-01-02T03:09:40.414Z"
+    },
+    {
+      "id": "match_1798859189442",
+      "timestamp": 1798859189442,
+      "date": "01 ene 2027, 09:06 p.m.",
+      "competition": "champions",
+      "jornada": 2,
+      "fixtureMatchId": "champions_j2_m5",
+      "phase": "Jornada 2",
+      "team1Id": "galatasaray",
+      "team1Name": "Galatasaray",
+      "team1Logo": "Logos Equipos/galatasaray.png",
+      "score1": 5,
+      "team2Id": "bocajuniors",
+      "team2Name": "Boca Juniors",
+      "team2Logo": "Logos Equipos/boca.png",
+      "score2": 2,
+      "events": [
+        {
+          "playerId": "p_1797209876582_10",
+          "playerName": "Semih Kılıçsoy",
+          "teamId": "galatasaray",
+          "type": "gol",
+          "count": 2
+        },
+        {
+          "playerId": "p_1797209876582_9",
+          "playerName": "Marco Reus",
+          "teamId": "galatasaray",
+          "type": "asistencia",
+          "count": 2
+        },
+        {
+          "playerId": "p_1797209521281_6",
+          "playerName": "Raphinha",
+          "teamId": "bocajuniors",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209521281_23",
+          "playerName": "Kylian Mbappé",
+          "teamId": "bocajuniors",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209876582_15",
+          "playerName": "Martín Zubimendi",
+          "teamId": "galatasaray",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209876582_19",
+          "playerName": "Viktor Gyökeres",
+          "teamId": "galatasaray",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209876582_13",
+          "playerName": "Weston McKennie",
+          "teamId": "galatasaray",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209876582_14",
+          "playerName": "Antoine Semenyo",
+          "teamId": "galatasaray",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209521281_23",
+          "playerName": "Kylian Mbappé",
+          "teamId": "bocajuniors",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209876582_14",
+          "playerName": "Antoine Semenyo",
+          "teamId": "galatasaray",
+          "type": "gol",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2027-01-02T03:06:29.443Z"
+    },
+    {
+      "id": "match_1798858885280",
+      "timestamp": 1798858885280,
+      "date": "01 ene 2027, 09:01 p.m.",
+      "competition": "champions",
+      "jornada": 2,
+      "fixtureMatchId": "champions_j2_m3",
+      "phase": "Jornada 2",
+      "team1Id": "acmiln",
+      "team1Name": "AC Milan",
+      "team1Logo": "Logos Equipos/acmilan.webp",
+      "score1": 2,
+      "team2Id": "arsenal",
+      "team2Name": "Arsenal",
+      "team2Logo": "Logos Equipos/arsenal.png",
+      "score2": 3,
+      "events": [
+        {
+          "playerId": "p_1797210188671_11",
+          "playerName": "Cristiano Ronaldo",
+          "teamId": "acmiln",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210188671_10",
+          "playerName": "Erling Haaland",
+          "teamId": "acmiln",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797210188671_20",
+          "playerName": "Yan Diomande",
+          "teamId": "acmiln",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209977956_11",
+          "playerName": "Gareth Bale",
+          "teamId": "arsenal",
+          "type": "gol",
+          "count": 2
+        },
+        {
+          "playerId": "p_1797209977956_10",
+          "playerName": "Darwin Núñez",
+          "teamId": "arsenal",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209977956_8",
+          "playerName": "Kevin De Bruyne",
+          "teamId": "arsenal",
+          "type": "asistencia",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209977956_16",
+          "playerName": "Luis Milla",
+          "teamId": "arsenal",
+          "type": "gol",
+          "count": 1
+        },
+        {
+          "playerId": "p_1797209977956_23",
+          "playerName": "Marcus Thuram",
+          "teamId": "arsenal",
+          "type": "asistencia",
+          "count": 1
+        }
+      ],
+      "registeredBy": "Administrador Principal",
+      "registeredAt": "2027-01-02T03:01:25.281Z"
+    },
     {
       "id": "match_1798837053576",
       "timestamp": 1798837053576,
