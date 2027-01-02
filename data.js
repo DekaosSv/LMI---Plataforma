@@ -980,7 +980,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Gran Parque Central",
       "manager": "Eduardo",
-      "budget": -317000000,
+      "budget": -267000000,
       "initialBudget": 800000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -1008,7 +1008,7 @@ var INITIAL_LMI_DATA = {
           "liga": {
             "posicion": 14,
             "premio": 120,
-            "goleadores": 0,
+            "goleadores": 50,
             "asistidores": 0
           },
           "copaEstelar": {
@@ -1024,8 +1024,8 @@ var INITIAL_LMI_DATA = {
           "pretemporada": 0,
           "adicionales": 0
         },
-        "balanceTemporada": 120,
-        "presupuestoFinal": -317
+        "balanceTemporada": 170,
+        "presupuestoFinal": -267
       },
       "hidden": false
     },
@@ -41707,7 +41707,7 @@ var INITIAL_LMI_DATA = {
         "liga": {
           "posicion": 14,
           "premio": 120,
-          "goleadores": 0,
+          "goleadores": 50,
           "asistidores": 0
         },
         "copaEstelar": {
@@ -41723,8 +41723,8 @@ var INITIAL_LMI_DATA = {
         "pretemporada": 0,
         "adicionales": 0
       },
-      "balanceTemporada": 120,
-      "presupuestoFinal": -317
+      "balanceTemporada": 170,
+      "presupuestoFinal": -267
     },
     "olympiquelyon": {
       "excelName": "Olympique Lyon",
