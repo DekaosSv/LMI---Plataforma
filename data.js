@@ -14158,39 +14158,39 @@ var INITIAL_LMI_DATA = {
   "championsLeagueMatches": [
     {
       "fase": "Ronda Previa 1",
-      "team1": "Mejor líder #5",
+      "team1": "Como 1907",
       "score1": "",
-      "team2": "2° Grupo F",
+      "team2": "Chelsea FC",
       "score2": "",
       "estado": "Pendiente"
     },
     {
       "fase": "Ronda Previa 2",
-      "team1": "Mejor líder #6",
+      "team1": "Olympique Lyon",
       "score1": "",
-      "team2": "2° Grupo E",
+      "team2": "Stade Rennais",
       "score2": "",
       "estado": "Pendiente"
     },
     {
       "fase": "Ronda Previa 3",
-      "team1": "2° Grupo A",
+      "team1": "PSG",
       "score1": "",
-      "team2": "2° Grupo D",
+      "team2": "Bayer 04 Leverkusen",
       "score2": "",
       "estado": "Pendiente"
     },
     {
       "fase": "Ronda Previa 4",
-      "team1": "2° Grupo B",
+      "team1": "Galatasaray",
       "score1": "",
-      "team2": "2° Grupo C",
+      "team2": "Arsenal",
       "score2": "",
       "estado": "Pendiente"
     },
     {
       "fase": "Cuartos 1",
-      "team1": "Mejor líder #1",
+      "team1": "Borussia Dortmund",
       "score1": "",
       "team2": "Ganador Ronda Previa 1",
       "score2": "",
@@ -14198,7 +14198,7 @@ var INITIAL_LMI_DATA = {
     },
     {
       "fase": "Cuartos 2",
-      "team1": "Mejor líder #2",
+      "team1": "Inter Milan",
       "score1": "",
       "team2": "Ganador Ronda Previa 2",
       "score2": "",
@@ -14206,7 +14206,7 @@ var INITIAL_LMI_DATA = {
     },
     {
       "fase": "Cuartos 3",
-      "team1": "Mejor líder #3",
+      "team1": "FC Barcelona",
       "score1": "",
       "team2": "Ganador Ronda Previa 3",
       "score2": "",
@@ -14214,7 +14214,7 @@ var INITIAL_LMI_DATA = {
     },
     {
       "fase": "Cuartos 4",
-      "team1": "Mejor líder #4",
+      "team1": "Manchester United",
       "score1": "",
       "team2": "Ganador Ronda Previa 4",
       "score2": "",
