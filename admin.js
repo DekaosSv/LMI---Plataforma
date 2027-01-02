@@ -11556,7 +11556,11 @@ const AdminApp = {
       }
       const leaders = [...firsts].sort(LMIChampions12.rendimiento);
       const runners = [...seconds].sort(LMIChampions12.rendimiento);
-      const bracket = LMIChampions12.cuadro(leaders.map(x=>x.team.name), runners.map(x=>x.team.name), LMIChampions12.protegidos(this.data));
+      const originGroups = Object.fromEntries([...leaders, ...runners].map(x=>[x.team.name,x.originGroup]));
+      let bracket;
+      try {
+        bracket = LMIChampions12.cuadro(leaders.map(x=>x.team.name), runners.map(x=>x.team.name), LMIChampions12.protegidos(this.data), originGroups);
+      } catch (error) { this.showToast(error.message, 'error'); return; }
       const previous = this.data.championsLeagueMatches;
       this.data.championsLeagueMatches = bracket;
       this.markDirty();

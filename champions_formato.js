@@ -13,7 +13,7 @@
     }
     return String(a.team?.name || '').localeCompare(String(b.team?.name || ''), 'es');
   }
-  function cuadro(lideres, segundos, protegidos = []) {
+  function cuadro(lideres, segundos, protegidos = [], grupos = {}) {
     if (lideres.length !== 6 || segundos.length !== 6 || new Set([...lideres, ...segundos]).size !== 12) {
       throw new Error('El formato requiere los dos primeros de seis grupos: 12 clubes distintos.');
     }
@@ -28,6 +28,35 @@
     if(protegidos.length===2) {
       const a=lugar(protegidos[0]),b=lugar(protegidos[1]);
       if(a&&b&&a.half===b.half){const opposite=(b.index+b.jump)%b.list.length;[b.list[b.index],b.list[opposite]]=[b.list[opposite],b.list[b.index]];}
+    }
+    // Solve each quarter as three possible opponents: its bye and both preliminary clubs.
+    // Checking all three pairs also prevents a group rematch regardless of who advances.
+    if (Object.keys(grupos).length) {
+      const names = [...lideres, ...segundos];
+      if (names.some(name => !grupos[name])) throw new Error('Falta el grupo de origen de un clasificado.');
+      const pool = [...resto];
+      const assigned = [];
+      const halfOf = name => {
+        const bye = directos.indexOf(name);
+        if (bye >= 0) return Math.floor(bye / 2);
+        const pos = assigned.indexOf(name);
+        return pos >= 0 ? Math.floor(pos / 4) : null;
+      };
+      function solve(round, remaining) {
+        if (round === 4) return true;
+        for (let i=0;i<remaining.length;i++) for (let j=i+1;j<remaining.length;j++) {
+          const a=remaining[i], b=remaining[j], bye=directos[round];
+          if (grupos[a]===grupos[b] || grupos[a]===grupos[bye] || grupos[b]===grupos[bye]) continue;
+          assigned.push(a,b);
+          const halves=protegidos.map(halfOf);
+          const separated=halves.length!==2 || halves.includes(null) || halves[0]!==halves[1];
+          if (separated && solve(round+1,remaining.filter((_,k)=>k!==i&&k!==j))) return true;
+          assigned.splice(-2);
+        }
+        return false;
+      }
+      if (!solve(0,pool)) throw new Error('No existe un cuadro compatible con los grupos y la separación hasta la final.');
+      previa.splice(0,previa.length,...assigned);
     }
     const matches=[];
     const add=(fase,team1,team2)=>matches.push({fase,team1,score1:'',team2,score2:'',estado:'Pendiente'});

@@ -14158,15 +14158,15 @@ var INITIAL_LMI_DATA = {
   "championsLeagueMatches": [
     {
       "fase": "Ronda Previa 1",
-      "team1": "Como 1907",
+      "team1": "PSG",
       "score1": "",
-      "team2": "Chelsea FC",
+      "team2": "Arsenal",
       "score2": "",
       "estado": "Pendiente"
     },
     {
       "fase": "Ronda Previa 2",
-      "team1": "Olympique Lyon",
+      "team1": "Como 1907",
       "score1": "",
       "team2": "Stade Rennais",
       "score2": "",
@@ -14174,9 +14174,9 @@ var INITIAL_LMI_DATA = {
     },
     {
       "fase": "Ronda Previa 3",
-      "team1": "PSG",
+      "team1": "Olympique Lyon",
       "score1": "",
-      "team2": "Bayer 04 Leverkusen",
+      "team2": "Chelsea FC",
       "score2": "",
       "estado": "Pendiente"
     },
@@ -14184,7 +14184,7 @@ var INITIAL_LMI_DATA = {
       "fase": "Ronda Previa 4",
       "team1": "Galatasaray",
       "score1": "",
-      "team2": "Arsenal",
+      "team2": "Bayer 04 Leverkusen",
       "score2": "",
       "estado": "Pendiente"
     },
