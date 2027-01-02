@@ -74,7 +74,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Estadio Alberto J. Armando",
       "manager": "Luis Fajardo",
-      "budget": 1200000000,
+      "budget": 885000000,
       "initialBudget": 759000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -87,7 +87,7 @@ var INITIAL_LMI_DATA = {
         "season": "Temporada 14",
         "webVisible": true,
         "presupuestoAnterior": 903,
-        "gastosRenovaciones": 0,
+        "gastosRenovaciones": 315,
         "ingresos": {
           "liga": {
             "posicion": 12,
@@ -109,7 +109,7 @@ var INITIAL_LMI_DATA = {
           "adicionales": 0
         },
         "balanceTemporada": 297,
-        "presupuestoFinal": 1200
+        "presupuestoFinal": 885
       },
       "stats": {
         "played": 0,
@@ -433,7 +433,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Santiago Bernabéu",
       "manager": "Duvan Ardila",
-      "budget": 849000000,
+      "budget": 649000000,
       "initialBudget": 223000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -443,14 +443,14 @@ var INITIAL_LMI_DATA = {
       "budgetDetails": {
         "excelName": "Real Madrid",
         "teamId": "realmadrid",
-        "season": "TEMP 13",
+        "season": "Temporada 14",
         "webVisible": true,
-        "presupuestoAnterior": 767,
-        "gastosRenovaciones": 298,
+        "presupuestoAnterior": 849,
+        "gastosRenovaciones": 0,
         "ingresos": {
           "liga": {
-            "posicion": 9,
-            "premio": 150,
+            "posicion": 19,
+            "premio": -200,
             "goleadores": 0,
             "asistidores": 0
           },
@@ -460,15 +460,15 @@ var INITIAL_LMI_DATA = {
             "goleadorAsistidor": 0
           },
           "champions": {
-            "fase": "Octavos",
-            "premio": 150,
+            "fase": null,
+            "premio": 0,
             "goleadorAsistidor": 0
           },
-          "pretemporada": 80,
+          "pretemporada": 0,
           "adicionales": 0
         },
-        "balanceTemporada": 380,
-        "presupuestoFinal": 849
+        "balanceTemporada": -200,
+        "presupuestoFinal": 649
       },
       "stats": {
         "played": 0,
@@ -1088,7 +1088,7 @@ var INITIAL_LMI_DATA = {
       },
       "stadium": "Parc Olympique Lyonnais",
       "manager": "David Gonzalez",
-      "budget": 1493000000,
+      "budget": 1155000000,
       "initialBudget": 583000000,
       "legendChangeNote": "",
       "legendRemoveNote": "",
@@ -1111,7 +1111,7 @@ var INITIAL_LMI_DATA = {
         "season": "Temporada 14",
         "webVisible": true,
         "presupuestoAnterior": 793,
-        "gastosRenovaciones": 0,
+        "gastosRenovaciones": 338,
         "ingresos": {
           "liga": {
             "posicion": 5,
@@ -1133,7 +1133,7 @@ var INITIAL_LMI_DATA = {
           "adicionales": 0
         },
         "balanceTemporada": 700,
-        "presupuestoFinal": 1493
+        "presupuestoFinal": 1155
       },
       "hidden": false
     },
@@ -41143,7 +41143,7 @@ var INITIAL_LMI_DATA = {
       "season": "Temporada 14",
       "webVisible": true,
       "presupuestoAnterior": 903,
-      "gastosRenovaciones": 0,
+      "gastosRenovaciones": 315,
       "ingresos": {
         "liga": {
           "posicion": 12,
@@ -41165,7 +41165,7 @@ var INITIAL_LMI_DATA = {
         "adicionales": 0
       },
       "balanceTemporada": 297,
-      "presupuestoFinal": 1200
+      "presupuestoFinal": 885
     },
     "galatasaray": {
       "excelName": "Galatasaray",
@@ -41672,14 +41672,14 @@ var INITIAL_LMI_DATA = {
     "realmadrid": {
       "excelName": "Real Madrid",
       "teamId": "realmadrid",
-      "season": "TEMP 13",
+      "season": "Temporada 14",
       "webVisible": true,
-      "presupuestoAnterior": 767,
-      "gastosRenovaciones": 298,
+      "presupuestoAnterior": 849,
+      "gastosRenovaciones": 0,
       "ingresos": {
         "liga": {
-          "posicion": 9,
-          "premio": 150,
+          "posicion": 19,
+          "premio": -200,
           "goleadores": 0,
           "asistidores": 0
         },
@@ -41689,15 +41689,15 @@ var INITIAL_LMI_DATA = {
           "goleadorAsistidor": 0
         },
         "champions": {
-          "fase": "Octavos",
-          "premio": 150,
+          "fase": null,
+          "premio": 0,
           "goleadorAsistidor": 0
         },
-        "pretemporada": 80,
+        "pretemporada": 0,
         "adicionales": 0
       },
-      "balanceTemporada": 380,
-      "presupuestoFinal": 849
+      "balanceTemporada": -200,
+      "presupuestoFinal": 649
     },
     "losclille": {
       "excelName": "LOSC Lille",
@@ -41815,7 +41815,7 @@ var INITIAL_LMI_DATA = {
       "season": "Temporada 14",
       "webVisible": true,
       "presupuestoAnterior": 793,
-      "gastosRenovaciones": 0,
+      "gastosRenovaciones": 338,
       "ingresos": {
         "liga": {
           "posicion": 5,
@@ -41837,7 +41837,7 @@ var INITIAL_LMI_DATA = {
         "adicionales": 0
       },
       "balanceTemporada": 700,
-      "presupuestoFinal": 1493
+      "presupuestoFinal": 1155
     },
     "adodenhaag": {
       "excelName": "ADO Den Haag",
