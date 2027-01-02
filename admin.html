@@ -21,7 +21,8 @@
   </script>
   <link rel="stylesheet" href="actividad.css?v=20261213-completo">
   <link rel="stylesheet" href="mesa_partido.css?v=1">
-  <link rel="stylesheet" href="admin_competicion.css?v=pendientes-v2">
+  <link rel="stylesheet" href="admin_competicion.css?v=champions12-local-v1">
+  <link rel="stylesheet" href="champions_formato.css?v=12clasificados-v1">
 </head>
 <body>
 
@@ -694,14 +695,15 @@
           <div class="card-header" style="border-bottom: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; gap: 1rem;">
             <div>
               <h3 class="card-title" style="color: #38bdf8;"><i class="fa-solid fa-sitemap"></i> Cuadro Oficial de Eliminatorias &bull; Champions League</h3>
-              <p class="card-desc">Llaves y resultados actualizados de los 8 mejores clubes clasificados de la Fase Regular (1° vs 8°, 2° vs 7°, 3° vs 6°, 4° vs 5°). Puedes exportar el cuadro completo a imagen.</p>
+              <p class="card-desc">Fase 2 de Champions: ronda previa y eliminatorias de los clubes clasificados, según el formato de la temporada. Puedes exportar el cuadro completo a imagen.</p>
             </div>
             <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
               <div style="display: flex; align-items: center; gap: 0.4rem;">
                 <label for="champions-phase-filter-admin" style="font-size: 0.85rem; font-weight: 700; color: #38bdf8;">Fase a ver / exportar:</label>
                 <select id="champions-phase-filter-admin" class="form-select" style="padding: 0.45rem 0.85rem; font-size: 0.85rem; font-weight: 700; border-radius: var(--radius-md); background: #0c1c38; color: #e0f2fe; border: 1.5px solid #0284c7; cursor: pointer;">
-                  <option value="all">Todas las Fases (Cuadro Completo - 16 Clubes)</option>
-                  <option value="octavos">Solo Octavos de Final (16 Clubes)</option>
+                  <option value="all">Todas las Fases (Cuadro Completo)</option>
+                  <option value="previa">Ronda previa (8 clubes)</option>
+                  <option value="octavos">Solo Octavos de Final</option>
                   <option value="cuartos">Solo Cuartos de Final</option>
                   <option value="semis">Solo Semifinales</option>
                   <option value="final">Solo Gran Final</option>
@@ -3919,16 +3921,17 @@
   <div class="toast-box" id="toast-box"></div>
 
   <!-- Application Logic with cache-busting -->
+  <script src="champions_formato.js?v=12clasificados-v1"></script>
   <script src="season.js?v=mesas-bajas-v2"></script>
   <script src="actividad.js?v=mesas-bajas-v1"></script>
   <script src="actividad_ui.js?v=20261214-plazo-fijo"></script>
   <script src="actividad_admin.js?v=20261213-actividad-completo"></script>
-  <script src="data.js?v=1798837077"></script>
+  <script src="data.js?v=champions12-local-v1"></script>
   <script src="config.local.js"></script>
   <script src="src/data-provider.js"></script>
-  <script src="admin.js?v=1798837077"></script>
+  <script src="admin.js?v=champions12-local-v1"></script>
   <script src="mesa_partido.js?v=1"></script>
   <script src="historial_goles.js?v=admin-asistencias-v1"></script>
-  <script src="admin_competicion.js?v=pendientes-v2"></script>
+  <script src="admin_competicion.js?v=champions12-local-v1"></script>
 </body>
 </html>

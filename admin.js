@@ -1738,7 +1738,8 @@ const AdminApp = {
 
     const subtitleEl = document.getElementById('champions-admin-subtitle');
     const phaseTitles = {
-      'all': 'CUADRO OFICIAL DE ELIMINATORIAS (16 CLUBES)',
+      'all': (typeof LMIChampions12 !== 'undefined' && LMIChampions12.activo(this.data)) ? 'FASE 2 · ELIMINATORIAS (12 CLASIFICADOS)' : 'CUADRO OFICIAL DE ELIMINATORIAS (16 CLUBES)',
+      'previa': 'RONDA PREVIA (8 CLUBES) · PARTIDO ÚNICO',
       'octavos': 'OCTAVOS DE FINAL (16 CLUBES) • RESULTADOS OFICIALES',
       'cuartos': 'CUARTOS DE FINAL (8 CLUBES) • RESULTADOS OFICIALES',
       'semis': 'SEMIFINALES (4 CLUBES) • RESULTADOS OFICIALES',
@@ -2165,7 +2166,7 @@ const AdminApp = {
       const dataUrl = canvas.toDataURL('image/png');
       const a = document.createElement('a');
       a.href = dataUrl;
-      const fileSuffix = isSinglePhase ? phaseFilter.toUpperCase() : 'Eliminatorias_Top8';
+      const fileSuffix = isSinglePhase ? phaseFilter.toUpperCase() : (typeof LMIChampions12 !== 'undefined' && LMIChampions12.activo(this.data)) ? '12_Clasificados' : 'Eliminatorias_Top8';
       const seasonSuffix = (this.data && this.data.season) ? `_${this.data.season.replace(/\s+/g, '_')}` : '_T13';
     a.download = `LMI_Champions_League_${fileSuffix}${seasonSuffix}.png`;
       document.body.appendChild(a);
@@ -2608,7 +2609,7 @@ const AdminApp = {
 
   async generateChampionsPlayoffs() {
     if (!this.data || !this.data.teams || !this.data.fixtures || !this.data.fixtures.champions) return;
-    if (this.data.championsQualificationConfig?.finalOnlyPair?.length === 2) return await this.syncDynamicGroupQualifiersToKnockout();
+    if ((typeof LMIChampions12 !== 'undefined' && LMIChampions12.activo(this.data)) || this.data.championsQualificationConfig?.finalOnlyPair?.length === 2) return await this.syncDynamicGroupQualifiersToKnockout();
     if (!confirm('¿Deseas sincronizar los 16 clubes clasificados a los Octavos de Final de la UEFA Champions League (los 2 primeros de cada grupo + los 4 mejores terceros)?\\n\\nEsto calculará las posiciones de los 6 grupos y armará las llaves oficiales de Octavos de Final.')) {
       return;
     }
@@ -3456,6 +3457,14 @@ const AdminApp = {
   async executeApplyMatchResults() {
     const comp = document.getElementById('match-competition').value;
     const phase = document.getElementById('match-phase').value;
+    if (comp === 'champions_ko' && typeof LMIChampions12 !== 'undefined' && LMIChampions12.activo(this.data)) {
+      const match = (this.data.championsLeagueMatches || []).find(m=>m.fase===phase);
+      const known = name => (this.data.teams || []).some(t=>t.name===name);
+      if (!match || !known(match.team1) || !known(match.team2)) {
+        this.showToast('Esta llave aún no tiene ambos clubes definidos. Completa la fase anterior.', 'error');return;
+      }
+    }
+
     const team1Id = document.getElementById('match-team1-select').value;
     const team2Id = document.getElementById('match-team2-select').value;
     const score1 = parseInt(document.getElementById('match-score1').value, 10) || 0;
@@ -3690,7 +3699,11 @@ const AdminApp = {
               'semifinal 2': { phase: 'final', teamSlot: 'team2' }
             };
 
-            const dest = bracketMapping[tieBaseLower];
+            let dest = bracketMapping[tieBaseLower];
+            if (comp === 'champions_ko' && typeof LMIChampions12 !== 'undefined' && LMIChampions12.activo(this.data)) {
+              const previa = tieBaseLower.match(/^ronda previa ([1-4])$/);
+              if (previa) dest = {phase:`Cuartos ${previa[1]}`,teamSlot:'team2'};
+            }
             if (dest && !replacedByPlaceholder) {
               const nextSingle = matchArray.find(m => m.fase && m.fase.toLowerCase() === dest.phase.toLowerCase());
               const nextIda = matchArray.find(m => m.fase && m.fase.toLowerCase() === `${dest.phase.toLowerCase()} (ida)`);
@@ -11157,6 +11170,11 @@ const AdminApp = {
         bestThirdsCount: bestThirdsNeeded,
         targetKoSize: koTarget
       };
+      if (comp === 'champions' && typeof LMIChampions12 !== 'undefined' && LMIChampions12.activo(this.data) && groupNames.length === 6) {
+        plan.koMatches = LMIChampions12.provisional(groupNames);
+        plan.totalKoMatches = plan.koMatches.length;
+        plan.qualificationConfig = {...this.data.championsQualificationConfig, groupCount:6, directQualifiers:12, bestThirdsCount:0, targetKoSize:8};
+      }
     } else if (format === 'knockout_only') {
       const teamNames = selectedTeams.map(t => t.name);
       plan.koMatches = this.generateDynamicKnockoutBracket(teamNames, koLegsMode, koStageOpt);
@@ -11530,6 +11548,23 @@ const AdminApp = {
       if (b.gf !== a.gf) return b.gf - a.gf;
       return (a.team.name || '').localeCompare(b.team.name || '');
     });
+
+    if (typeof LMIChampions12 !== 'undefined' && LMIChampions12.activo(this.data)) {
+      if ((this.data.championsLeagueMatches || []).some(m => m.played || m.estado === 'Finalizado')) {
+        this.showToast('Las eliminatorias ya tienen resultados. No se puede volver a sortear el cuadro.', 'error');
+        return;
+      }
+      const leaders = [...firsts].sort(LMIChampions12.rendimiento);
+      const runners = [...seconds].sort(LMIChampions12.rendimiento);
+      const bracket = LMIChampions12.cuadro(leaders.map(x=>x.team.name), runners.map(x=>x.team.name), LMIChampions12.protegidos(this.data));
+      const previous = this.data.championsLeagueMatches;
+      this.data.championsLeagueMatches = bracket;
+      this.markDirty();
+      if (await this.saveData(true) === false) { this.data.championsLeagueMatches = previous; return; }
+      this.onCompetitionChange();this.renderChampionsAdminBracket();
+      this.showToast('12 clasificados confirmados: 4 líderes a cuartos y 8 clubes a la ronda previa.', 'success');
+      return;
+    }
 
     const savedQualification = this.data.championsQualificationConfig || {};
     const koStageSel = document.getElementById('tgen-ko-stage')?.value || 'auto';

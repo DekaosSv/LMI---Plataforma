@@ -15599,55 +15599,23 @@ var INITIAL_LMI_DATA = {
   "copaEstelarMatches": [],
   "championsLeagueMatches": [
     {
-      "fase": "Octavos 1",
-      "team1": "1° Grupo A",
-      "score1": "",
-      "team2": "Mejor 3° #4",
-      "score2": "",
-      "estado": "Pendiente"
-    },
-    {
-      "fase": "Octavos 2",
-      "team1": "1° Grupo B",
-      "score1": "",
-      "team2": "Mejor 3° #3",
-      "score2": "",
-      "estado": "Pendiente"
-    },
-    {
-      "fase": "Octavos 3",
-      "team1": "1° Grupo C",
-      "score1": "",
-      "team2": "Mejor 3° #2",
-      "score2": "",
-      "estado": "Pendiente"
-    },
-    {
-      "fase": "Octavos 4",
-      "team1": "1° Grupo D",
-      "score1": "",
-      "team2": "Mejor 3° #1",
-      "score2": "",
-      "estado": "Pendiente"
-    },
-    {
-      "fase": "Octavos 5",
-      "team1": "1° Grupo E",
+      "fase": "Ronda Previa 1",
+      "team1": "Mejor líder #5",
       "score1": "",
       "team2": "2° Grupo F",
       "score2": "",
       "estado": "Pendiente"
     },
     {
-      "fase": "Octavos 6",
-      "team1": "1° Grupo F",
+      "fase": "Ronda Previa 2",
+      "team1": "Mejor líder #6",
       "score1": "",
       "team2": "2° Grupo E",
       "score2": "",
       "estado": "Pendiente"
     },
     {
-      "fase": "Octavos 7",
+      "fase": "Ronda Previa 3",
       "team1": "2° Grupo A",
       "score1": "",
       "team2": "2° Grupo D",
@@ -15655,7 +15623,7 @@ var INITIAL_LMI_DATA = {
       "estado": "Pendiente"
     },
     {
-      "fase": "Octavos 8",
+      "fase": "Ronda Previa 4",
       "team1": "2° Grupo B",
       "score1": "",
       "team2": "2° Grupo C",
@@ -15664,33 +15632,33 @@ var INITIAL_LMI_DATA = {
     },
     {
       "fase": "Cuartos 1",
-      "team1": "Ganador Octavos 1",
+      "team1": "Mejor líder #1",
       "score1": "",
-      "team2": "Ganador Octavos 2",
+      "team2": "Ganador Ronda Previa 1",
       "score2": "",
       "estado": "Pendiente"
     },
     {
       "fase": "Cuartos 2",
-      "team1": "Ganador Octavos 3",
+      "team1": "Mejor líder #2",
       "score1": "",
-      "team2": "Ganador Octavos 4",
+      "team2": "Ganador Ronda Previa 2",
       "score2": "",
       "estado": "Pendiente"
     },
     {
       "fase": "Cuartos 3",
-      "team1": "Ganador Octavos 5",
+      "team1": "Mejor líder #3",
       "score1": "",
-      "team2": "Ganador Octavos 6",
+      "team2": "Ganador Ronda Previa 3",
       "score2": "",
       "estado": "Pendiente"
     },
     {
       "fase": "Cuartos 4",
-      "team1": "Ganador Octavos 7",
+      "team1": "Mejor líder #4",
       "score1": "",
-      "team2": "Ganador Octavos 8",
+      "team2": "Ganador Ronda Previa 4",
       "score2": "",
       "estado": "Pendiente"
     },
@@ -43157,12 +43125,18 @@ var INITIAL_LMI_DATA = {
   "championsQualificationConfig": {
     "groupCount": 6,
     "directQualifiers": 12,
-    "bestThirdsCount": 4,
-    "targetKoSize": 16,
+    "bestThirdsCount": 0,
+    "targetKoSize": 8,
     "finalOnlyPair": [
       "fcbarcelona",
       "como1907"
-    ]
+    ],
+    "format": "top2_playoff12",
+    "season": "Temporada 14",
+    "qualifiedTeamCount": 12,
+    "byesToQuarterfinals": 4,
+    "leaderRanking": "per_match",
+    "knockoutLegs": "single"
   },
   "loanContracts": [
     {

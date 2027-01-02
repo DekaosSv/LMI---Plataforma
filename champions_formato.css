@@ -1,0 +1,9 @@
+.champions-stage-switch { display:flex;gap:12px;flex-wrap:wrap;margin:0 0 20px; }
+.champions-stage-switch button { border:1px solid #3278b2;border-radius:12px;background:#0b2445;color:#d3eaff;font:inherit;font-weight:800;padding:14px 22px;cursor:pointer; }
+.champions-stage-switch button[aria-pressed="true"] { background:#ffcf00;color:#10213c;border-color:#ffcf00;box-shadow:0 4px 16px #ffcf0033; }
+.champions-stage-switch button:focus-visible { outline:3px solid #38bdf8;outline-offset:3px; }
+.champions-stage-switch[hidden],.champions-format-note[hidden]{display:none!important}
+.champions-format-note { margin:0 0 16px;padding:14px 18px;border:1px solid #246da3;border-radius:12px;background:#0b294a;color:#d5eaff;line-height:1.6; }
+.champions-format-note small { display:block;color:#9bc5e5; }
+#champions-groups-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))!important; }
+@media(max-width:560px){.champions-stage-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.champions-stage-switch button{padding:12px 8px;font-size:.83rem}.champions-format-note{padding:12px;font-size:.85rem}}

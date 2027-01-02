@@ -1125,8 +1125,32 @@ window.viewTournamentStats = viewTournamentStats;
 
 let currentChampionsSubTab = 'groups';
 
+function championsTwelveActive() {
+  return typeof LMIChampions12 !== 'undefined' && LMIChampions12.activo(lmiData);
+}
+function updateChampionsStageControls(tab = 'groups') {
+  const active = championsTwelveActive(), stage = tab === 'playoffs' ? 2 : 1;
+  const bar = document.getElementById('champions-stage-switch');
+  if (!bar) return;
+  bar.hidden = !active;
+  const note = document.getElementById('champions-stage-description');
+  if (note) {
+    note.hidden = !active;
+    note.innerHTML = stage === 1 ? '<strong>Fase 1 · Grupos</strong> — Clasifican los dos primeros de cada grupo: 12 clubes. Los terceros quedan eliminados.' : '<strong>Fase 2 · Eliminatorias</strong> — Cuatro mejores líderes a cuartos. Los otros ocho clubes juegan la ronda previa.<small>Los líderes se ordenan por puntos por partido, diferencia de goles por partido y goles a favor por partido. La ronda previa, cuartos, semifinales y final se juegan a partido único.</small>';
+  }
+  for (const number of [1,2]) document.getElementById(`btn-champions-stage-${number}`)?.setAttribute('aria-pressed',String(stage === number));
+  const nav = document.getElementById('champions-subnav-buttons');if(nav)nav.style.display=active&&stage===2?'none':'flex';
+  for (const id of ['btn-subtab-champions-thirds','btn-subtab-champions-playoffs']) { const button=document.getElementById(id);if(button)button.style.display=active?'none':''; }
+  const thirds = document.getElementById('champions-view-thirds');if(active&&thirds)thirds.style.display='none';
+}
+function switchChampionsStage(stage) { switchChampionsSubTab(Number(stage) === 2 ? 'playoffs' : 'groups'); }
+window.switchChampionsStage = switchChampionsStage;
+
+
 function switchChampionsSubTab(tab) {
+  if (championsTwelveActive() && tab === 'thirds') tab = 'groups';
   currentChampionsSubTab = tab;
+  updateChampionsStageControls(tab);
   const btnGroups = document.getElementById('btn-subtab-champions-groups');
   const btnThirds = document.getElementById('btn-subtab-champions-thirds');
   const btnFixtures = document.getElementById('btn-subtab-champions-fixtures');
@@ -1283,6 +1307,8 @@ function calculateChampionsGroupStandings() {
 window.calculateChampionsGroupStandings = calculateChampionsGroupStandings;
 
 function renderWebChampionsView() {
+  const isTwelve = championsTwelveActive();
+  updateChampionsStageControls(currentChampionsSubTab);
   const container = document.getElementById('champions-groups-grid');
   const thirdsTbody = document.getElementById('champions-thirds-tbody');
   if (!container && !thirdsTbody) return;
@@ -1307,10 +1333,10 @@ function renderWebChampionsView() {
 
         if (pos === 1 || pos === 2) {
           // Top 2: Direct qualification to Round of 16 (Green/Cyan)
-          posBadge = `<span style="display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; font-weight:800; font-size:0.8rem; background:rgba(16, 185, 129, 0.25); border:1px solid #10b981; color:#34d399; box-shadow:0 0 8px rgba(16,185,129,0.3);" title="Clasificado a Octavos de Final">${pos}</span>`;
+          posBadge = `<span style="display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; font-weight:800; font-size:0.8rem; background:rgba(16, 185, 129, 0.25); border:1px solid #10b981; color:#34d399; box-shadow:0 0 8px rgba(16,185,129,0.3);" title="${isTwelve ? 'Zona de clasificación a Fase 2' : 'Clasificado a Octavos de Final'}">${pos}</span>`;
           rowBorderLeft = '4px solid #10b981';
           rowBg = 'rgba(16, 185, 129, 0.04)';
-        } else if (pos === 3) {
+        } else if (pos === 3 && !isTwelve) {
           // 3rd place: Contending for Best 3rd (Amber/Gold)
           posBadge = `<span style="display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; font-weight:800; font-size:0.8rem; background:rgba(245, 158, 11, 0.25); border:1px solid #f59e0b; color:#fbbf24; box-shadow:0 0 8px rgba(245,158,11,0.3);" title="Zona de Mejor Tercero (Pelea por Octavos)">${pos}</span>`;
           rowBorderLeft = '4px solid #f59e0b';
@@ -1379,9 +1405,9 @@ function renderWebChampionsView() {
             </table>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.45rem 1rem; background: rgba(0,0,0,0.25); border-top: 1px solid rgba(255,255,255,0.05); font-size: 0.74rem; color: #94a3b8;">
-            <span style="display: inline-flex; align-items: center; gap: 0.3rem;"><span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981;"></span> 1°-2° Octavos</span>
-            <span style="display: inline-flex; align-items: center; gap: 0.3rem;"><span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#f59e0b;"></span> 3° Pelea Cupo</span>
-            <span style="display: inline-flex; align-items: center; gap: 0.3rem;"><span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#64748b;"></span> 4°-5° Eliminado</span>
+            <span style="display: inline-flex; align-items: center; gap: 0.3rem;"><span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981;"></span> ${isTwelve ? '1°–2° Fase 2' : '1°–2° Octavos'}</span>
+            <span style="display: inline-flex; align-items: center; gap: 0.3rem;"><span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#f59e0b;"></span> ${isTwelve ? '3°–4° Eliminados' : '3° Pelea Cupo'}</span>
+            ${isTwelve ? '' : '<span>4°–5° Eliminado</span>'}
           </div>
         </div>
       `;
@@ -1468,13 +1494,13 @@ function updateChampionsProgressBanner() {
   const complete = matches.length > 0 && playedCount === matches.length;
 
   if (complete) {
-    title.textContent = 'Â¡Fase de Grupos Concluida! â€¢ Eliminatorias Definidas';
+    title.textContent = 'Fase 1 de grupos concluida';
     description.textContent = `Las ${rounds.length} fechas oficiales han finalizado (${playedCount} partidos). Ya puedes consultar los clasificados y el cuadro eliminatorio.`;
     action.innerHTML = '<i class="fa-solid fa-sitemap"></i> Ver Eliminatorias';
     action.onclick = () => switchChampionsSubTab('playoffs');
   } else if (matches.length > 0) {
     title.textContent = 'Fase de Grupos en Curso';
-    description.textContent = `${playedCount} de ${matches.length} partidos finalizados. Las eliminatorias se confirmarÃ¡n cuando termine la fase de grupos.`;
+    description.textContent = `${playedCount} de ${matches.length} partidos finalizados. Las eliminatorias se confirmarán cuando termine la fase de grupos.`;
     action.innerHTML = '<i class="fa-solid fa-calendar-check"></i> Ver Partidos de Grupo';
     action.onclick = () => switchChampionsSubTab('fixtures');
   } else {
@@ -1620,7 +1646,8 @@ window.renderChampionsWebFixtures = renderChampionsWebFixtures;
 function onChampionsPhaseFilterChange(phase) {
   const subtitleEl = document.getElementById('champions-web-subtitle');
   const phaseLabels = {
-    'all': 'CUADRO OFICIAL DE ELIMINATORIAS (16 CLUBES)',
+    'all': championsTwelveActive() ? 'FASE 2 · ELIMINATORIAS (12 CLASIFICADOS)' : 'CUADRO OFICIAL DE ELIMINATORIAS (16 CLUBES)',
+    'previa': 'RONDA PREVIA (8 CLUBES) · PARTIDO ÚNICO',
     'octavos': 'OCTAVOS DE FINAL (16 CLUBES) • RESULTADOS OFICIALES',
     'cuartos': 'CUARTOS DE FINAL (8 CLUBES) • RESULTADOS OFICIALES',
     'semis': 'SEMIFINALES (4 CLUBES) • RESULTADOS OFICIALES',
@@ -3556,7 +3583,11 @@ function updateChampionsFormatLabels() {
   const sizes = {};
   groups.forEach(g => { const size = (g.teams || []).length; sizes[size] = (sizes[size] || 0) + 1; });
   const description = Object.entries(sizes).map(([size, n]) => `${n} ${n === 1 ? 'grupo' : 'grupos'} de ${size} clubes`).join(' y ');
+  const isTwelve = championsTwelveActive();
   const labels = {
+    'champions-qualification-description': isTwelve ? 'Clasifican los dos primeros de cada grupo: 12 clubes. Sin mejores terceros.' : 'Clasifican los dos primeros de cada grupo (12) y los cuatro mejores terceros (4): 16 clubes.',
+    'champions-playoffs-description': isTwelve ? '12 clasificados: cuatro mejores líderes a cuartos y ocho clubes a la ronda previa. Después, cuartos, semifinales y final a partido único.' : 'Eliminatorias de los 16 clubes clasificados a octavos.',
+    'champions-web-subtitle': isTwelve ? 'FASE 2 · ELIMINATORIAS (12 CLASIFICADOS)' : 'CUADRO OFICIAL DE ELIMINATORIAS (16 CLUBES)',
     'champions-format-tag': `Fase de Grupos Oficial • ${count} Clubes`,
     'champions-format-description': `${description} (Total: ${count} equipos).${lmiData.championsQualificationConfig?.finalOnlyPair?.length === 2 ? ' ' + lmiData.championsQualificationConfig.finalOnlyPair.map(id => lmiData.teams.find(t => t.id === id)?.name || id).join(' y ') + ' solo podrán enfrentarse en la final si ambos clasifican y avanzan.' : ''}`,
     'champions-format-count': `${count} CLUBES • ${groups.length} GRUPOS`,
@@ -3564,6 +3595,13 @@ function updateChampionsFormatLabels() {
     'champions-fixture-description': `Consulta los ${rounds.reduce((n, r) => n + (r.matches || []).length, 0)} enfrentamientos oficiales distribuidos en ${rounds.length} fechas.`
   };
   Object.entries(labels).forEach(([id, text]) => { const el = document.getElementById(id); if (el) el.textContent = text; });
+  const filter=document.getElementById('champions-phase-filter-web');
+  if(filter){for(const option of filter.options){if(option.value==='octavos'){option.hidden=isTwelve;option.disabled=isTwelve;}if(option.value==='all')option.textContent=isTwelve?'Todas las fases · 12 clasificados':'Todas las fases';}
+    if(isTwelve&&!filter.querySelector('option[value="previa"]'))filter.add(new Option('Ronda previa (8 clubes)','previa'),1);
+    if(isTwelve&&filter.value==='octavos')filter.value='all';
+  }
+  updateChampionsStageControls(currentChampionsSubTab);
+
 }
 
 function updateDynamicClubsCounts() {

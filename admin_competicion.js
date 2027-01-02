@@ -27,8 +27,18 @@
     el('competition-tabs').innerHTML = list.map(item => `<button type="button" role="tab" aria-selected="${current === item.key}" data-competition="${item.key}">${escape(item.label)}</button>`).join('');
     const label = list.find(item => item.key === current)?.label || 'Selecciona un torneo';
     el('competition-live-status').textContent = `${label} · Partidos y resultados`;
-    el('competition-champions-phase').hidden = current !== 'champions';
+    const twelve = typeof LMIChampions12 !== 'undefined' && LMIChampions12.activo(app.data);
+    el('competition-champions-phase').hidden = current !== 'champions' || twelve;
     el('competition-champions-phase').value = el('match-competition').value === 'champions_ko' ? 'champions_ko' : 'champions';
+    const stages=el('admin-champions-stages'),note=el('admin-champions-format-note');
+    const phaseFilter=el('champions-phase-filter-admin');if(phaseFilter){const octavos=phaseFilter.querySelector('option[value="octavos"]');if(octavos){octavos.hidden=twelve;octavos.disabled=twelve;}if(twelve&&phaseFilter.value==='octavos')phaseFilter.value='all';}
+    if(stages){stages.hidden=current!=='champions'||!twelve;for(const button of stages.querySelectorAll('[data-champions-stage]'))button.setAttribute('aria-pressed',String(button.dataset.championsStage===el('match-competition').value));}
+    if(note){note.hidden=current!=='champions'||!twelve;const pending=(app.data.fixtures?.champions||[]).flatMap(r=>r.matches||[]).filter(m=>!m.played||m.score1==null||m.score2==null).length;
+      const started=(app.data.championsLeagueMatches||[]).some(m=>m.played||m.estado==='Finalizado');
+      note.innerHTML=`<strong>12 clasificados: los dos primeros de cada grupo.</strong> Cuatro mejores líderes a cuartos; otros ocho a la ronda previa. Sin mejores terceros.<small>Clasificación de líderes: puntos por partido, DG por partido y GF por partido. Partido único en eliminatorias. ${pending?`Faltan ${pending} partidos de grupos.`:started?'Eliminatorias en curso.':'Fase 1 completa: ya puedes confirmar los clasificados.'}</small><button class="btn btn-secondary" type="button" id="btn-confirm-champions12" ${pending||started?'disabled':''}>Confirmar 12 clasificados</button>`;
+      el('btn-confirm-champions12').onclick=()=>app.syncDynamicGroupQualifiersToKnockout();
+      const apply=el('btn-apply-match');if(apply&&el('match-competition').value==='champions_ko'){const phase=el('match-phase')?.value;const match=(app.data.championsLeagueMatches||[]).find(m=>m.fase===phase);apply.disabled=!match||![match.team1,match.team2].every(name=>app.data.teams.some(t=>t.name===name));}else if(apply)apply.disabled=false;
+    }
     const advance=el('btn-advance-match-studio');if(advance)advance.style.setProperty('display',['estelar','champions_ko'].includes(el('match-competition').value)?'inline-flex':'none','important');
     if (activeCompetition === null) activeCompetition = el('match-competition').value;
     const pending = el('pending-filter-competition');
@@ -136,8 +146,9 @@
   }
   function mount() {
     if(!el('competition-tabs')){
-      const bar=document.createElement('div');bar.innerHTML='<div class="competition-tabs" id="competition-tabs" role="tablist" aria-label="Torneos"></div><select id="competition-champions-phase" class="form-select" style="max-width:260px"><option value="champions">Fase de grupos</option><option value="champions_ko">Eliminatorias</option></select><div id="competition-live-status" role="status" aria-live="polite"></div>';
+      const bar=document.createElement('div');bar.innerHTML='<div class="competition-tabs" id="competition-tabs" role="tablist" aria-label="Torneos"></div><select id="competition-champions-phase" class="form-select" style="max-width:260px"><option value="champions">Fase 1 · Grupos</option><option value="champions_ko">Fase 2 · Eliminatorias</option></select><div id="admin-champions-stages" class="champions-stage-switch" hidden><button type="button" data-champions-stage="champions" aria-pressed="true">Fase 1 · Grupos</button><button type="button" data-champions-stage="champions_ko" aria-pressed="false">Fase 2 · Eliminatorias</button></div><div id="admin-champions-format-note" class="champions-format-note" hidden></div><div id="competition-live-status" role="status" aria-live="polite"></div>';
       el('view-matches').prepend(bar);
+      el('admin-champions-stages').onclick=e=>{const key=e.target.closest('[data-champions-stage]')?.dataset.championsStage;if(key)choose(key);};
       const notice=el('pending-matches-notice');if(notice)bar.after(notice);el('competition-tabs').onclick=e=>{const key=e.target.closest('[data-competition]')?.dataset.competition;if(key)choose(key);};el('competition-champions-phase').onchange=()=>choose(el('competition-champions-phase').value);
       const box=document.createElement('div');box.id='withdrawal-box';box.className='withdrawal-box';el('team-selector').closest('.card').appendChild(box);
       installImages();
@@ -148,6 +159,7 @@
   }
   wrap('initViews',mount);wrap('onTeamSelected',withdrawal);wrap('renderTeamsView',withdrawal);
   wrap('onCompetitionChange',function(){if(!syncing){activeCompetition=el('match-competition')?.value;refreshTabs();app.onPendingFilterChange();}});
+  wrap('onPhaseChange',function(){if(!syncing)refreshTabs();});
   wrap('switchView',function(id){if(id==='view-matches')refreshTabs();if(id==='view-images'){el('topbar-page-title').textContent='Imágenes oficiales';syncImageSelectors();}});
   mount();
 })();
